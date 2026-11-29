@@ -4,6 +4,7 @@ Decisiones que cambian el rumbo del proyecto, con las alternativas que se consid
 
 | Código | Fecha | Decisión | Alternativas consideradas | Razón | Origen |
 |---|---|---|---|---|---|
+| D-009 | 2026-11-29 | El cliente pasa de Fundación Delirio al equipo de Merchant Operations (MOPS) de PayJoy Colombia | Esperar a Delirio; buscar otra organización | Delirio no respondió por problemas de agenda y el calendario del módulo no da espera; MOPS tiene líder dispuesta, estructura conocida y acceso directo | Jose |
 | D-008 | 2026-10-10 | Repositorio por carpetas funcionales, GitHub Flow con `main` protegida, Conventional Commits y versiones `X.Y.Z` | Seguir con archivos en la raíz y cambios directos a `main` | Cinco personas conectadas necesitan historial trazable y revisión antes de publicar | Jose |
 | D-007 | 2026-10-10 | Paleta V0.9 validada: un color por pilar, contraste WCAG 2.2 y ΔE00 ≥ 12 bajo daltonismo | Mantener la paleta extraída del video | Tres rojos se confundían entre sí y con daltonismo | Jose |
 | D-006 | 2026-10-10 | Hallazgos en una carpeta por integrante, cada uno por pull request | Una rama compartida de hallazgos | Una rama común se desactualiza y acumula conflictos; la carpeta aísla cada envío | Jose |

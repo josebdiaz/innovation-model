@@ -8,6 +8,8 @@ Referencias/
 *.pdf
 *.mp4
 *.mov
+*.m4a
+Contexto/privado/
 
 # Python
 __pycache__/

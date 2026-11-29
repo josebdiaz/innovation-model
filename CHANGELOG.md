@@ -10,6 +10,11 @@ Cada versión publicada tiene una etiqueta `vX.Y.Z` en Git. Cuando un cambio nac
 
 ## [Sin publicar]
 
+### Cambiado (29/11 · pivote de cliente)
+- Cliente: Fundación Delirio → Merchant Ops de PayJoy Colombia (D-009). Documento Ancla al día (T-01, T-02, T-03, T-09, T-11, T-14).
+- Pendiente de customizar: perfil D1–D4, ítems con vocabulario de Delirio, correos y metáfora (plan en el Proyecto de Claude).
+- `.gitignore` excluye `*.m4a` y `Contexto/privado/` (entrevista y transcripción de PayJoy quedan locales).
+
 ### Cambiado
 - Arquitectura del repositorio: carpetas por función (`Gestion/`, `Curso/`, `Contexto/`, `Herramientas/`, `Hallazgos/`, `Modelo/`), cada una con su README, y nombres de archivo en minúsculas sin espacios ni tildes.
 - Este historial pasa de `Modelo/CHANGELOG.md` a la raíz y adopta el formato Keep a Changelog con versiones `X.Y.Z`.
