@@ -1,0 +1,21 @@
+resp_id,D1,D2,D3,D4,Q0,C1.1,C1.2,C1.3,C2.1,C2.2,C2.3,C3.1,C3.2,C3.3,L1.1,L1.2,L1.3,L2.1,L2.2,L2.3,L3.1,L3.2,L3.3,A1.1,A1.2,A1.3,A2.1,A2.2,A2.3,A3.1,A3.2,A3.3,V1.1,V1.2,V1.3,V2.1,V2.2,V2.3,V3.1,V3.2,V3.3,E1.1,E1.2,E1.3,E2.1,E2.2,E2.3,E3.1,E3.2,E3.3
+M001,Gerencia del área,Gerencia del área,Menos de 1 año,Contrato directo con PayJoy,2,4,5,5,5,6,5,4,5,4,4,3,3,4,4,4,4,4,3,3,5,3,2,2,3,5,5,4,4,3,6,5,4,4,3,4,3,4,5,4,3,3,2,4,3,3
+M002,Merchant Ops,Líder de frente,Más de 5 años,Contrato directo con PayJoy,2,3,5,4,3,5,3,3,4,4,3,3,2,5,3,3,3,3,2,1,3,2,2,4,4,4,5,4,1,1,3,3,4,4,3,2,2,5,5,6,3,3,3,3,4,5
+M003,Merchant Ops,Líder de frente,1 a 3 años,Contrato directo con PayJoy,2,2,4,4,4,5,3,3,3,3,5,3,3,4,4,4,6,4,6,4,5,5,3,3,5,2,5,3,5,5,6,5,4,4,1,4,4,5,5,4,4,4,4,4,4,4
+M004,Merchant Ops,Líder de frente,Más de 5 años,Contrato directo con PayJoy,2,4,4,5,5,6,5,3,3,3,3,3,3,3,3,3,3,3,4,4,6,6,5,6,5,4,5,6,3,3,5,4,3,4,3,4,3,2,3,5,3,3,3,3,3,4
+M005,Merchant Ops,Analista u operación,1 a 3 años,Contrato temporal,2,2,4,4,4,3,4,3,4,4,3,3,2,4,4,6,3,2,2,4,6,4,1,1,2,3,5,4,2,2,3,2,2,2,1,1,2,4,5,5,2,3,3,2,1,2
+M006,Merchant Ops,Analista u operación,1 a 3 años,Contrato directo con PayJoy,2,3,2,4,4,5,3,4,3,4,5,3,2,5,4,4,3,2,3,3,5,3,2,2,3,3,4,4,3,2,5,5,2,2,4,4,4,3,3,3,4,5,4,4,3,2
+M007,Merchant Ops,Analista u operación,Más de 5 años,Contrato temporal,2,4,5,5,5,6,6,4,4,4,6,5,4,4,4,4,3,2,2,5,6,4,3,4,5,5,6,5,3,3,5,4,5,4,2,3,4,3,4,5,5,6,5,4,3,3
+M008,Merchant Ops,Analista u operación,Menos de 1 año,Contrato temporal,2,3,3,4,3,5,3,3,4,1,3,4,4,4,3,3,4,1,3,5,5,4,2,3,4,4,6,5,4,4,4,5,3,5,3,4,3,4,4,4,3,3,4,4,5,4
+M009,Merchant Ops,Analista u operación,3 a 5 años,Contrato temporal,2,1,1,2,2,3,4,1,3,5,5,5,4,4,3,4,2,2,3,2,4,2,1,2,2,3,3,2,3,3,4,5,3,4,3,4,2,3,5,4,2,3,3,4,4,4
+M010,Merchant Ops,Analista u operación,Menos de 1 año,Contrato directo con PayJoy,2,3,3,3,4,5,4,3,5,4,4,4,4,5,4,4,3,2,4,1,4,1,3,3,3,3,3,4,2,3,4,2,3,3,3,1,2,2,5,4,6,5,5,4,3,3
+M011,Merchant Ops,Analista u operación,3 a 5 años,Contrato directo con PayJoy,5,3,2,3,6,6,5,3,5,4,5,4,5,6,6,6,4,3,4,4,5,3,4,4,6,5,6,6,4,3,3,4,4,3,3,5,4,4,4,5,4,5,5,4,4,5
+M012,Merchant Ops,Analista u operación,Menos de 1 año,Contrato directo con PayJoy,2,3,2,4,4,5,4,4,3,3,5,5,3,5,4,4,4,3,4,2,3,3,2,2,4,4,5,4,3,2,4,4,2,3,3,3,4,2,2,4,4,3,3,2,3,2
+M013,Merchant Ops,Analista u operación,1 a 3 años,Contrato directo con PayJoy,2,1,1,1,2,1,1,1,2,1,5,4,4,5,3,5,3,2,2,1,4,1,1,2,2,2,4,3,1,1,4,4,2,3,2,3,2,4,5,5,2,2,3,4,2,3
+M014,Merchant Ops,Analista u operación,1 a 3 años,Contrato directo con PayJoy,2,3,4,2,4,4,1,3,3,4,3,2,1,3,3,2,1,2,3,2,4,2,1,2,2,3,4,3,1,1,2,2,1,1,1,1,2,2,4,3,3,3,3,2,2,2
+M015,Logística,Líder de frente,1 a 3 años,Contrato directo con PayJoy,2,2,3,2,6,5,5,4,5,5,4,2,3,3,3,3,4,4,4,3,5,4,1,3,4,4,5,5,3,2,5,3,2,2,2,3,2,3,3,4,5,6,5,4,3,2
+M016,Logística,Analista u operación,Menos de 1 año,Contrato directo con PayJoy,2,3,3,2,3,4,2,3,3,2,4,4,4,4,2,3,4,3,3,4,5,4,4,4,5,4,5,4,2,3,3,4,3,4,4,3,4,3,3,3,3,5,4,2,2,2
+M017,Logística,Analista u operación,1 a 3 años,Contrato directo con PayJoy,2,3,3,2,4,5,4,3,2,2,2,2,3,3,2,3,2,1,2,2,4,3,2,3,4,4,6,4,2,1,4,3,2,2,2,2,3,3,3,2,3,4,2,3,2,3
+M018,Administración,Analista u operación,3 a 5 años,Contrato directo con PayJoy,2,3,3,3,4,4,2,2,3,3,3,3,3,3,5,3,3,2,2,4,5,3,2,2,3,1,5,3,1,1,3,4,4,3,3,2,3,2,3,2,3,4,3,2,1,1
+M019,Administración,Analista u operación,Menos de 1 año,Contrato directo con PayJoy,2,3,3,3,4,5,3,2,4,4,4,3,3,3,2,3,3,2,4,4,5,4,6,4,5,4,6,4,2,1,3,3,2,3,2,2,2,1,2,2,3,3,3,3,4,2
+M020,Administración,Analista u operación,1 a 3 años,Contrato directo con PayJoy,2,2,2,2,3,4,2,2,3,3,3,2,1,4,3,5,2,2,2,1,4,2,1,2,2,2,3,2,3,2,4,3,3,4,2,2,1,1,2,2,2,1,3,3,2,2
