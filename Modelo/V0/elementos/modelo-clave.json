@@ -530,8 +530,8 @@
       "pregunta": "¿Cuánto tiempo llevas en PayJoy?",
       "opciones": [
         "Menos de 1 año",
-        "1 a 3 años",
-        "3 a 5 años",
+        "De 1 a menos de 3 años",
+        "De 3 a 5 años",
         "Más de 5 años"
       ],
       "nota": "Solo se reporta una banda con 5+ respuestas; si no, se agrupa en «Menos de 1 año» y «1 año o más»"

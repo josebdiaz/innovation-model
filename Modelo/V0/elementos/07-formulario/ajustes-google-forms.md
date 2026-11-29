@@ -2,6 +2,10 @@
 
 Cambios para pasar el formulario de Delirio al área de Operaciones (MOPS) de PayJoy Colombia. Se recomienda **duplicar** el formulario de Delirio (Más › Hacer una copia) y editar la copia, para no mezclar respuestas. Fuente de verdad: `05-perfil/variables-perfil.csv`, `04-items/cierre-formulario.csv`, `07-formulario/formulario.md` y `modelo-clave.json`.
 
+## 0. Atajo: reconstruir con Apps Script (29/11)
+
+`construir_formulario.py` genera `crear-formulario.gs` desde `modelo-clave.json`. En script.google.com se pega el .gs, se pone en `FORM_ID` el ID de la **copia** y se ejecuta `construirPulso()`. Borra las preguntas de la copia (se detiene si ya tiene respuestas) y crea: consentimiento con salto (No → enviar), perfil D1–D4, Q1 opcional, una sección por pilar con la escala 1–6 y el código en la descripción, Q0 al final de Activos, barra de progreso, sin correos y el mensaje de confirmación. El tema y el encabezado de la copia se conservan: el banner nuevo (sección 1) se sube a mano.
+
 ## 1. Encabezado
 
 - Imagen de encabezado: `banner-forms-1600x400.png` (nueva: «¿A qué ritmo innovamos?»). Personalizar tema › Encabezado › Subir.

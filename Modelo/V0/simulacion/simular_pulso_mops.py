@@ -33,7 +33,7 @@ EF_AREA = {"Merchant Ops": {"L2":0.3,"V1":0.3,"E1":0.3},
 ESTRUCTURA = [("Gerencia del área","Gerencia del área",1), ("Merchant Ops","Líder de frente",3), ("Merchant Ops","Analista u operación",10),
               ("Logística","Líder de frente",1), ("Logística","Analista u operación",2), ("Administración","Analista u operación",3)]
 perfil = [(a, n) for a, n, k in ESTRUCTURA for _ in range(k)]
-D3 = ["Menos de 1 año", "1 a 3 años", "3 a 5 años", "Más de 5 años"]
+D3 = ["Menos de 1 año", "De 1 a menos de 3 años", "De 3 a 5 años", "Más de 5 años"]
 D4 = ["Contrato directo con PayJoy", "Contrato temporal"]
 
 filas = []

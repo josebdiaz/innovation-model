@@ -14,7 +14,7 @@
 
 - **D1.** ¿En qué frente del área de Operaciones trabajas? — Merchant Ops | Logística | Administración | Gerencia del área
 - **D2.** ¿Cuál es tu nivel de responsabilidad? — Gerencia del área | Líder de frente | Analista u operación
-- **D3.** ¿Cuánto tiempo llevas en PayJoy? — Menos de 1 año | 1 a 3 años | 3 a 5 años | Más de 5 años
+- **D3.** ¿Cuánto tiempo llevas en PayJoy? — Menos de 1 año | De 1 a menos de 3 años | De 3 a 5 años | Más de 5 años
 - **D4.** ¿Cuál es tu tipo de vinculación? — Contrato directo con PayJoy | Contrato temporal
 
 *Reporte (dec. 29/11): D1 se agrupa en Merchant Ops y Soporte (Logística + Administración); D2 en Liderazgo (Gerencia + Líder de frente) y Operación. No se publican cruces D1 × D2.*

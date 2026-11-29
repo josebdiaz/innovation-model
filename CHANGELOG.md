@@ -16,6 +16,9 @@ Cada versión publicada tiene una etiqueta `vX.Y.Z` en Git. Cuando un cambio nac
 - `puntuar_clave.py` reporta por grupos (Merchant Ops, Soporte, Liderazgo, Operación) desde `modelo-clave.json › reporte`; se elimina Q2.
 - `simulacion/mops-n20/`: Liderazgo (n = 5) solo se publica si responden los 5 líderes (p = 0,59 con 90 % de respuesta).
 - Deck, one-pager, ficha técnica, plan del dashboard, README de la V0, metáfora, escala, taller C1 y especificación del dashboard sin referencias a Delirio: guion de 90 segundos contado como el ritmo de la operación (D-012), E1 Cliente, perfil D1–D4 y referente mixto (D-010) en todas las piezas; las 45 fichas del deck salen de `items.json`. La simulación n = 50 queda rotulada como previa al pivote.
+- Formulario publicado en Google Forms: `07-formulario/construir_formulario.py` genera `crear-formulario.gs` (Apps Script) desde `modelo-clave.json`, con consentimiento, una sección por pilar, código del ítem en la descripción y Q0 tras Activos.
+- D3 sin bandas solapadas: «De 1 a menos de 3 años» y «De 3 a 5 años».
+- Correos afinados y solo en modo claro: sin etiqueta sobre el título, franja de tres datos sin tarjetas, fecha en una frase y fuentes de respaldo para Gmail en Windows. Nuevo `correo-recordatorio.html` para el día del cierre.
 - `.gitignore` excluye `*.m4a`, `*.opus` y `Contexto/privado/` (entrevista y transcripción de PayJoy quedan locales).
 
 ### Cambiado

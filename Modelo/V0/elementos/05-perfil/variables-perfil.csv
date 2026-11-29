@@ -1,5 +1,5 @@
 codigo,pregunta,opciones,nota
 D1,¿En qué frente del área de Operaciones trabajas?,Merchant Ops | Logística | Administración | Gerencia del área,"Obligatoria. Frentes según la división de la gerente del área (29/11). Reporte: Logística + Administración = «Soporte»; Gerencia no se reporta como frente (dec. 2, 29/11)"
 D2,¿Cuál es tu nivel de responsabilidad?,Gerencia del área | Líder de frente | Analista u operación,Obligatoria. Se reportan dos grupos: Liderazgo (Gerencia + Líder de frente) y Operación (dec. 29/11)
-D3,¿Cuánto tiempo llevas en PayJoy?,Menos de 1 año | 1 a 3 años | 3 a 5 años | Más de 5 años,"Solo se reporta una banda con 5+ respuestas; si no, se agrupa en «Menos de 1 año» y «1 año o más»"
+D3,¿Cuánto tiempo llevas en PayJoy?,Menos de 1 año | De 1 a menos de 3 años | De 3 a 5 años | Más de 5 años,"Solo se reporta una banda con 5+ respuestas; si no, se agrupa en «Menos de 1 año» y «1 año o más»"
 D4,¿Cuál es tu tipo de vinculación?,Contrato directo con PayJoy | Contrato temporal,"Directos y temporales (gerente del área, 29/11). Solo se cruza con 5+ respuestas por grupo"
