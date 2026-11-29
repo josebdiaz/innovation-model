@@ -1,6 +1,6 @@
 # 10 · Dashboard
 
-## Dashboard vivo (para la Dirección de Delirio)
+## Dashboard vivo (para la gerencia de Operaciones de PayJoy Colombia)
 
 | Vista | Pregunta | Visual |
 |---|---|---|

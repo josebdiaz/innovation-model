@@ -1,4 +1,3 @@
 codigo,tipo,texto,ubicacion
 Q0,control,"Para confirmar que estás leyendo, selecciona ""En desacuerdo"".",Después del pilar A
-Q1,abierta,"En una frase, ¿qué significa innovar en Delirio?",Al final
-Q2,abierta,¿Cuál es el principal obstáculo que hoy frena las ideas nuevas en Delirio?,Al final
+Q1,abierta,"Con tus propias palabras, ¿qué significa innovar en el área de Operaciones?","Después del perfil y antes de las afirmaciones (única pregunta abierta, opcional)"

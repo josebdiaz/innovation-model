@@ -1,0 +1,441 @@
+{
+  "organizacion": {
+    "grupo": "MOPS",
+    "n": 19,
+    "suprimido": false,
+    "pilares": {
+      "C": 47.8,
+      "L": 46.1,
+      "A": 49.6,
+      "V": 38.9,
+      "E": 45.8
+    },
+    "factores": {
+      "C1": {
+        "puntaje": 40.7,
+        "evidencia_pct": 10.5
+      },
+      "C2": {
+        "puntaje": 58.2,
+        "evidencia_pct": 35.1
+      },
+      "C3": {
+        "puntaje": 44.6,
+        "evidencia_pct": 8.8
+      },
+      "L1": {
+        "puntaje": 47.7,
+        "evidencia_pct": 15.8
+      },
+      "L2": {
+        "puntaje": 53.0,
+        "evidencia_pct": 15.8
+      },
+      "L3": {
+        "puntaje": 37.5,
+        "evidencia_pct": 3.5
+      },
+      "A1": {
+        "puntaje": 51.2,
+        "evidencia_pct": 26.3
+      },
+      "A2": {
+        "puntaje": 37.9,
+        "evidencia_pct": 14.0
+      },
+      "A3": {
+        "puntaje": 59.6,
+        "evidencia_pct": 33.3
+      },
+      "V1": {
+        "puntaje": 38.9,
+        "evidencia_pct": 14.0
+      },
+      "V2": {
+        "puntaje": 44.9,
+        "evidencia_pct": 12.3
+      },
+      "V3": {
+        "puntaje": 33.0,
+        "evidencia_pct": 0.0
+      },
+      "E1": {
+        "puntaje": 49.5,
+        "evidencia_pct": 24.6
+      },
+      "E2": {
+        "puntaje": 49.1,
+        "evidencia_pct": 19.3
+      },
+      "E3": {
+        "puntaje": 38.9,
+        "evidencia_pct": 3.5
+      }
+    },
+    "indice_clave": 45.6,
+    "banda": "Entrando",
+    "desfase": 10.7,
+    "clave_cruzada": false
+  },
+  "por_area": [
+    {
+      "grupo": "Merchant Ops",
+      "n": 12,
+      "suprimido": false,
+      "pilares": {
+        "C": 47.8,
+        "L": 49.1,
+        "A": 48.3,
+        "V": 40.2,
+        "E": 50.9
+      },
+      "factores": {
+        "C1": {
+          "puntaje": 42.2,
+          "evidencia_pct": 11.1
+        },
+        "C2": {
+          "puntaje": 56.7,
+          "evidencia_pct": 33.3
+        },
+        "C3": {
+          "puntaje": 44.4,
+          "evidencia_pct": 5.6
+        },
+        "L1": {
+          "puntaje": 52.2,
+          "evidencia_pct": 25.0
+        },
+        "L2": {
+          "puntaje": 57.2,
+          "evidencia_pct": 19.4
+        },
+        "L3": {
+          "puntaje": 37.8,
+          "evidencia_pct": 5.6
+        },
+        "A1": {
+          "puntaje": 50.0,
+          "evidencia_pct": 27.8
+        },
+        "A2": {
+          "puntaje": 36.1,
+          "evidencia_pct": 13.9
+        },
+        "A3": {
+          "puntaje": 58.9,
+          "evidencia_pct": 30.6
+        },
+        "V1": {
+          "puntaje": 41.1,
+          "evidencia_pct": 16.7
+        },
+        "V2": {
+          "puntaje": 45.6,
+          "evidencia_pct": 16.7
+        },
+        "V3": {
+          "puntaje": 33.9,
+          "evidencia_pct": 0.0
+        },
+        "E1": {
+          "puntaje": 58.3,
+          "evidencia_pct": 36.1
+        },
+        "E2": {
+          "puntaje": 50.6,
+          "evidencia_pct": 19.4
+        },
+        "E3": {
+          "puntaje": 43.9,
+          "evidencia_pct": 5.6
+        }
+      },
+      "indice_clave": 47.3,
+      "banda": "Entrando",
+      "desfase": 10.7,
+      "clave_cruzada": false
+    },
+    {
+      "grupo": "Soporte",
+      "n": 6,
+      "suprimido": false,
+      "pilares": {
+        "C": 43.3,
+        "L": 38.9,
+        "A": 51.9,
+        "V": 33.0,
+        "E": 35.2
+      },
+      "factores": {
+        "C1": {
+          "puntaje": 32.2,
+          "evidencia_pct": 0.0
+        },
+        "C2": {
+          "puntaje": 56.7,
+          "evidencia_pct": 27.8
+        },
+        "C3": {
+          "puntaje": 41.1,
+          "evidencia_pct": 11.1
+        },
+        "L1": {
+          "puntaje": 38.9,
+          "evidencia_pct": 0.0
+        },
+        "L2": {
+          "puntaje": 43.3,
+          "evidencia_pct": 11.1
+        },
+        "L3": {
+          "puntaje": 34.4,
+          "evidencia_pct": 0.0
+        },
+        "A1": {
+          "puntaje": 53.3,
+          "evidencia_pct": 22.2
+        },
+        "A2": {
+          "puntaje": 43.3,
+          "evidencia_pct": 16.7
+        },
+        "A3": {
+          "puntaje": 58.9,
+          "evidencia_pct": 33.3
+        },
+        "V1": {
+          "puntaje": 30.0,
+          "evidencia_pct": 5.6
+        },
+        "V2": {
+          "puntaje": 40.0,
+          "evidencia_pct": 0.0
+        },
+        "V3": {
+          "puntaje": 28.9,
+          "evidencia_pct": 0.0
+        },
+        "E1": {
+          "puntaje": 28.9,
+          "evidencia_pct": 0.0
+        },
+        "E2": {
+          "puntaje": 48.9,
+          "evidencia_pct": 22.2
+        },
+        "E3": {
+          "puntaje": 27.8,
+          "evidencia_pct": 0.0
+        }
+      },
+      "indice_clave": 40.5,
+      "banda": "Entrando",
+      "desfase": 18.9,
+      "clave_cruzada": false
+    }
+  ],
+  "por_nivel": [
+    {
+      "grupo": "Liderazgo",
+      "n": 5,
+      "suprimido": false,
+      "pilares": {
+        "C": 61.3,
+        "L": 49.8,
+        "A": 58.7,
+        "V": 48.0,
+        "E": 55.6
+      },
+      "factores": {
+        "C1": {
+          "puntaje": 54.7,
+          "evidencia_pct": 26.7
+        },
+        "C2": {
+          "puntaje": 74.7,
+          "evidencia_pct": 73.3
+        },
+        "C3": {
+          "puntaje": 54.7,
+          "evidencia_pct": 20.0
+        },
+        "L1": {
+          "puntaje": 42.7,
+          "evidencia_pct": 6.7
+        },
+        "L2": {
+          "puntaje": 50.7,
+          "evidencia_pct": 6.7
+        },
+        "L3": {
+          "puntaje": 56.0,
+          "evidencia_pct": 13.3
+        },
+        "A1": {
+          "puntaje": 58.7,
+          "evidencia_pct": 40.0
+        },
+        "A2": {
+          "puntaje": 49.3,
+          "evidencia_pct": 26.7
+        },
+        "A3": {
+          "puntaje": 68.0,
+          "evidencia_pct": 53.3
+        },
+        "V1": {
+          "puntaje": 53.3,
+          "evidencia_pct": 40.0
+        },
+        "V2": {
+          "puntaje": 53.3,
+          "evidencia_pct": 13.3
+        },
+        "V3": {
+          "puntaje": 37.3,
+          "evidencia_pct": 0.0
+        },
+        "E1": {
+          "puntaje": 64.0,
+          "evidencia_pct": 46.7
+        },
+        "E2": {
+          "puntaje": 52.0,
+          "evidencia_pct": 20.0
+        },
+        "E3": {
+          "puntaje": 50.7,
+          "evidencia_pct": 6.7
+        }
+      },
+      "indice_clave": 54.7,
+      "banda": "Emergiendo",
+      "desfase": 13.3,
+      "clave_cruzada": false
+    },
+    {
+      "grupo": "Operación",
+      "n": 14,
+      "suprimido": false,
+      "pilares": {
+        "C": 43.0,
+        "L": 44.8,
+        "A": 46.3,
+        "V": 35.7,
+        "E": 42.4
+      },
+      "factores": {
+        "C1": {
+          "puntaje": 35.7,
+          "evidencia_pct": 4.8
+        },
+        "C2": {
+          "puntaje": 52.4,
+          "evidencia_pct": 21.4
+        },
+        "C3": {
+          "puntaje": 41.0,
+          "evidencia_pct": 4.8
+        },
+        "L1": {
+          "puntaje": 49.5,
+          "evidencia_pct": 19.0
+        },
+        "L2": {
+          "puntaje": 53.8,
+          "evidencia_pct": 19.0
+        },
+        "L3": {
+          "puntaje": 31.0,
+          "evidencia_pct": 0.0
+        },
+        "A1": {
+          "puntaje": 48.6,
+          "evidencia_pct": 21.4
+        },
+        "A2": {
+          "puntaje": 33.8,
+          "evidencia_pct": 9.5
+        },
+        "A3": {
+          "puntaje": 56.7,
+          "evidencia_pct": 26.2
+        },
+        "V1": {
+          "puntaje": 33.8,
+          "evidencia_pct": 4.8
+        },
+        "V2": {
+          "puntaje": 41.9,
+          "evidencia_pct": 11.9
+        },
+        "V3": {
+          "puntaje": 31.4,
+          "evidencia_pct": 0.0
+        },
+        "E1": {
+          "puntaje": 44.3,
+          "evidencia_pct": 16.7
+        },
+        "E2": {
+          "puntaje": 48.1,
+          "evidencia_pct": 19.0
+        },
+        "E3": {
+          "puntaje": 34.8,
+          "evidencia_pct": 2.4
+        }
+      },
+      "indice_clave": 42.4,
+      "banda": "Entrando",
+      "desfase": 10.6,
+      "clave_cruzada": false
+    }
+  ],
+  "desafine": {
+    "C": {
+      "valor": 18.3,
+      "alerta": true
+    },
+    "L": {
+      "valor": 5.0,
+      "alerta": false
+    },
+    "A": {
+      "valor": 12.4,
+      "alerta": false
+    },
+    "V": {
+      "valor": 12.3,
+      "alerta": false
+    },
+    "E": {
+      "valor": 13.2,
+      "alerta": false
+    }
+  },
+  "brecha_horizontal": {
+    "C": {
+      "valor": 4.5,
+      "silo": false
+    },
+    "L": {
+      "valor": 10.2,
+      "silo": false
+    },
+    "A": {
+      "valor": 3.6,
+      "silo": false
+    },
+    "V": {
+      "valor": 7.2,
+      "silo": false
+    },
+    "E": {
+      "valor": 15.7,
+      "silo": true
+    }
+  },
+  "excluidos_por_control": 1
+}

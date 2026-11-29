@@ -1,7 +1,7 @@
 {
   "nombre": "Modelo CLAVE",
   "version": "V0.7",
-  "cliente": "Fundación Delirio",
+  "cliente": "PayJoy Colombia · Merchant Operations (MOPS)",
   "equipo": "Grupo 4 · MGinn Universidad Icesi",
   "metafora": {
     "patron": "son clave 3-2",
@@ -78,18 +78,21 @@
           "items": [
             {
               "codigo": "C1.1",
-              "texto": "En Delirio existe una definición escrita de qué significa innovar para la organización.",
-              "tipo": "base"
+              "texto": "PayJoy tiene una definición escrita de qué significa innovar para la compañía.",
+              "tipo": "base",
+              "referente": "PayJoy"
             },
             {
               "codigo": "C1.2",
-              "texto": "En mi equipo, las personas saben explicar qué tipo de innovación busca Delirio.",
-              "tipo": "base"
+              "texto": "En mi equipo, las personas saben explicar qué tipo de innovación busca el área de Operaciones.",
+              "tipo": "base",
+              "referente": "mi equipo"
             },
             {
               "codigo": "C1.3",
-              "texto": "El plan estratégico de Delirio incluye metas de innovación con fecha de cumplimiento.",
-              "tipo": "base"
+              "texto": "El plan estratégico de PayJoy Colombia incluye metas de innovación con fecha de cumplimiento.",
+              "tipo": "base",
+              "referente": "PayJoy"
             }
           ]
         },
@@ -101,18 +104,21 @@
           "items": [
             {
               "codigo": "C2.1",
-              "texto": "La Dirección General dedica tiempo de su agenda a revisar iniciativas de innovación.",
-              "tipo": "base"
+              "texto": "La gerencia del área de Operaciones dedica tiempo de su agenda a revisar iniciativas de innovación.",
+              "tipo": "base",
+              "referente": "área"
             },
             {
               "codigo": "C2.2",
               "texto": "Mi jefe directo le pide al equipo propuestas para mejorar la forma de trabajar.",
-              "tipo": "base"
+              "tipo": "base",
+              "referente": "mi equipo"
             },
             {
               "codigo": "C2.3",
-              "texto": "Cada iniciativa de innovación tiene un directivo que responde por sus resultados.",
-              "tipo": "base"
+              "texto": "Cada iniciativa de innovación del área de Operaciones tiene un líder que responde por sus resultados.",
+              "tipo": "base",
+              "referente": "área"
             }
           ]
         },
@@ -124,18 +130,21 @@
           "items": [
             {
               "codigo": "C3.1",
-              "texto": "Delirio informa a todo el personal los avances de sus proyectos de innovación al menos una vez por trimestre.",
-              "tipo": "base"
+              "texto": "El área de Operaciones informa a todo el equipo los avances de sus proyectos de innovación al menos una vez por trimestre.",
+              "tipo": "base",
+              "referente": "área"
             },
             {
               "codigo": "C3.2",
-              "texto": "Los directivos conversan directamente con el personal operativo sobre ideas nuevas.",
-              "tipo": "base"
+              "texto": "Los líderes del área de Operaciones conversan directamente con el personal de operación sobre ideas nuevas.",
+              "tipo": "base",
+              "referente": "área"
             },
             {
               "codigo": "C3.3",
-              "texto": "Delirio ha comunicado a sus equipos una política oficial sobre el uso de Inteligencia Artificial en el trabajo.",
-              "tipo": "IA"
+              "texto": "PayJoy ha comunicado a sus equipos una política oficial sobre el uso de Inteligencia Artificial en el trabajo.",
+              "tipo": "IA",
+              "referente": "PayJoy"
             }
           ]
         }
@@ -157,41 +166,47 @@
           "items": [
             {
               "codigo": "L1.1",
-              "texto": "En Delirio, una persona puede cuestionar la forma habitual de hacer las cosas sin sufrir represalias.",
-              "tipo": "base"
+              "texto": "En el área de Operaciones, una persona puede cuestionar la forma habitual de hacer las cosas sin sufrir represalias.",
+              "tipo": "base",
+              "referente": "área"
             },
             {
               "codigo": "L1.2",
               "texto": "Cuando una iniciativa nueva no funciona, el equipo se reúne a identificar aprendizajes.",
-              "tipo": "base"
+              "tipo": "base",
+              "referente": "área"
             },
             {
               "codigo": "L1.3",
               "texto": "En las reuniones, las personas de menor cargo expresan desacuerdos con sus superiores.",
-              "tipo": "base"
+              "tipo": "base",
+              "referente": "área"
             }
           ]
         },
         {
           "codigo": "L2",
           "nombre": "Colaboración",
-          "que_mide": "Trabajo entre áreas y con aliados externos",
+          "que_mide": "Trabajo entre frentes, con otras áreas y con aliados externos",
           "homologado_de": "Rao Colaboración; Rainforest; Satell brokers; Pentagrowth Conectar",
           "items": [
             {
               "codigo": "L2.1",
-              "texto": "Personas de distintas áreas trabajan en un mismo equipo para desarrollar proyectos nuevos.",
-              "tipo": "base"
+              "texto": "Personas del área de Operaciones trabajan en un mismo equipo con personas de otras áreas (ej. Ventas, Línea de Crédito) para desarrollar proyectos nuevos.",
+              "tipo": "base",
+              "referente": "área"
             },
             {
               "codigo": "L2.2",
-              "texto": "Las áreas comparten información entre sí sin necesidad de una solicitud formal.",
-              "tipo": "base"
+              "texto": "Los frentes del área de Operaciones comparten información entre sí sin necesidad de una solicitud formal.",
+              "tipo": "base",
+              "referente": "área"
             },
             {
               "codigo": "L2.3",
-              "texto": "Delirio desarrolla proyectos nuevos junto con aliados externos (ej. universidades, marcas, colectivos culturales).",
-              "tipo": "base"
+              "texto": "El área de Operaciones desarrolla proyectos nuevos junto con aliados externos (ej. comercios, cadenas retail, operadores logísticos).",
+              "tipo": "base",
+              "referente": "área"
             }
           ]
         },
@@ -203,18 +218,21 @@
           "items": [
             {
               "codigo": "L3.1",
-              "texto": "Delirio reconoce públicamente a quienes proponen ideas que llegan a implementarse.",
-              "tipo": "base"
+              "texto": "El área de Operaciones reconoce públicamente a quienes proponen ideas que llegan a implementarse.",
+              "tipo": "base",
+              "referente": "área"
             },
             {
               "codigo": "L3.2",
-              "texto": "La evaluación de desempeño de Delirio incluye la contribución a la innovación.",
-              "tipo": "base"
+              "texto": "La evaluación de desempeño de las personas del área de Operaciones incluye la contribución a la innovación.",
+              "tipo": "base",
+              "referente": "área"
             },
             {
               "codigo": "L3.3",
-              "texto": "Participar en proyectos de innovación abre oportunidades de crecimiento dentro de Delirio.",
-              "tipo": "base"
+              "texto": "Participar en proyectos de innovación abre oportunidades de crecimiento para las personas del área de Operaciones.",
+              "tipo": "base",
+              "referente": "área"
             }
           ]
         }
@@ -236,18 +254,21 @@
           "items": [
             {
               "codigo": "A1.1",
-              "texto": "Delirio ofrece formación en métodos de innovación (ej. design thinking, prototipado).",
-              "tipo": "base"
+              "texto": "El área de Operaciones ofrece formación en métodos de innovación (ej. design thinking, prototipado).",
+              "tipo": "base",
+              "referente": "área"
             },
             {
               "codigo": "A1.2",
               "texto": "Las personas de mi equipo resuelven sus tareas con herramientas digitales sin necesitar ayuda técnica.",
-              "tipo": "Digital"
+              "tipo": "Digital",
+              "referente": "mi equipo"
             },
             {
               "codigo": "A1.3",
-              "texto": "Delirio ha capacitado a su personal en el uso de herramientas de Inteligencia Artificial.",
-              "tipo": "IA"
+              "texto": "Las personas del área de Operaciones han recibido capacitación en el uso de herramientas de Inteligencia Artificial.",
+              "tipo": "IA",
+              "referente": "área"
             }
           ]
         },
@@ -259,18 +280,21 @@
           "items": [
             {
               "codigo": "A2.1",
-              "texto": "Delirio cuenta con un presupuesto exclusivo para probar ideas nuevas.",
-              "tipo": "base"
+              "texto": "El área de Operaciones cuenta con un presupuesto exclusivo para probar ideas nuevas.",
+              "tipo": "base",
+              "referente": "área"
             },
             {
               "codigo": "A2.2",
-              "texto": "Las personas disponen de tiempo dentro de su jornada para trabajar en ideas nuevas.",
-              "tipo": "base"
+              "texto": "Las personas del área de Operaciones disponen de tiempo dentro de su jornada para trabajar en ideas nuevas.",
+              "tipo": "base",
+              "referente": "área"
             },
             {
               "codigo": "A2.3",
-              "texto": "Delirio gestiona financiación externa (ej. convocatorias, becas, patrocinios) para proyectos de innovación.",
-              "tipo": "base"
+              "texto": "El área de Operaciones obtiene apoyo de otras áreas de PayJoy (ej. Tecnología, Producto, equipos regionales) para sus proyectos de innovación.",
+              "tipo": "base",
+              "referente": "área"
             }
           ]
         },
@@ -282,18 +306,21 @@
           "items": [
             {
               "codigo": "A3.1",
-              "texto": "Delirio paga licencias de herramientas de Inteligencia Artificial para uso del personal.",
-              "tipo": "IA"
+              "texto": "PayJoy paga licencias de herramientas de Inteligencia Artificial para uso del personal.",
+              "tipo": "IA",
+              "referente": "PayJoy"
             },
             {
               "codigo": "A3.2",
-              "texto": "Los equipos coordinan sus proyectos en plataformas digitales colaborativas (ej. Miro, Notion, Google Workspace).",
-              "tipo": "Digital"
+              "texto": "Los frentes del área de Operaciones coordinan sus proyectos en plataformas digitales colaborativas (ej. Miro, Notion, Google Workspace).",
+              "tipo": "Digital",
+              "referente": "área"
             },
             {
               "codigo": "A3.3",
               "texto": "En mi equipo se usa Inteligencia Artificial al menos una vez por semana para tareas laborales.",
-              "tipo": "IA"
+              "tipo": "IA",
+              "referente": "mi equipo"
             }
           ]
         }
@@ -303,7 +330,7 @@
       "codigo": "V",
       "nombre": "Vía",
       "compas": "Resolución",
-      "descripcion": "Proceso que recorre una idea hasta la escena",
+      "descripcion": "Proceso que recorre una idea hasta la operación y el comercio",
       "naturaleza": "Mixta (etapas de proceso)",
       "peso": 0.2,
       "factores": [
@@ -315,18 +342,21 @@
           "items": [
             {
               "codigo": "V1.1",
-              "texto": "Delirio tiene un canal formal para que cualquier persona proponga ideas.",
-              "tipo": "base"
+              "texto": "El área de Operaciones tiene un canal formal para que cualquier persona proponga ideas.",
+              "tipo": "base",
+              "referente": "área"
             },
             {
               "codigo": "V1.2",
-              "texto": "Las ideas propuestas quedan registradas en un repositorio central.",
-              "tipo": "base"
+              "texto": "Las ideas propuestas en el área de Operaciones quedan registradas en un repositorio central.",
+              "tipo": "base",
+              "referente": "área"
             },
             {
               "codigo": "V1.3",
-              "texto": "Delirio usa la retroalimentación del público como insumo para crear propuestas nuevas.",
-              "tipo": "base"
+              "texto": "El área de Operaciones usa la retroalimentación de los comercios como insumo para crear propuestas nuevas.",
+              "tipo": "base",
+              "referente": "área"
             }
           ]
         },
@@ -338,18 +368,21 @@
           "items": [
             {
               "codigo": "V2.1",
-              "texto": "Antes de lanzar una propuesta nueva, Delirio la prueba a pequeña escala.",
-              "tipo": "base"
+              "texto": "Antes de implementar un cambio con los comercios, el área de Operaciones lo prueba a pequeña escala (ej. un piloto en una ciudad).",
+              "tipo": "base",
+              "referente": "área"
             },
             {
               "codigo": "V2.2",
-              "texto": "Los equipos construyen prototipos de bajo costo para validar ideas.",
-              "tipo": "base"
+              "texto": "Los equipos del área de Operaciones construyen prototipos de bajo costo para validar ideas.",
+              "tipo": "base",
+              "referente": "área"
             },
             {
               "codigo": "V2.3",
-              "texto": "Los equipos usan Inteligencia Artificial en la etapa de generación de ideas.",
-              "tipo": "IA"
+              "texto": "Los equipos del área de Operaciones usan Inteligencia Artificial en la etapa de generación de ideas.",
+              "tipo": "IA",
+              "referente": "área"
             }
           ]
         },
@@ -361,18 +394,21 @@
           "items": [
             {
               "codigo": "V3.1",
-              "texto": "El personal conoce los criterios con los que Delirio selecciona qué ideas desarrollar.",
-              "tipo": "base"
+              "texto": "El personal conoce los criterios con los que el área de Operaciones selecciona qué ideas desarrollar.",
+              "tipo": "base",
+              "referente": "área"
             },
             {
               "codigo": "V3.2",
               "texto": "Quien propone una idea recibe una respuesta formal sobre la decisión tomada.",
-              "tipo": "base"
+              "tipo": "base",
+              "referente": "área"
             },
             {
               "codigo": "V3.3",
-              "texto": "Las ideas aprobadas se implementan dentro de un plazo definido.",
-              "tipo": "base"
+              "texto": "Las ideas aprobadas se implementan en la operación dentro de un plazo definido.",
+              "tipo": "base",
+              "referente": "área"
             }
           ]
         }
@@ -382,53 +418,59 @@
       "codigo": "E",
       "nombre": "Efecto",
       "compas": "Resolución",
-      "descripcion": "Resultados de valor",
+      "descripcion": "Valor que el área entrega a Ventas y a los comercios",
       "naturaleza": "Formativa",
       "peso": 0.2,
       "factores": [
         {
           "codigo": "E1",
-          "nombre": "Público",
-          "que_mide": "Experiencias y audiencias nuevas",
-          "homologado_de": "Rao Éxito externo; Jakopec (Ideas)",
+          "nombre": "Cliente",
+          "que_mide": "Servicios y mejoras para los comercios y para Ventas (cliente interno)",
+          "homologado_de": "Rao Éxito externo; Jakopec (Ideas); rol de área de servicio",
           "items": [
             {
               "codigo": "E1.1",
-              "texto": "En los últimos 12 meses, Delirio lanzó al menos una experiencia nueva para su público.",
-              "tipo": "base"
+              "texto": "En los últimos 12 meses, el área de Operaciones lanzó al menos un servicio nuevo para los comercios.",
+              "tipo": "base",
+              "referente": "área"
             },
             {
               "codigo": "E1.2",
-              "texto": "En los últimos 12 meses, Delirio atrajo segmentos de público que antes no asistían.",
-              "tipo": "base"
+              "texto": "En los últimos 12 meses, el área de Operaciones implementó al menos una mejora solicitada por el equipo de Ventas.",
+              "tipo": "base",
+              "referente": "área"
             },
             {
               "codigo": "E1.3",
-              "texto": "Los cambios introducidos en el último año han mejorado la experiencia del público.",
-              "tipo": "base"
+              "texto": "Los cambios que introdujo el área de Operaciones en el último año han mejorado la experiencia de los comercios.",
+              "tipo": "base",
+              "referente": "área"
             }
           ]
         },
         {
           "codigo": "E2",
           "nombre": "Sostenibilidad",
-          "que_mide": "Ingresos, eficiencia e impacto social de la Fundación",
-          "homologado_de": "Rao Éxito empresa; Pentagrowth; misión de la Fundación",
+          "que_mide": "Ventas facilitadas, eficiencia y capacidad operativa",
+          "homologado_de": "Rao Éxito empresa; Pentagrowth Agregar",
           "items": [
             {
               "codigo": "E2.1",
-              "texto": "Las innovaciones de Delirio han generado nuevas fuentes de ingreso.",
-              "tipo": "base"
+              "texto": "Las innovaciones del área de Operaciones han contribuido a aumentar las ventas.",
+              "tipo": "base",
+              "referente": "área"
             },
             {
               "codigo": "E2.2",
-              "texto": "Las mejoras en procesos internos han reducido los tiempos de operación.",
-              "tipo": "base"
+              "texto": "Las mejoras en procesos internos del área de Operaciones han reducido los tiempos de operación.",
+              "tipo": "base",
+              "referente": "área"
             },
             {
               "codigo": "E2.3",
-              "texto": "La innovación ha ampliado el impacto social de la Fundación en sus comunidades.",
-              "tipo": "base"
+              "texto": "La innovación ha permitido al área de Operaciones atender más comercios con el mismo equipo.",
+              "tipo": "base",
+              "referente": "área"
             }
           ]
         },
@@ -440,18 +482,21 @@
           "items": [
             {
               "codigo": "E3.1",
-              "texto": "Delirio mide los resultados de sus iniciativas de innovación con indicadores definidos.",
-              "tipo": "base"
+              "texto": "El área de Operaciones mide los resultados de sus iniciativas de innovación con indicadores definidos.",
+              "tipo": "base",
+              "referente": "área"
             },
             {
               "codigo": "E3.2",
-              "texto": "La Dirección revisa los indicadores de innovación en sus reuniones periódicas.",
-              "tipo": "base"
+              "texto": "La gerencia del área de Operaciones revisa los indicadores de innovación en sus reuniones periódicas.",
+              "tipo": "base",
+              "referente": "área"
             },
             {
               "codigo": "E3.3",
-              "texto": "Delirio mide la satisfacción del público con cada propuesta nueva.",
-              "tipo": "base"
+              "texto": "El área de Operaciones mide la satisfacción de los comercios con cada servicio nuevo.",
+              "tipo": "base",
+              "referente": "área"
             }
           ]
         }
@@ -461,47 +506,44 @@
   "perfil": [
     {
       "codigo": "D1",
-      "pregunta": "¿En qué área trabajas principalmente?",
+      "pregunta": "¿En qué frente del área de Operaciones trabajas?",
       "opciones": [
-        "Dirección General",
-        "Producción artística",
-        "Producción técnica y logística",
-        "Comercial y mercadeo",
-        "Administrativa y financiera",
-        "Proyectos sociales y formación"
+        "Merchant Ops",
+        "Logística",
+        "Administración",
+        "Gerencia del área"
       ],
-      "nota": "Provisional hasta recibir el organigrama (T-03)"
+      "nota": "Obligatoria. Frentes según la división de la gerente del área (29/11). Reporte: Logística + Administración = «Soporte»; Gerencia no se reporta como frente (dec. 2, 29/11)"
     },
     {
       "codigo": "D2",
       "pregunta": "¿Cuál es tu nivel de responsabilidad?",
       "opciones": [
-        "Dirección",
-        "Mandos medios (coordinación, jefatura)",
-        "Operación (artistas, técnicos, staff)"
+        "Gerencia del área",
+        "Líder de frente",
+        "Analista u operación"
       ],
-      "nota": ""
+      "nota": "Obligatoria. Se reportan dos grupos: Liderazgo (Gerencia + Líder de frente) y Operación (dec. 29/11)"
     },
     {
       "codigo": "D3",
-      "pregunta": "¿Cuánto tiempo llevas en Delirio?",
+      "pregunta": "¿Cuánto tiempo llevas en PayJoy?",
       "opciones": [
         "Menos de 1 año",
         "1 a 3 años",
         "3 a 5 años",
         "Más de 5 años"
       ],
-      "nota": ""
+      "nota": "Solo se reporta una banda con 5+ respuestas; si no, se agrupa en «Menos de 1 año» y «1 año o más»"
     },
     {
       "codigo": "D4",
       "pregunta": "¿Cuál es tu tipo de vinculación?",
       "opciones": [
-        "Contrato laboral",
-        "Prestación de servicios",
-        "Otro"
+        "Contrato directo con PayJoy",
+        "Contrato temporal"
       ],
-      "nota": ""
+      "nota": "Directos y temporales (gerente del área, 29/11). Solo se cruza con 5+ respuestas por grupo"
     }
   ],
   "cierre": [
@@ -512,10 +554,6 @@
     },
     {
       "codigo": "Q1",
-      "tipo": "abierta"
-    },
-    {
-      "codigo": "Q2",
       "tipo": "abierta"
     }
   ],
@@ -546,5 +584,19 @@
     "desafine": 15,
     "brecha_horizontal": 15,
     "n_minimo": 5
+  },
+  "reporte": {
+    "grupos_d1": {
+      "Merchant Ops": "Merchant Ops",
+      "Logística": "Soporte",
+      "Administración": "Soporte"
+    },
+    "grupos_d2": {
+      "Gerencia del área": "Liderazgo",
+      "Líder de frente": "Liderazgo",
+      "Analista u operación": "Operación"
+    },
+    "cruce_d1_x_d2": false,
+    "nota": "Dec. 29/11: con ~20 personas solo se reportan los márgenes; ningún grupo con n < 5"
   }
 }

@@ -59,7 +59,7 @@ code{font:700 .85em ui-monospace,Menlo,Consolas,monospace;background:var(--soft)
   <div class="wrap">
     <span class="k">Plan de construcción · T-09 a T-11</span>
     <h1>Backend y dashboard <span class="script">CLAVE</span></h1>
-    <p>Cómo pasar de las respuestas del formulario a los índices, y qué tablero construir: uno interno de ejecución, uno general vivo para Delirio, o ambos.</p>
+    <p>Cómo pasar de las respuestas del formulario a los índices, y qué tablero construir: uno interno de ejecución, uno general vivo para la gerencia de Operaciones de PayJoy, o ambos.</p>
   </div>
 </header>
 
@@ -67,7 +67,7 @@ code{font:700 .85em ui-monospace,Menlo,Consolas,monospace;background:var(--soft)
 
 <div class="verdict">
   <h2>Recomendación</h2>
-  <p><b>Un solo backend con dos vistas, pero con inversión desigual.</b> La consola interna se resuelve dentro de Google Sheets en pocas horas, porque se necesita ya, durante la recolección. El esfuerzo de diseño va al <b>dashboard general vivo</b>: es el entregable que pide el profesor, el que se vende en el pitch y el único que le deja valor a Delirio después del curso.</p>
+  <p><b>Un solo backend con dos vistas, pero con inversión desigual.</b> La consola interna se resuelve dentro de Google Sheets en pocas horas, porque se necesita ya, durante la recolección. El esfuerzo de diseño va al <b>dashboard general vivo</b>: es el entregable que pide el profesor, el que se vende en el pitch y el único que le deja valor a MOPS después del curso y el que puede replicarse en los otros países de PayJoy.</p>
   <p>El dashboard vivo se publica como página con los <b>agregados anonimizados incrustados</b> y se republica en cada onda de medición (trimestral). Así se comparte por enlace sin cuentas, no expone respuestas individuales y no depende de servidores que el equipo deba mantener.</p>
 </div>
 
@@ -87,7 +87,7 @@ code{font:700 .85em ui-monospace,Menlo,Consolas,monospace;background:var(--soft)
   </div>
   <div class="card viv">
     <h3>Dashboard general vivo</h3>
-    <p class="note">Para la Dirección de Delirio · semana 4 en adelante</p>
+    <p class="note">Para la gerencia de Operaciones de PayJoy Colombia · semana 4 en adelante</p>
     <ul>
       <li>Índice CLAVE, banda de madurez y Desfase</li>
       <li>Los 5 pilares y 15 factores con % de evidencia</li>
@@ -95,7 +95,7 @@ code{font:700 .85em ui-monospace,Menlo,Consolas,monospace;background:var(--soft)
       <li>Tendencia por onda: la foto que se vuelve video</li>
       <li>Seguimiento de la micro-intervención (C1 antes y después) y del plan de acción</li>
     </ul>
-    <p><b>Valor:</b> estratégico y comercial. Es la "cámara de seguridad" del mandato del módulo. <b>Audiencia:</b> junta, Dirección, profesor y evaluadores. <b>Vida útil:</b> indefinida.</p>
+    <p><b>Valor:</b> estratégico y comercial. Es la "cámara de seguridad" del mandato del módulo. <b>Audiencia:</b> gerente del área, Country Manager, profesor y evaluadores. <b>Vida útil:</b> indefinida.</p>
   </div>
 </div>
 
@@ -104,7 +104,7 @@ code{font:700 .85em ui-monospace,Menlo,Consolas,monospace;background:var(--soft)
   <thead><tr><th>Criterio</th><th>Peso</th><th>A · Solo interno</th><th>B · Solo general vivo</th><th>C · Backend común + consola ligera + dashboard vivo</th></tr></thead>
   <tbody>
     <tr><td>Cumple el mandato del módulo (dashboard simulado a un año)</td><td class="n">25 %</td><td class="n">2</td><td class="n">5</td><td class="n">5</td></tr>
-    <tr><td>Valor para Delirio después del curso</td><td class="n">25 %</td><td class="n">1</td><td class="n">4</td><td class="n">5</td></tr>
+    <tr><td>Valor para MOPS después del curso</td><td class="n">25 %</td><td class="n">1</td><td class="n">4</td><td class="n">5</td></tr>
     <tr><td>Esfuerzo viable en 3 semanas</td><td class="n">20 %</td><td class="n">5</td><td class="n">2</td><td class="n">3</td></tr>
     <tr><td>Protección de la privacidad</td><td class="n">15 %</td><td class="n">5</td><td class="n">3</td><td class="n">4</td></tr>
     <tr><td>Mantenible sin el equipo consultor</td><td class="n">15 %</td><td class="n">3</td><td class="n">3</td><td class="n">4</td></tr>
@@ -140,7 +140,7 @@ code{font:700 .85em ui-monospace,Menlo,Consolas,monospace;background:var(--soft)
     <tr><td><code>ondas</code></td><td>onda_id, fecha_inicio, fecha_cierre, etiqueta (T0 oct-2026, T1…), poblacion_objetivo</td><td>Público</td></tr>
     <tr><td><code>respondentes</code></td><td>resp_id (aleatorio), onda_id, area, nivel, antiguedad, vinculacion, control_ok, duracion_seg, codigo_pareo (opcional, autogenerado)</td><td><span class="tag p">Solo equipo</span></td></tr>
     <tr><td><code>respuestas</code></td><td>resp_id, codigo_item, valor (1–6) · formato largo</td><td><span class="tag p">Solo equipo</span></td></tr>
-    <tr><td><code>abiertas</code></td><td>resp_id, pregunta (Q1/Q2), texto, tema (codificado)</td><td><span class="tag p">Solo equipo</span></td></tr>
+    <tr><td><code>abiertas</code></td><td>resp_id, pregunta (Q1), texto, tema (codificado)</td><td><span class="tag p">Solo equipo</span></td></tr>
     <tr><td><code>agregados</code></td><td>onda_id, nivel_agregacion (org / area / nivel / area×nivel), grupo, indicador (item / factor / pilar / indice / desfase / desafine), valor, evidencia_pct, n, ic_inf, ic_sup, suprimido</td><td>Publicable</td></tr>
     <tr><td><code>acciones</code></td><td>accion_id, pilar, factor, descripcion, responsable, estado, fecha, indicador_pre, indicador_post</td><td>Publicable</td></tr>
   </tbody>
@@ -187,8 +187,8 @@ code{font:700 .85em ui-monospace,Menlo,Consolas,monospace;background:var(--soft)
   <thead><tr><th>Opción</th><th>Ventajas</th><th>Limitaciones</th><th>Uso recomendado</th></tr></thead>
   <tbody>
     <tr class="win"><td><b>Página publicada con agregados incrustados</b> (mismo lenguaje visual del deck)</td><td>Diseño a la medida, narrativa de la clave, enlace compartible sin cuentas, sin servidores</td><td>Se actualiza republicando en cada onda (trimestral)</td><td>Entregable principal</td></tr>
-    <tr><td>Looker Studio sobre la hoja «Agregados»</td><td>Gratis, Delirio puede administrarlo, se actualiza solo</td><td>Diseño limitado, poca animación, cuesta contar la historia de la clave</td><td>Respaldo de autoservicio para Delirio al cierre</td></tr>
-    <tr><td>Página conectada en vivo a Drive</td><td>Datos al instante</td><td>Cada lector necesita cuenta y conector autorizado, y no se puede compartir públicamente: no sirve para la junta de Delirio</td><td>Descartada</td></tr>
+    <tr><td>Looker Studio sobre la hoja «Agregados»</td><td>Gratis, el área puede administrarlo, se actualiza solo</td><td>Diseño limitado, poca animación, cuesta contar la historia de la clave</td><td>Respaldo de autoservicio para MOPS al cierre</td></tr>
+    <tr><td>Página conectada en vivo a Drive</td><td>Datos al instante</td><td>Cada lector necesita cuenta y conector autorizado, y no se puede compartir públicamente: no sirve para presentarlo al Country Manager</td><td>Descartada</td></tr>
     <tr><td>Aplicación a medida (base de datos + web)</td><td>Máxima flexibilidad</td><td>Sobredimensionada para 3 semanas y sin quién la mantenga</td><td>Descartada</td></tr>
   </tbody>
 </table></div>
@@ -201,7 +201,7 @@ code{font:700 .85em ui-monospace,Menlo,Consolas,monospace;background:var(--soft)
     <tr><td>2 → 3</td><td>Monitoreo</td><td>Revisión diaria de cobertura y recordatorios por celda</td><td class="n">3 h</td><td>Kathe, Jorge Mario</td></tr>
     <tr><td>3 · análisis</td><td>Agregados T0 + psicometría</td><td>Cierre de la muestra, limpieza, α/ω/r<sub>wg</sub>, codificación de abiertas, exportación JSON</td><td class="n">8–10 h</td><td>Equipo analítico (T-10)</td></tr>
     <tr><td>4 · dashboard</td><td>Dashboard vivo v1</td><td>Vistas 1–4 y 6 con datos T0; vista 5 con proyección rotulada; medición pre y post del taller</td><td class="n">12–16 h</td><td>Jose (T-11) · Paola (contenido)</td></tr>
-    <tr><td>5 · pitch</td><td>Pulido y traspaso</td><td>Pruebas de accesibilidad, traspaso de la hoja a una cuenta de Delirio, plantilla de Looker Studio de respaldo, guion del pitch</td><td class="n">6 h</td><td>Todo el equipo (T-13 a T-15)</td></tr>
+    <tr><td>5 · pitch</td><td>Pulido y traspaso</td><td>Pruebas de accesibilidad, traspaso de la hoja a una cuenta de PayJoy, plantilla de Looker Studio de respaldo, guion del pitch</td><td class="n">6 h</td><td>Todo el equipo (T-13 a T-15)</td></tr>
   </tbody>
 </table></div>
 
@@ -211,9 +211,9 @@ code{font:700 .85em ui-monospace,Menlo,Consolas,monospace;background:var(--soft)
   <tbody>
     <tr><td>Baja tasa de respuesta en el elenco</td><td>Correo de expectativa de la Directora, formulario apto para celular, recordatorios por celda desde la consola</td></tr>
     <tr><td>Reidentificación en áreas pequeñas</td><td>Formulario sin correo, categorías amplias, supresión n &lt; 5 aplicada en el backend antes de exportar</td></tr>
-    <tr><td>Muestra demasiado pequeña para conclusiones finas</td><td>Reportar magnitudes con intervalos y agrupar áreas (Escena / Oficina) en lugar de forzar cruces</td></tr>
+    <tr><td>Muestra demasiado pequeña para conclusiones finas</td><td>Reportar magnitudes con intervalos y agrupar frentes (Soporte = Logística + Administración; Liderazgo = Gerencia + Líderes) en lugar de forzar cruces</td></tr>
     <tr><td>Datos simulados confundidos con reales</td><td>Rotular cada valor simulado como "proyección" en el visual y en la leyenda; nunca mezclarlos en el índice T0</td></tr>
-    <tr><td>Dependencia del equipo tras el curso</td><td>Traspaso de la hoja a Delirio, guía de una página para republicar cada onda y Looker Studio como respaldo</td></tr>
+    <tr><td>Dependencia del equipo tras el curso</td><td>Traspaso de la hoja a PayJoy, guía de una página para republicar cada onda y Looker Studio como respaldo</td></tr>
   </tbody>
 </table></div>
 
