@@ -15,6 +15,7 @@ Cada versión publicada tiene una etiqueta `vX.Y.Z` en Git. Cuando un cambio nac
 - Modelo adaptado a MOPS: perfil D1–D4, 45 ítems con referente mixto, pilares V y E, factor E1 Público → Cliente, formulario, banner y correos con plantilla pública más uno de cierre (D-010 a D-014).
 - `puntuar_clave.py` reporta por grupos (Merchant Ops, Soporte, Liderazgo, Operación) desde `modelo-clave.json › reporte`; se elimina Q2.
 - `simulacion/mops-n20/`: Liderazgo (n = 5) solo se publica si responden los 5 líderes (p = 0,59 con 90 % de respuesta).
+- Deck, one-pager, ficha técnica, plan del dashboard, README de la V0, metáfora, escala, taller C1 y especificación del dashboard sin referencias a Delirio: guion de 90 segundos contado como el ritmo de la operación (D-012), E1 Cliente, perfil D1–D4 y referente mixto (D-010) en todas las piezas; las 45 fichas del deck salen de `items.json`. La simulación n = 50 queda rotulada como previa al pivote.
 - `.gitignore` excluye `*.m4a`, `*.opus` y `Contexto/privado/` (entrevista y transcripción de PayJoy quedan locales).
 
 ### Cambiado

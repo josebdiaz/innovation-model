@@ -3,19 +3,19 @@ title: "Modelo CLAVE — Versión 0"
 version: "V0"
 fecha: "2026-10-09"
 estado: "Borrador para refinamiento"
-cliente: "Fundación Delirio"
+cliente: "PayJoy Colombia — Merchant Operations (MOPS)"
 equipo: "Grupo 4 — MGinn Icesi"
 tareas_ancla: ["T-04", "T-05", "T-06"]
 ---
 
 # Modelo CLAVE — V0
 
-Megamodelo propio para diagnosticar el sistema y la cultura de innovación de Fundación Delirio.
+Megamodelo propio para diagnosticar el sistema y la cultura de innovación del área de Operaciones (Merchant Operations, MOPS) de PayJoy Colombia. Nació para Fundación Delirio y se adaptó el 29/11/2026 (D-009 a D-014).
 **5 pilares × 3 factores × 3 indicadores = 45 ítems**, escala Likert forzada de 6 puntos.
 
 Archivos de esta versión:
 
-- `modelo-clave-v0.html`: deck animado de 21 láminas para la junta (flechas o deslizar para avanzar; tecla N para notas).
+- `modelo-clave-v0.html`: deck animado de 25 láminas para la gerencia (flechas o deslizar para avanzar; tecla N para notas).
 - `onepager-racional.html`: racional del modelo en una página.
 - `ficha-tecnica.html`: descripción técnica y académica (constructo, puntuación, agregación, validación, ética, referencias).
 - `plan-backend-dashboard.html`: plan de backend, consola interna y dashboard vivo.
@@ -40,7 +40,7 @@ En la salsa, la clave es el patrón de cinco golpes que ordena a la orquesta. Si
 - **Coherencia con la cebolla de clase:** propósito (C) → personas y clima (L) → infraestructura y herramientas (A) → gobernanza del proceso (V) → resultados de valor (E).
 - **Foto y video:** el diagnóstico es la foto; el dashboard será el video de la misma clave mes a mes.
 
-**Guion de 90 segundos (junta):** "Delirio sabe mejor que nadie que un show no depende del mejor solista sino de que todos entren en clave. La innovación funciona igual. Tiene cinco golpes: una Conducción que marca el rumbo, unos Lazos de confianza que permiten arriesgar, unos Activos que dan tiempo, dinero y tecnología, una Vía clara para que las ideas lleguen a escena y un Efecto que el público y las finanzas sienten. Este diagnóstico escucha a toda la orquesta, desde la dirección hasta la tarima, y nos dice qué golpe se está cruzando."
+**Guion de 90 segundos (junta):** "Operaciones no hace la venta: la hace posible. Y como en una orquesta de salsa, el resultado no depende del mejor solista sino de que todos entren en clave. La innovación funciona igual. Tiene cinco golpes: una Conducción que marca el rumbo, unos Lazos de confianza que permiten arriesgar, unos Activos que dan tiempo, dinero y tecnología, una Vía clara para que las ideas lleguen a la operación y a los comercios, y un Efecto que Ventas y los comercios sienten. Este diagnóstico escucha a toda el área, desde la gerencia hasta la operación en cada ciudad, y nos dice qué golpe se está cruzando."
 
 ---
 
@@ -60,13 +60,13 @@ En la salsa, la clave es el patrón de cinco golpes que ordena a la orquesta. Si
 | A1 | Talento | Formación en innovación, fluidez digital, alfabetización en IA | Rao: Personas · TLA: Capacidad · mandato Naranjo |
 | A2 | Inversión | Tiempo y dinero protegidos para probar | TLA: Tiempo, Dinero · Rao: Proyectos · Hutch: Tiempo para participar |
 | A3 | Tecnología | Licencias de IA, plataformas colaborativas, uso real | Rao: Sistemas · Pentagrowth: Instrumentar · mandato Naranjo |
-| **V** | **VÍA** | Proceso que recorre una idea hasta la escena | |
+| **V** | **VÍA** | Proceso que recorre una idea hasta la operación y el comercio | |
 | V1 | Ideación | Canales, registro y fuentes de ideas | Jakopec (I, P) · Rao: Idear · Woods (HYPE Canvas) · McKinsey: Discover |
 | V2 | Experimentación | Pruebas a pequeña escala y prototipos | Rao: Dar forma · TLA: Hipótesis comprobables · McKinsey: Evolve |
 | V3 | Escalamiento | Criterios, decisión e implementación | Rao: Capturar · Hutch: Gobernanza · Jakopec (P): decisor · McKinsey: Accelerate, Scale |
-| **E** | **EFECTO** | Resultados de valor | |
-| E1 | Público | Experiencias y audiencias nuevas | Rao: Éxito externo · Jakopec (I) |
-| E2 | Sostenibilidad | Ingresos, eficiencia, impacto social | Rao: Éxito empresa · Pentagrowth · misión social |
+| **E** | **EFECTO** | Valor que el área entrega a Ventas y a los comercios | |
+| E1 | Cliente | Servicios y mejoras para los comercios y para Ventas (cliente interno) | Rao: Éxito externo · Jakopec (I) · rol de área de servicio |
+| E2 | Sostenibilidad | Ventas facilitadas, eficiencia y capacidad operativa | Rao: Éxito empresa · Pentagrowth: Agregar |
 | E3 | Medición | Indicadores de innovación y su revisión | IBM: métricas · Jakopec (S) · TLA: Medir el progreso |
 
 El bloque *Valores* de Rao & Weintraub no se mide como pilar aparte: se observa a través de conductas en Lazos.
@@ -108,25 +108,25 @@ Brecha horizontal = área máx − área mín       → > 15 = silo
 
 | Código | Pregunta | Opciones |
 |---|---|---|
-| D1 | ¿En qué área trabajas principalmente? | Dirección General · Producción artística · Producción técnica y logística · Comercial y mercadeo · Administrativa y financiera · Proyectos sociales y formación *(provisional, T-03)* |
-| D2 | ¿Cuál es tu nivel de responsabilidad? | Dirección · Mandos medios · Operación (artistas, técnicos, staff) |
-| D3 | ¿Cuánto tiempo llevas en Delirio? | < 1 año · 1–3 · 3–5 · > 5 años |
-| D4 | ¿Cuál es tu tipo de vinculación? | Contrato laboral · Prestación de servicios · Otro |
+| D1 | ¿En qué frente del área de Operaciones trabajas? | Merchant Ops · Logística · Administración · Gerencia del área *(se reporta: Merchant Ops y Soporte = Logística + Administración, D-011)* |
+| D2 | ¿Cuál es tu nivel de responsabilidad? | Gerencia del área · Líder de frente · Analista u operación *(se reporta: Liderazgo y Operación, sin cruces D1 × D2, D-014)* |
+| D3 | ¿Cuánto tiempo llevas en PayJoy? | < 1 año · 1–3 · 3–5 · > 5 años |
+| D4 | ¿Cuál es tu tipo de vinculación? | Contrato directo con PayJoy · Contrato temporal |
 
-Anonimato: ningún cruce con menos de 5 respuestas por celda.
+Anonimato: ningún cruce con menos de 5 respuestas por celda. Fuente de verdad: `elementos/05-perfil/variables-perfil.csv`.
 
 ---
 
 ## 5. Batería
 
-Ver `bateria-v0.csv`: 45 ítems + control de atención Q0 + abiertas Q1 y Q2. Incluye 7 ítems contemporáneos (5 IA, 2 digital).
+Ver `bateria-v0.csv`: 45 ítems + control de atención Q0 + abierta opcional Q1 (Q2 se eliminó en el pivote). Incluye 7 ítems contemporáneos (5 IA, 2 digital).
 
 ---
 
 ## 6. Pendientes para V1
 
-- Refinar metáfora y vocabulario con el contexto de experiencia previa en Delirio (`Contexto/contexto-consultor.md`).
+- Contar la clave como el ritmo de la operación en todas las piezas (D-012).
 - Incorporar el diseño que entregará el equipo.
-- Ajustar D1 con el organigrama actual (T-03).
-- Piloto cognitivo con 3 a 5 personas de Delirio.
+- Confirmar D1 y D4 con el organigrama de Rippling (T-03).
+- Piloto cognitivo con 3 a 5 personas de MOPS, al menos una de Soporte.
 - Validar alfa de Cronbach ≥ 0,70 por pilar tras la recolección.
