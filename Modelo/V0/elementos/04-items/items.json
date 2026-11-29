@@ -3,28 +3,28 @@
     "codigo": "C1.1",
     "pilar": "Conducción",
     "factor": "Propósito",
-    "item": "En Delirio existe una definición escrita de qué significa innovar para la organización.",
+    "item": "PayJoy tiene una definición escrita de qué significa innovar para la compañía.",
     "tipo": "base"
   },
   {
     "codigo": "C1.2",
     "pilar": "Conducción",
     "factor": "Propósito",
-    "item": "En mi equipo, las personas saben explicar qué tipo de innovación busca Delirio.",
+    "item": "En mi equipo, las personas saben explicar qué tipo de innovación busca el área de Operaciones.",
     "tipo": "base"
   },
   {
     "codigo": "C1.3",
     "pilar": "Conducción",
     "factor": "Propósito",
-    "item": "El plan estratégico de Delirio incluye metas de innovación con fecha de cumplimiento.",
+    "item": "El plan estratégico de PayJoy Colombia incluye metas de innovación con fecha de cumplimiento.",
     "tipo": "base"
   },
   {
     "codigo": "C2.1",
     "pilar": "Conducción",
     "factor": "Patrocinio",
-    "item": "La Dirección General dedica tiempo de su agenda a revisar iniciativas de innovación.",
+    "item": "La gerencia del área de Operaciones dedica tiempo de su agenda a revisar iniciativas de innovación.",
     "tipo": "base"
   },
   {
@@ -38,35 +38,35 @@
     "codigo": "C2.3",
     "pilar": "Conducción",
     "factor": "Patrocinio",
-    "item": "Cada iniciativa de innovación tiene un directivo que responde por sus resultados.",
+    "item": "Cada iniciativa de innovación del área de Operaciones tiene un líder que responde por sus resultados.",
     "tipo": "base"
   },
   {
     "codigo": "C3.1",
     "pilar": "Conducción",
     "factor": "Comunicación",
-    "item": "Delirio informa a todo el personal los avances de sus proyectos de innovación al menos una vez por trimestre.",
+    "item": "El área de Operaciones informa a todo el equipo los avances de sus proyectos de innovación al menos una vez por trimestre.",
     "tipo": "base"
   },
   {
     "codigo": "C3.2",
     "pilar": "Conducción",
     "factor": "Comunicación",
-    "item": "Los directivos conversan directamente con el personal operativo sobre ideas nuevas.",
+    "item": "Los líderes del área de Operaciones conversan directamente con el personal de operación sobre ideas nuevas.",
     "tipo": "base"
   },
   {
     "codigo": "C3.3",
     "pilar": "Conducción",
     "factor": "Comunicación",
-    "item": "Delirio ha comunicado a sus equipos una política oficial sobre el uso de Inteligencia Artificial en el trabajo.",
+    "item": "PayJoy ha comunicado a sus equipos una política oficial sobre el uso de Inteligencia Artificial en el trabajo.",
     "tipo": "IA"
   },
   {
     "codigo": "L1.1",
     "pilar": "Lazos",
     "factor": "Seguridad",
-    "item": "En Delirio, una persona puede cuestionar la forma habitual de hacer las cosas sin sufrir represalias.",
+    "item": "En el área de Operaciones, una persona puede cuestionar la forma habitual de hacer las cosas sin sufrir represalias.",
     "tipo": "base"
   },
   {
@@ -87,49 +87,49 @@
     "codigo": "L2.1",
     "pilar": "Lazos",
     "factor": "Colaboración",
-    "item": "Personas de distintas áreas trabajan en un mismo equipo para desarrollar proyectos nuevos.",
+    "item": "Personas del área de Operaciones trabajan en un mismo equipo con personas de otras áreas (ej. Ventas, Línea de Crédito) para desarrollar proyectos nuevos.",
     "tipo": "base"
   },
   {
     "codigo": "L2.2",
     "pilar": "Lazos",
     "factor": "Colaboración",
-    "item": "Las áreas comparten información entre sí sin necesidad de una solicitud formal.",
+    "item": "Los frentes del área de Operaciones comparten información entre sí sin necesidad de una solicitud formal.",
     "tipo": "base"
   },
   {
     "codigo": "L2.3",
     "pilar": "Lazos",
     "factor": "Colaboración",
-    "item": "Delirio desarrolla proyectos nuevos junto con aliados externos (ej. universidades, marcas, colectivos culturales).",
+    "item": "El área de Operaciones desarrolla proyectos nuevos junto con aliados externos (ej. comercios, cadenas retail, operadores logísticos).",
     "tipo": "base"
   },
   {
     "codigo": "L3.1",
     "pilar": "Lazos",
     "factor": "Reconocimiento",
-    "item": "Delirio reconoce públicamente a quienes proponen ideas que llegan a implementarse.",
+    "item": "El área de Operaciones reconoce públicamente a quienes proponen ideas que llegan a implementarse.",
     "tipo": "base"
   },
   {
     "codigo": "L3.2",
     "pilar": "Lazos",
     "factor": "Reconocimiento",
-    "item": "La evaluación de desempeño de Delirio incluye la contribución a la innovación.",
+    "item": "La evaluación de desempeño de las personas del área de Operaciones incluye la contribución a la innovación.",
     "tipo": "base"
   },
   {
     "codigo": "L3.3",
     "pilar": "Lazos",
     "factor": "Reconocimiento",
-    "item": "Participar en proyectos de innovación abre oportunidades de crecimiento dentro de Delirio.",
+    "item": "Participar en proyectos de innovación abre oportunidades de crecimiento para las personas del área de Operaciones.",
     "tipo": "base"
   },
   {
     "codigo": "A1.1",
     "pilar": "Activos",
     "factor": "Talento",
-    "item": "Delirio ofrece formación en métodos de innovación (ej. design thinking, prototipado).",
+    "item": "El área de Operaciones ofrece formación en métodos de innovación (ej. design thinking, prototipado).",
     "tipo": "base"
   },
   {
@@ -143,42 +143,42 @@
     "codigo": "A1.3",
     "pilar": "Activos",
     "factor": "Talento",
-    "item": "Delirio ha capacitado a su personal en el uso de herramientas de Inteligencia Artificial.",
+    "item": "Las personas del área de Operaciones han recibido capacitación en el uso de herramientas de Inteligencia Artificial.",
     "tipo": "IA"
   },
   {
     "codigo": "A2.1",
     "pilar": "Activos",
     "factor": "Inversión",
-    "item": "Delirio cuenta con un presupuesto exclusivo para probar ideas nuevas.",
+    "item": "El área de Operaciones cuenta con un presupuesto exclusivo para probar ideas nuevas.",
     "tipo": "base"
   },
   {
     "codigo": "A2.2",
     "pilar": "Activos",
     "factor": "Inversión",
-    "item": "Las personas disponen de tiempo dentro de su jornada para trabajar en ideas nuevas.",
+    "item": "Las personas del área de Operaciones disponen de tiempo dentro de su jornada para trabajar en ideas nuevas.",
     "tipo": "base"
   },
   {
     "codigo": "A2.3",
     "pilar": "Activos",
     "factor": "Inversión",
-    "item": "Delirio gestiona financiación externa (ej. convocatorias, becas, patrocinios) para proyectos de innovación.",
+    "item": "El área de Operaciones obtiene apoyo de otras áreas de PayJoy (ej. Tecnología, Producto, equipos regionales) para sus proyectos de innovación.",
     "tipo": "base"
   },
   {
     "codigo": "A3.1",
     "pilar": "Activos",
     "factor": "Tecnología",
-    "item": "Delirio paga licencias de herramientas de Inteligencia Artificial para uso del personal.",
+    "item": "PayJoy paga licencias de herramientas de Inteligencia Artificial para uso del personal.",
     "tipo": "IA"
   },
   {
     "codigo": "A3.2",
     "pilar": "Activos",
     "factor": "Tecnología",
-    "item": "Los equipos coordinan sus proyectos en plataformas digitales colaborativas (ej. Miro, Notion, Google Workspace).",
+    "item": "Los frentes del área de Operaciones coordinan sus proyectos en plataformas digitales colaborativas (ej. Miro, Notion, Google Workspace).",
     "tipo": "Digital"
   },
   {
@@ -192,49 +192,49 @@
     "codigo": "V1.1",
     "pilar": "Vía",
     "factor": "Ideación",
-    "item": "Delirio tiene un canal formal para que cualquier persona proponga ideas.",
+    "item": "El área de Operaciones tiene un canal formal para que cualquier persona proponga ideas.",
     "tipo": "base"
   },
   {
     "codigo": "V1.2",
     "pilar": "Vía",
     "factor": "Ideación",
-    "item": "Las ideas propuestas quedan registradas en un repositorio central.",
+    "item": "Las ideas propuestas en el área de Operaciones quedan registradas en un repositorio central.",
     "tipo": "base"
   },
   {
     "codigo": "V1.3",
     "pilar": "Vía",
     "factor": "Ideación",
-    "item": "Delirio usa la retroalimentación del público como insumo para crear propuestas nuevas.",
+    "item": "El área de Operaciones usa la retroalimentación de los comercios como insumo para crear propuestas nuevas.",
     "tipo": "base"
   },
   {
     "codigo": "V2.1",
     "pilar": "Vía",
     "factor": "Experimentación",
-    "item": "Antes de lanzar una propuesta nueva, Delirio la prueba a pequeña escala.",
+    "item": "Antes de implementar un cambio con los comercios, el área de Operaciones lo prueba a pequeña escala (ej. un piloto en una ciudad).",
     "tipo": "base"
   },
   {
     "codigo": "V2.2",
     "pilar": "Vía",
     "factor": "Experimentación",
-    "item": "Los equipos construyen prototipos de bajo costo para validar ideas.",
+    "item": "Los equipos del área de Operaciones construyen prototipos de bajo costo para validar ideas.",
     "tipo": "base"
   },
   {
     "codigo": "V2.3",
     "pilar": "Vía",
     "factor": "Experimentación",
-    "item": "Los equipos usan Inteligencia Artificial en la etapa de generación de ideas.",
+    "item": "Los equipos del área de Operaciones usan Inteligencia Artificial en la etapa de generación de ideas.",
     "tipo": "IA"
   },
   {
     "codigo": "V3.1",
     "pilar": "Vía",
     "factor": "Escalamiento",
-    "item": "El personal conoce los criterios con los que Delirio selecciona qué ideas desarrollar.",
+    "item": "El personal conoce los criterios con los que el área de Operaciones selecciona qué ideas desarrollar.",
     "tipo": "base"
   },
   {
@@ -248,70 +248,70 @@
     "codigo": "V3.3",
     "pilar": "Vía",
     "factor": "Escalamiento",
-    "item": "Las ideas aprobadas se implementan dentro de un plazo definido.",
+    "item": "Las ideas aprobadas se implementan en la operación dentro de un plazo definido.",
     "tipo": "base"
   },
   {
     "codigo": "E1.1",
     "pilar": "Efecto",
-    "factor": "Público",
-    "item": "En los últimos 12 meses, Delirio lanzó al menos una experiencia nueva para su público.",
+    "factor": "Cliente",
+    "item": "En los últimos 12 meses, el área de Operaciones lanzó al menos un servicio nuevo para los comercios.",
     "tipo": "base"
   },
   {
     "codigo": "E1.2",
     "pilar": "Efecto",
-    "factor": "Público",
-    "item": "En los últimos 12 meses, Delirio atrajo segmentos de público que antes no asistían.",
+    "factor": "Cliente",
+    "item": "En los últimos 12 meses, el área de Operaciones implementó al menos una mejora solicitada por el equipo de Ventas.",
     "tipo": "base"
   },
   {
     "codigo": "E1.3",
     "pilar": "Efecto",
-    "factor": "Público",
-    "item": "Los cambios introducidos en el último año han mejorado la experiencia del público.",
+    "factor": "Cliente",
+    "item": "Los cambios que introdujo el área de Operaciones en el último año han mejorado la experiencia de los comercios.",
     "tipo": "base"
   },
   {
     "codigo": "E2.1",
     "pilar": "Efecto",
     "factor": "Sostenibilidad",
-    "item": "Las innovaciones de Delirio han generado nuevas fuentes de ingreso.",
+    "item": "Las innovaciones del área de Operaciones han contribuido a aumentar las ventas.",
     "tipo": "base"
   },
   {
     "codigo": "E2.2",
     "pilar": "Efecto",
     "factor": "Sostenibilidad",
-    "item": "Las mejoras en procesos internos han reducido los tiempos de operación.",
+    "item": "Las mejoras en procesos internos del área de Operaciones han reducido los tiempos de operación.",
     "tipo": "base"
   },
   {
     "codigo": "E2.3",
     "pilar": "Efecto",
     "factor": "Sostenibilidad",
-    "item": "La innovación ha ampliado el impacto social de la Fundación en sus comunidades.",
+    "item": "La innovación ha permitido al área de Operaciones atender más comercios con el mismo equipo.",
     "tipo": "base"
   },
   {
     "codigo": "E3.1",
     "pilar": "Efecto",
     "factor": "Medición",
-    "item": "Delirio mide los resultados de sus iniciativas de innovación con indicadores definidos.",
+    "item": "El área de Operaciones mide los resultados de sus iniciativas de innovación con indicadores definidos.",
     "tipo": "base"
   },
   {
     "codigo": "E3.2",
     "pilar": "Efecto",
     "factor": "Medición",
-    "item": "La Dirección revisa los indicadores de innovación en sus reuniones periódicas.",
+    "item": "La gerencia del área de Operaciones revisa los indicadores de innovación en sus reuniones periódicas.",
     "tipo": "base"
   },
   {
     "codigo": "E3.3",
     "pilar": "Efecto",
     "factor": "Medición",
-    "item": "Delirio mide la satisfacción del público con cada propuesta nueva.",
+    "item": "El área de Operaciones mide la satisfacción de los comercios con cada servicio nuevo.",
     "tipo": "base"
   }
 ]

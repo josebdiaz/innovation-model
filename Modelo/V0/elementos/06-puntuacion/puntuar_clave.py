@@ -9,6 +9,7 @@ Solo usa la biblioteca estándar de Python.
 """
 import csv
 import json
+import pathlib
 import statistics as st
 import sys
 
@@ -18,9 +19,20 @@ ITEMS = [f + "." + str(k) for f in FACTORES for k in (1, 2, 3)]
 N_MIN = 5
 UMBRAL_DESFASE, UMBRAL_DESAFINE, UMBRAL_SILO = 20, 15, 15
 BANDAS = [(85, "Transformando"), (70, "Adaptando"), (50, "Emergiendo"), (0, "Entrando")]
-NIVEL_CABEZA = "Dirección"
-# Base de la organización: etiqueta del formulario (sync 7 nov) y la anterior, por compatibilidad.
-NIVEL_BASE = ("Asistencia, operación o staff", "Operación")
+# Grupos de reporte (dec. 29/11, PayJoy MOPS): se leen de modelo-clave.json › reporte.
+# Una respuesta de D1 sin grupo (ej. «Gerencia del área») no entra al corte por área.
+_MODELO = pathlib.Path(__file__).resolve().parent.parent / "modelo-clave.json"
+_REP = json.loads(_MODELO.read_text(encoding="utf-8")).get("reporte", {}) if _MODELO.exists() else {}
+GRUPOS = {"D1": _REP.get("grupos_d1"), "D2": _REP.get("grupos_d2")}
+ORGANIZACION = "MOPS" if _REP else "Delirio"
+NIVEL_CABEZA = ("Liderazgo", "Dirección")
+# Base de la organización: etiqueta vigente y las anteriores, por compatibilidad.
+NIVEL_BASE = ("Operación", "Asistencia, operación o staff")
+
+
+def grupo(var, valor):
+    m = GRUPOS.get(var)
+    return valor if m is None else m.get(valor)
 
 
 def banda(v):
@@ -76,17 +88,19 @@ def main(entrada, salida=None):
         if (fila.get("Q0") or "").strip() != "2":  # control de atención: "En desacuerdo"
             continue
         s, f, p, i = puntuar_persona(fila)
-        personas.append({"perfil": {k: fila.get(k, "") for k in ("D1", "D2", "D3", "D4")},
+        personas.append({"perfil": {k: grupo(k, fila.get(k, "")) if k in GRUPOS else fila.get(k, "")
+                                    for k in ("D1", "D2", "D3", "D4")},
                          "s": s, "f": f, "p": p, "i": i})
-    res = {"organizacion": resumen(personas, "Delirio"), "por_area": [], "por_nivel": [], "desafine": {}}
+    res = {"organizacion": resumen(personas, ORGANIZACION), "por_area": [], "por_nivel": [], "desafine": {}}
     for var, clave in (("D1", "por_area"), ("D2", "por_nivel")):
-        for g in sorted({x["perfil"][var] for x in personas}):
+        for g in sorted({x["perfil"][var] for x in personas} - {None}):
             res[clave].append(resumen([x for x in personas if x["perfil"][var] == g], g))
     niveles = {r["grupo"]: r for r in res["por_nivel"] if not r["suprimido"]}
     base = next((b for b in NIVEL_BASE if b in niveles), None)
-    if NIVEL_CABEZA in niveles and base:
+    cabeza = next((c for c in NIVEL_CABEZA if c in niveles), None)
+    if cabeza and base:
         for pi in PILARES:
-            d, o = niveles[NIVEL_CABEZA]["pilares"][pi], niveles[base]["pilares"][pi]
+            d, o = niveles[cabeza]["pilares"][pi], niveles[base]["pilares"][pi]
             if d is not None and o is not None:
                 res["desafine"][pi] = {"valor": round(d - o, 1), "alerta": abs(d - o) > UMBRAL_DESAFINE}
     areas = [r for r in res["por_area"] if not r["suprimido"]]
