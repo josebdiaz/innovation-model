@@ -85,7 +85,7 @@ def main(entrada, salida=None):
     filas = list(csv.DictReader(open(entrada, encoding="utf-8")))
     personas = []
     for fila in filas:
-        if (fila.get("Q0") or "").strip() != "2":  # control de atención: "En desacuerdo"
+        if (fila.get("Q0") or "").strip() not in ("1", "2"):  # control de atención (D-015): extremo en desacuerdo
             continue
         s, f, p, i = puntuar_persona(fila)
         personas.append({"perfil": {k: grupo(k, fila.get(k, "")) if k in GRUPOS else fila.get(k, "")

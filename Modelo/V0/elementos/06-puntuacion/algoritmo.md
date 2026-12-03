@@ -12,7 +12,7 @@ Brecha horizontal H = máx área − mín área               por pilar · > 15 
 ```
 
 - Agregado organizacional: media de los encuestados válidos, con desviación estándar e intervalo bootstrap al 95 % (cálculo fuera de línea).
-- Se excluyen los casos que fallan el control de atención (Q0 distinto de 2).
+- Se excluyen los casos que fallan el control de atención (Q0 distinto de 1 o 2, D-015).
 - Ningún grupo con n < 5 se publica.
 - Pesos iguales *a priori*; se recalibran tras la primera medición. Bandas y umbrales son convenciones interpretativas sujetas a calibración (ver `ficha-tecnica.html`).
 
