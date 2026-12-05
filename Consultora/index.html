@@ -285,6 +285,22 @@ details p{padding:0 56px 28px 0;color:var(--suave);font-size:17px}
 .contacto h2 .script{color:var(--sol);font-size:.86em}
 .contacto p{font-size:20px;max-width:42ch;margin:26px 0 38px;color:rgba(255,248,230,.86)}
 .contacto .cta{display:flex;flex-wrap:wrap;gap:12px}
+.reg-g{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:start;margin-top:8px}
+.reg-g > p{margin-top:0}
+.reg{position:relative;z-index:1;display:flex;flex-direction:column;gap:16px;background:rgba(36,16,79,.94);box-shadow:0 24px 60px rgba(23,10,51,.35);border:1px solid rgba(255,248,230,.14);border-radius:var(--r);padding:28px}
+.reg .f2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.reg label{display:flex;flex-direction:column;gap:8px;font:700 13px/1.2 var(--body);letter-spacing:.06em;text-transform:uppercase;color:rgba(255,248,230,.8)}
+.reg .opc{text-transform:none;letter-spacing:0;font-weight:600;opacity:.7}
+.reg input,.reg select,.reg textarea{font:500 16px/1.4 var(--body);color:var(--tinta);background:var(--papel);border:2px solid transparent;border-radius:12px;padding:12px 14px;letter-spacing:0;text-transform:none;width:100%}
+.reg textarea{resize:vertical}
+.reg input:focus,.reg select:focus,.reg textarea:focus{outline:none;border-color:var(--sol)}
+.reg [aria-invalid="true"]{border-color:var(--rosa)}
+.reg .chk-l{flex-direction:row;align-items:flex-start;gap:12px;text-transform:none;letter-spacing:0;font:500 14px/1.5 var(--body)}
+.reg .chk-l input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--sol)}
+.reg .btn{align-self:flex-start}
+.reg-m{font:600 15px/1.5 var(--body)!important;max-width:none!important;margin:0!important;min-height:1.5em;color:var(--sol)}
+@media (max-width:900px){.reg-g{grid-template-columns:1fr;gap:28px}.reg .f2{grid-template-columns:1fr}}
+
 
 footer{background:var(--tinta);color:rgba(255,248,230,.62);padding:56px 0 40px;font-size:15px}
 footer .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px;padding-bottom:36px;border-bottom:1px solid rgba(255,248,230,.1)}
@@ -365,7 +381,7 @@ footer .bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;p
       <a href="#modelo">Modelo</a>
       <a href="#caso">Caso</a>
       <a href="#equipo">Equipo</a>
-      <a class="btn btn-sol" href="#contacto">Agenda una conversación</a>
+      <a class="btn btn-sol" href="#registro">Agenda una conversación</a>
     </div></nav>
   </div>
 </header>
@@ -381,7 +397,7 @@ footer .bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;p
         <h1 id="h-hero">Que tu organización entre <span class="script">en clave.</span></h1>
         <p class="lead">Diagnosticamos, afinamos y acompañamos la cultura de innovación de tu equipo, desde la dirección hasta la operación.</p>
         <div class="cta">
-          <a class="btn btn-sol" href="#contacto">Agenda una conversación <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-sol" href="#registro">Agenda una conversación <span class="arr" aria-hidden="true">→</span></a>
           <a class="btn btn-ghost" href="#modelo">Conoce el modelo</a>
         </div>
       </div>
@@ -476,18 +492,9 @@ footer .bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;p
         </article>
       </div>
     </div>
-    <div class="inv rv" id="inversion">
-      <div class="inv-h"><p class="eyebrow">Inversión vs. impacto</p><h3>Un precio claro, ajustado a tu tamaño.</h3><p>A mayor inversión, más pilares trabajados, más mediciones y más cambio demostrado. Valores en pesos colombianos, antes de IVA, para organizaciones de 21 a 60 personas.</p>
-        <a class="btn btn-ink" href="https://claude.ai/artifact/58ey7Zt2FS4qyTgwVcSuMT" target="_blank" rel="noopener">Arma tu cotización <span class="arr" aria-hidden="true">→</span></a></div>
-      <div class="inv-t">
-        <table><thead><tr><th scope="col">Paquete o producto</th><th scope="col">Duración</th><th scope="col" class="pz">Inversión base</th></tr></thead><tbody><tr><th scope="row">Enciende</th><td>6 semanas</td><td class="pz">$9.500.000</td></tr><tr><th scope="row">Potencia</th><td>8 semanas</td><td class="pz">$18.500.000</td></tr><tr><th scope="row">Acelera</th><td>10 semanas</td><td class="pz">$26.500.000</td></tr><tr><th scope="row">Evoluciona</th><td>16 semanas</td><td class="pz">$39.500.000</td></tr><tr><th scope="row">Integra IA</th><td>8 semanas</td><td class="pz">$22.500.000</td></tr><tr><th scope="row">Optimiza</th><td>8 semanas</td><td class="pz">$19.500.000</td></tr></tbody></table>
-        <p class="inv-n">Después de cualquier paquete: medición trimestral con tablero por $4.500.000 + IVA.</p>
-      </div>
-      <div class="inv-s"><p class="inv-l">Ajuste por tamaño</p><ul><li><span>Hasta 20 personas</span><b>−35 %</b></li><li class="base"><span>21 a 60 personas</span><b>Precio base</b></li><li><span>61 a 150 personas</span><b>+25 %</b></li><li><span>151 a 300 personas</span><b>+50 %</b></li><li><span>301 a 500 personas</span><b>+80 %</b></li><li><span>Más de 500 o varias sedes</span><b>A la medida</b></li></ul></div>
-    </div>
     <div class="nota rv">
-      <p><strong>La primera conversación no tiene costo.</strong> En 30 minutos entendemos tu reto y te decimos por dónde empezaríamos.</p>
-      <a class="btn btn-ink" href="#contacto">Agenda una conversación <span class="arr" aria-hidden="true">→</span></a>
+      <p><strong>Cada propuesta se ajusta a tu tamaño y a tu momento.</strong> Te enviamos la cotización después de la primera conversación, que no tiene costo.</p>
+      <a class="btn btn-ink" href="#registro">Regístrate <span class="arr" aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
@@ -612,10 +619,26 @@ footer .bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;p
   <div class="wrap">
     <p class="eyebrow rv">Hablemos</p>
     <h2 class="rv d1" id="h-con">¿Tu organización suena <span class="script">en clave?</span></h2>
-    <p class="rv d2">En una conversación de 30 minutos entendemos tu reto y te decimos por dónde empezaríamos.</p>
-    <div class="cta rv d3">
-      <a class="btn btn-sol" href="mailto:[CORREO]?subject=Quiero%20que%20mi%20organizaci%C3%B3n%20entre%20en%20clave">Escríbenos <span class="arr" aria-hidden="true">→</span></a>
-      <a class="btn btn-ghost" href="#oferta">Ver servicios</a>
+    <div class="reg-g">
+      <p class="rv d2">Déjanos tus datos y te escribimos para agendar 30 minutos: entendemos tu reto, te decimos por dónde empezaríamos y te enviamos la cotización.</p>
+      <form class="reg rv d3" id="registro" novalidate>
+        <div class="f2">
+          <label>Nombre<input name="nombre" autocomplete="name" required></label>
+          <label>Correo de trabajo<input name="correo" type="email" autocomplete="email" required></label>
+        </div>
+        <div class="f2">
+          <label>Empresa u organización<input name="empresa" autocomplete="organization" required></label>
+          <label>Cargo<input name="cargo" autocomplete="organization-title"></label>
+        </div>
+        <div class="f2">
+          <label>Tamaño de la organización<select name="tamano" required><option value="" disabled selected>Elige una opción</option><option>Hasta 20 personas</option><option>21 a 60 personas</option><option>61 a 150 personas</option><option>151 a 300 personas</option><option>301 a 500 personas</option><option>Más de 500 o varias sedes</option></select></label>
+          <label>¿Qué te interesa?<select name="interes" required><option value="" disabled selected>Elige una opción</option><option>Enciende</option><option>Potencia</option><option>Acelera</option><option>Evoluciona</option><option>Integra IA</option><option>Optimiza</option><option>Aún no lo sé</option></select></label>
+        </div>
+        <label>Cuéntanos tu reto <span class="opc">(opcional)</span><textarea name="mensaje" rows="3"></textarea></label>
+        <label class="chk-l"><input type="checkbox" name="autorizo" required><span>Autorizo a Clave a tratar mis datos para contactarme, según la Ley 1581 de 2012. No los compartimos con terceros.</span></label>
+        <button class="btn btn-sol" type="submit">Quiero que me contacten <span class="arr" aria-hidden="true">→</span></button>
+        <p class="reg-m" role="status" aria-live="polite"></p>
+      </form>
     </div>
   </div>
 </section>
@@ -682,6 +705,26 @@ footer .bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;p
   }
   btns.forEach(function(b){b.addEventListener('click',function(){set(!on);});});
   document.addEventListener('visibilitychange',function(){if(document.hidden&&on)set(false);});
+})();
+</script>
+<script>
+/* Registro de contactos → Google Form (respuestas en una hoja de cálculo).
+   Para activarlo: pega en GFORM.action la URL del formulario terminada en /formResponse
+   y en GFORM.campos el id entry.NNN de cada pregunta. */
+(function(){
+  var GFORM={action:'',campos:{nombre:'',correo:'',empresa:'',cargo:'',tamano:'',interes:'',mensaje:'',autorizo:''}};
+  var f=document.getElementById('registro');if(!f)return;
+  var m=f.querySelector('.reg-m'),btn=f.querySelector('button');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();var ok=true;
+    [].forEach.call(f.querySelectorAll('[required]'),function(el){var v=el.type==='checkbox'?el.checked:(el.value||'').trim()&&el.checkValidity();el.setAttribute('aria-invalid',v?'false':'true');if(!v&&ok){ok=false;el.focus()}});
+    if(!ok){m.textContent='Revisa los campos marcados.';return}
+    if(!GFORM.action){m.textContent='El registro se está conectando. Vuelve en un momento, por favor.';return}
+    var d=new FormData();
+    Object.keys(GFORM.campos).forEach(function(k){var el=f.elements[k];if(!el||!GFORM.campos[k])return;d.append(GFORM.campos[k],el.type==='checkbox'?(el.checked?'Sí':''):el.value.trim())});
+    btn.disabled=true;m.textContent='Enviando…';
+    fetch(GFORM.action,{method:'POST',mode:'no-cors',body:d}).then(function(){f.reset();m.textContent='¡Gracias! Pronto te escribimos para agendar la conversación.'}).catch(function(){m.textContent='No pudimos enviar el registro. Intenta de nuevo en un momento.'}).then(function(){btn.disabled=false});
+  });
 })();
 </script>
 </body>
