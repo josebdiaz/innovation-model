@@ -6,7 +6,7 @@
 <title>Clave · Pitch de la consultora</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=Inter+Tight:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=Inter+Tight:wght@500;600&family=Kaushan+Script&display=swap" rel="stylesheet">
 <style>
 :root{
   --tinta:#170A33;--noche:#2E1466;--rey:#1F4FA8;--papel:#FFF8E6;--arena:#F4EBD6;--linea:#E3D8BE;--suave:#544A6B;--niebla:#D3DDF3;
@@ -51,7 +51,8 @@ p{font-size:32px;line-height:1.45}
 
 /* Cuerpo: ocupa el espacio bajo el título y se centra en él */
 .body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;padding-top:64px}
-.caso .body{justify-content:space-between;padding-top:40px}
+.caso .body{justify-content:center;padding-top:40px}
+.caso .fases{margin-top:112px}
 
 /* Pie: tira de la clave + número */
 .foot{position:absolute;left:144px;right:144px;bottom:72px;height:32px;display:flex;align-items:center;justify-content:space-between;font-size:24px;font-weight:700}
@@ -449,6 +450,109 @@ p{font-size:28px}
 .ui button{border-radius:6px}
 ::selection{background:#F5ECC2}
 
+
+/* ===== Estructura v2 (taller del 4/12, 21:01) ===== */
+/* Lo que dice «Clave» conserva la caligrafía de la marca */
+.word{font-family:"Kaushan Script","Brush Script MT",cursive;font-weight:400;letter-spacing:0;color:var(--sol)}
+.cover .script{font-family:"Kaushan Script","Brush Script MT",cursive;font-weight:400;letter-spacing:0;transform:rotate(-3deg);transform-origin:left center;font-size:120px;margin:16px 0 40px 6px}
+.sm-w{font-size:36px}
+/* citas */
+.cita-f{margin-top:40px;font-size:20px;line-height:1.5;color:var(--gris);max-width:1500px}
+.noche .cita-f,.rey .cita-f{color:var(--gris-o)}
+.como{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:48px;padding-top:28px;border-top:1px solid rgba(243,239,230,.2)}
+.como p{font-size:26px;color:#F3EFE6}.como b{color:var(--sol);font-weight:650}
+/* lentes */
+.lentes{display:grid;grid-template-columns:repeat(4,1fr);gap:48px}
+.lentes > div{display:flex;flex-direction:column;gap:14px;border-top:1px solid var(--tinta);padding-top:28px}
+.lentes .ico{width:180px;height:84px;color:var(--tinta);margin-bottom:8px}
+.lentes p{color:var(--gris);font-size:26px}
+/* duración sin precio */
+.t2{margin-top:auto;padding-top:18px;border-top:1px solid rgba(243,239,230,.18);font-size:24px;font-weight:600;color:var(--gris-o)}
+.pe .t2{margin-top:12px}
+/* inversión vs. impacto */
+.inv{display:grid;grid-template-columns:1fr 560px;gap:80px;align-items:center}
+.qz{background:var(--hoja);color:var(--tinta);border-radius:16px;padding:32px 36px;gap:18px;box-shadow:0 2px 6px rgba(0,0,0,.2),0 30px 60px rgba(0,0,0,.35);align-self:auto}
+.qz-t{color:var(--gris);font-size:22px}
+.qz .word{color:var(--rey)}
+.live{color:var(--menta-d)}.live i{background:var(--menta-d)}
+.qz-pk{background:var(--arena);border-radius:10px}
+.qz-pk span{color:var(--gris);font-size:24px;padding:14px 0}
+.qz-pk span.on{color:var(--tinta)}
+.qz-sel{background:var(--sol);border-radius:8px;box-shadow:0 2px 0 rgba(18,16,41,.12)}
+.qz-row{display:flex;gap:16px;align-items:center;justify-content:space-between}
+.qz-sz span{border:1px solid var(--regla);color:var(--gris);border-radius:999px}
+.qz-sz span.on{background:var(--tinta);color:var(--hoja);border-color:var(--tinta)}
+.qz-pr{border:1px solid var(--regla);border-radius:999px;padding:8px 18px;gap:12px}
+.qz-pr.on{border-color:var(--menta-d);background:#D6F7E8}
+.chk{width:24px;height:24px;border:2px solid var(--gris);border-radius:6px}
+.qz-pr.on .chk{background:var(--menta-d);border-color:var(--menta-d)}
+.qz-pr.on .chk::after{left:6px;top:1px;width:7px;height:12px;border-color:var(--hoja)}
+.qz-pn{font-size:22px;flex:none}.qz-off{font-size:20px;color:var(--menta-d)}
+.qz-dos{display:grid;grid-template-columns:1fr 1fr;gap:28px;border-top:1px solid var(--regla);padding-top:22px;margin-top:6px}
+.qz-tot{margin:0;padding:0;border:0}
+.qz-cap{color:var(--gris);font-size:18px}
+.qz-val{color:var(--tinta);font-size:56px}
+.qz-sub{color:var(--gris);font-size:22px}
+.qz-imp{display:flex;flex-direction:column;gap:12px}
+.imp-m{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;height:56px;align-items:end}
+.imp-m i{display:block;border-radius:4px 4px 0 0;height:calc(12% + var(--lv,0) * 22%);transition:height .8s var(--out)}
+.imp-m i:nth-child(2){transition-delay:60ms}.imp-m i:nth-child(3){transition-delay:120ms}.imp-m i:nth-child(4){transition-delay:180ms}.imp-m i:nth-child(5){transition-delay:240ms}
+.qz-it{font-size:22px;line-height:1.35;font-weight:600;color:var(--tinta);min-height:60px}
+.precios{display:flex;flex-direction:column;gap:18px}
+.pl{display:flex;flex-direction:column}
+.pr-r{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(243,239,230,.16);font-size:28px}
+.pr-r b{font-family:var(--serif);font-weight:600;color:var(--sol);font-variant-numeric:tabular-nums}
+.pr-r.sp span{color:var(--gris-o)}
+.szs{display:flex;flex-wrap:wrap;gap:10px}
+.szc{font-size:20px;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid rgba(243,239,230,.25);color:var(--gris-o);transition:background .4s,color .4s,border-color .4s}
+.szc.on{background:var(--sol);color:var(--tinta);border-color:var(--sol)}
+/* clientes */
+.logos{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.lg{border:1px solid var(--regla);border-radius:12px;padding:40px;display:flex;flex-direction:column;gap:14px;min-height:360px;background:#FFFDF8}
+.lg-k{font-size:20px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--rey)}
+.lg h3{font-family:var(--serif);font-size:44px;line-height:1.1;font-weight:600;letter-spacing:-.02em}
+.lg p{color:var(--gris);font-size:26px}
+.lg-t{margin-top:auto;align-self:flex-start;font-size:20px;font-weight:650;background:var(--arena);padding:6px 14px;border-radius:4px}
+.lg.vacio{border-style:dashed;background:transparent}
+.lg.vacio h3{color:var(--rey)}
+/* tablero */
+.slide:has(.tab) .body{padding-top:36px}
+.tab{background:var(--ink-2);border:1px solid rgba(243,239,230,.14);border-radius:16px;overflow:hidden}
+.tb-bar{display:flex;align-items:baseline;gap:20px;padding:12px 28px;border-bottom:1px solid rgba(243,239,230,.12);font-size:22px;color:var(--gris-o);font-weight:600}
+.ilus{margin-left:auto;font-size:18px;color:var(--tinta);background:var(--sol);padding:4px 12px;border-radius:4px;font-weight:700}
+.tb-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto}
+.tb-c{padding:18px 28px;display:flex;flex-direction:column;gap:10px;border-right:1px solid rgba(243,239,230,.1);border-bottom:1px solid rgba(243,239,230,.1)}
+.tb-c:nth-child(2n){border-right:0}.tb-c:nth-child(n+3){border-bottom:0}
+.tb-t{font-size:22px;font-weight:650;color:#F3EFE6}
+.tb-ley{font-size:18px;color:var(--gris-o);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dm{display:flex;flex-direction:column;gap:6px}
+.dm-r{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:16px;font-size:20px;color:var(--gris-o)}
+.dm-l{position:relative;height:22px}
+.dm-l::before{content:"";position:absolute;left:0;right:0;top:10px;height:2px;background:rgba(243,239,230,.12)}
+.dm-s{position:absolute;top:8px;height:6px;border-radius:3px;background:var(--sol);opacity:.45;transform-origin:right;transition:transform 1s var(--out) .7s}
+.dm-a,.dm-b{position:absolute;top:1px;width:20px;height:20px;margin-left:-10px;border-radius:50%}
+.dm-a{background:var(--sol);left:var(--to);transition:left 1s var(--out) .7s}
+.dm-b{background:#F3EFE6}
+.slide:not(.active) .dm-a{left:var(--fr);transition:none}
+.slide:not(.active) .dm-s{transform:scaleX(0);transition:none}
+.lgd{position:static;display:inline-block;margin:0 0 0 8px;width:14px;height:14px}
+.tb-ley .lgd:first-child{margin-left:0}
+.pel{width:100%;height:176px}
+.pel-l{stroke-dasharray:640;stroke-dashoffset:0;transition:stroke-dashoffset 1.6s var(--out) .6s}
+.slide:not(.active) .pel-l{stroke-dashoffset:640;transition:none}
+.pel-x{display:flex;justify-content:space-between;font-size:18px;color:var(--gris-o);padding:0 12px;font-variant-numeric:tabular-nums}
+.wf{display:grid;grid-template-columns:repeat(15,26px);gap:5px}
+.wf i{display:block;aspect-ratio:1;border-radius:3px;transition:transform .4s var(--out),opacity .4s;transition-delay:calc(var(--i) * 14ms + 400ms)}
+.slide:not(.active) .wf i{transform:scale(0);opacity:0;transition:none}
+.wf .ev,.wl.ev{background:var(--menta)}.wf .in,.wl.in{background:var(--sol)}.wf .ba,.wl.ba{background:var(--rosa)}
+.wf .ve,.wl.ve{background:transparent;box-shadow:inset 0 0 0 2px var(--lila)}
+.wl{display:inline-block;width:14px;height:14px;border-radius:3px;margin-left:8px}
+.tb-ley .wl:first-child{margin-left:0}
+.bp{display:flex;flex-direction:column;gap:12px}
+.bp-r{display:grid;grid-template-columns:260px 1fr;align-items:center;gap:16px;font-size:20px;color:var(--gris-o)}
+.bp-r i{display:block;height:16px;border-radius:2px;width:var(--w);transform-origin:left;transition:transform 1s var(--out) .5s}
+.slide:not(.active) .bp-r i{transform:scaleX(0);transition:none}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .slide:not(.active) .in{opacity:1;transform:none;filter:none}
@@ -513,7 +617,7 @@ p{font-size:28px}
   <aside class="notes">0:25 · Tres creencias. La tercera es la que demuestra el caso: el promedio es bueno, la brecha está debajo.</aside>
 </section>
 
-<!-- 3 · Modelo -->
+<!-- 4 · Modelo -->
 <section class="slide noche" aria-label="El modelo" data-golpe="3" data-acto="Tensión · Qué">
   <h2 class="in" style="--i:0">Cinco golpes, un mismo compás.</h2>
   <div class="mod">
@@ -531,11 +635,15 @@ p{font-size:28px}
       </div>
     </div>
   </div>
-  <p class="sm refs in" style="--i:7">Un mismo instrumento para todos: 45 conductas observables y 10 modelos de referencia. La medida a la organización está en los servicios.</p>
-  <aside class="notes">0:40 · Tres golpes de tensión plantean las condiciones; dos de resolución muestran camino y resultado. Estructura simétrica: 5 pilares × 3 factores × 3 indicadores.</aside>
+  <div class="como in" style="--i:7">
+    <p><b>Qué medimos:</b> 5 pilares, 15 factores y 45 conductas observables, no opiniones.</p>
+    <p><b>Cómo:</b> una encuesta anónima e igual para todos, leída por área y por nivel.</p>
+  </div>
+  <p class="cita-f in" style="--i:8">Homologa 10 modelos: Rao y Weintraub (2013, MIT Sloan Management Review) · Jakopec y Sušanj (2012) · Carpenter, HYPE · The Learning Accelerator · McKinsey, 8 esenciales · IBM · Woods, HYPE Canvas · Hwang y Horowitt, Rainforest · Satell, HBR · Creus, Pentagrowth</p>
+  <aside class="notes">0:40 · Qué y cómo medimos. Tres golpes de tensión plantean las condiciones; dos de resolución muestran camino y resultado. Estructura simétrica: 5 pilares × 3 factores × 3 indicadores.</aside>
 </section>
 
-<!-- 4 · Madurez -->
+<!-- 5 · Escala -->
 <section class="slide" aria-label="Escala y madurez" data-golpe="3" data-acto="Tensión · Qué">
   <h2 class="in" style="--i:0">Una escala sin «ni fu ni fa».</h2>
   <div class="esc in" style="--i:1" aria-label="Escala de seis puntos sin punto medio">
@@ -551,76 +659,99 @@ p{font-size:28px}
     <div class="b1" style="--i:0">Entrando</div><div class="b2" style="--i:1">Emergiendo</div><div class="b3" style="--i:2">Adaptando</div><div class="b4" style="--i:3">Transformando</div>
   </div>
   <div class="ejes sm" aria-hidden="true"><span style="left:0">0</span><span style="left:50%">50</span><span style="left:70%">70</span><span style="left:85%">85</span><span style="left:100%">100</span></div>
-  <div class="dos">
-    <div class="in" style="--i:4"><h3>Clave cruzada</h3><p>Más de 20 puntos entre pilares: orquesta descuadrada.</p></div>
-    <div class="in" style="--i:5"><h3>Lectura 360°</h3><p>Por área y nivel, nunca con menos de cinco personas.</p></div>
-  </div>
+  <p class="cita-f in" style="--i:4">Escala par, sin punto medio ni «No sé», para reducir la respuesta neutral por comodidad (Krosnick, 1991). Seis categorías conservan fiabilidad y poder de discriminación (Preston y Colman, 2000). Bandas de madurez adaptadas de The Learning Accelerator.</p>
   <aside class="notes">0:30 · Seis puntos, sin punto medio: nadie se refugia en la neutralidad. Las bandas son exigentes: Transformando empieza en 85.</aside>
 </section>
 
-<!-- 6 · Paquetes -->
+<!-- 6 · Brechas -->
+<section class="slide" aria-label="Leemos brechas, no promedios" data-golpe="3" data-acto="Tensión · Qué">
+  <h2 class="in" style="--i:0">Leemos brechas, no promedios.</h2>
+  <div class="lentes">
+    <div class="in" style="--i:1"><svg class="ico" viewBox="0 0 120 56" aria-hidden="true"><line x1="14" y1="28" x2="106" y2="28" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><line x1="34" y1="28" x2="88" y2="28" stroke="#1F4FA8" stroke-width="6" stroke-linecap="round"/><circle cx="34" cy="28" r="11" fill="#FFE42A"/><circle cx="88" cy="28" r="11" fill="#121029"/></svg><h3>Vertical</h3><p>La dirección frente a la base: quién ve qué.</p></div>
+    <div class="in" style="--i:2"><svg class="ico" viewBox="0 0 120 56" aria-hidden="true"><rect x="10" y="22" width="26" height="30" rx="2" fill="#FAAED4"/><rect x="47" y="8" width="26" height="44" rx="2" fill="#47D59B"/><rect x="84" y="30" width="26" height="22" rx="2" fill="#FA9331"/></svg><h3>Horizontal</h3><p>Área frente a área: dónde hay silos.</p></div>
+    <div class="in" style="--i:3"><svg class="ico" viewBox="0 0 120 56" aria-hidden="true"><g fill="#121029"><rect x="8" y="8" width="16" height="16" rx="2"/><rect x="28" y="8" width="16" height="16" rx="2"/><rect x="48" y="8" width="16" height="16" rx="2"/><rect x="8" y="30" width="16" height="16" rx="2"/></g><g fill="none" stroke="#B02A6B" stroke-width="3" stroke-dasharray="4 3"><rect x="70" y="9.5" width="13" height="13" rx="2"/><rect x="89" y="9.5" width="13" height="13" rx="2"/><rect x="29.5" y="31.5" width="13" height="13" rx="2"/></g></svg><h3>Hecho o percepción</h3><p>Las prácticas que el equipo afirma se verifican antes de contarlas.</p></div>
+    <div class="in" style="--i:4"><svg class="ico" viewBox="0 0 120 56" aria-hidden="true"><line x1="8" y1="44" x2="112" y2="44" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><rect x="16" y="10" width="18" height="34" fill="#FFE42A"/><rect x="51" y="18" width="18" height="26" fill="#A5A0F6"/><rect x="86" y="32" width="18" height="12" fill="#47D59B"/><line x1="10" y1="10" x2="110" y2="10" stroke="#B02A6B" stroke-width="2" stroke-dasharray="5 4"/><line x1="10" y1="32" x2="110" y2="32" stroke="#B02A6B" stroke-width="2" stroke-dasharray="5 4"/></svg><h3>Clave cruzada</h3><p>Más de 20 puntos entre pilares: la orquesta se descuadra.</p></div>
+  </div>
+  <p class="cita-f in" style="--i:5">Ningún grupo se reporta con menos de cinco personas. Lectura por niveles según modelos de composición (Chan, 1998); control de aquiescencia en ítems de hecho (Podsakoff et al., 2003).</p>
+  <aside class="notes">0:35 · El promedio esconde brechas, por eso leemos cuatro cortes: vertical, horizontal, hechos frente a percepciones y el desfase entre pilares. En el caso que vamos a ver, el liderazgo leyó más bajo que su equipo y cinco prácticas afirmadas no estaban confirmadas.</aside>
+</section>
+
+<!-- 7 · Paquetes -->
 <section class="slide rey" aria-label="Paquetes" data-golpe="6" data-acto="Tensión · Cómo">
   <h2 class="in" style="--i:0">Cuatro paquetes, un solo punto de partida.</h2>
   <div class="esc4">
-    <div class="pq in" style="--i:1;--h:0"><span class="hit C">1</span><h3>Enciende</h3><p class="pr">Sepa dónde está y pruebe el primer cambio.</p><p class="suma">Diagnóstico, hoja de ruta de 90 días y primer taller</p><div class="pz"><span class="cop">$9,5 M</span><span class="dur">6 semanas</span></div></div>
-    <div class="pq in" style="--i:2;--h:1"><span class="hit L">2</span><h3>Potencia</h3><p class="pr">Fortalezca a líderes y equipos.</p><p class="suma">+ tres talleres y mentorías para líderes</p><div class="pz"><span class="cop">$18,5 M</span><span class="dur">8 semanas</span></div></div>
-    <div class="pq in" style="--i:3;--h:2"><span class="hit A">3</span><h3>Acelera</h3><p class="pr">Aplique en dos proyectos reales.</p><p class="suma">+ ideación, prototipo y prueba con usuarios</p><div class="pz"><span class="cop">$26,5 M</span><span class="dur">10 semanas</span></div></div>
-    <div class="pq in" style="--i:4;--h:3"><span class="hit V">4</span><h3>Evoluciona</h3><p class="pr">Deje instalado su sistema.</p><p class="suma">+ comité, fondo semilla y tablero propio</p><div class="pz"><span class="cop">$39,5 M</span><span class="dur">16 semanas</span></div></div>
+    <div class="pq in" style="--i:1;--h:0"><span class="hit C">1</span><h3>Enciende</h3><p class="pr">Sepa dónde está y pruebe el primer cambio.</p><p class="suma">Diagnóstico, hoja de ruta de 90 días y primer taller</p><span class="t2">6 semanas</span></div>
+    <div class="pq in" style="--i:2;--h:1"><span class="hit L">2</span><h3>Potencia</h3><p class="pr">Fortalezca a líderes y equipos.</p><p class="suma">+ tres talleres y mentorías para líderes</p><span class="t2">8 semanas</span></div>
+    <div class="pq in" style="--i:3;--h:2"><span class="hit A">3</span><h3>Acelera</h3><p class="pr">Aplique en dos proyectos reales.</p><p class="suma">+ ideación, prototipo y prueba con usuarios</p><span class="t2">10 semanas</span></div>
+    <div class="pq in" style="--i:4;--h:3"><span class="hit V">4</span><h3>Evoluciona</h3><p class="pr">Deje instalado su sistema.</p><p class="suma">+ comité, fondo semilla y tablero propio</p><span class="t2">16 semanas</span></div>
   </div>
-  <p class="nota sm in" style="--i:5">Pesos colombianos + IVA, para 21 a 60 personas. Quien empieza con Enciende y sube de paquete paga solo la diferencia.</p>
-  <aside class="notes">0:50 · Enciende es la línea base de todo: entrevistas, encuesta de 45 preguntas, informe con la brecha entre dirección y base, hoja de ruta y un primer taller medido antes y después. Cada escalón suma acompañamiento. Potencia tiene una meta de +10 puntos en los factores trabajados.</aside>
+  <p class="nota sm in" style="--i:5">Cada escalón suma acompañamiento sobre el anterior. Quien empieza con Enciende y sube de paquete paga solo la diferencia.</p>
+  <aside class="notes">0:40 · Enciende es la línea base de todo: entrevistas, encuesta de 45 preguntas, informe con la brecha entre dirección y base, hoja de ruta y un primer taller medido antes y después. Cada escalón suma acompañamiento. Potencia tiene una meta de +10 puntos en los factores trabajados.</aside>
 </section>
 
-<!-- 7 · Productos especializados -->
+<!-- 8 · Productos especializados -->
 <section class="slide noche" aria-label="Productos especializados" data-golpe="6" data-acto="Tensión · Cómo">
   <h2 class="in" style="--i:0">Dos productos para dolores puntuales.</h2>
   <div class="espe">
-    <div class="pe in" style="--i:1"><span class="hit A">IA</span><h3>Integra IA</h3><p class="pr">De las licencias al uso real y responsable.</p><p class="it">Pulso de IA · casos de uso priorizados · política responsable · dos pilotos con horas ahorradas</p><div class="pz"><span class="cop">$22,5 M</span><span class="dur">8 semanas</span></div></div>
-    <div class="pe in" style="--i:2"><span class="hit V">Op</span><h3>Optimiza</h3><p class="pr">Libere tiempo y dinero para innovar.</p><p class="it">Pulso de eficiencia · dos procesos rediseñados · ahorro medido · regla de reinversión</p><div class="pz"><span class="cop">$19,5 M</span><span class="dur">8 semanas</span></div></div>
+    <div class="pe in" style="--i:1"><span class="hit A">IA</span><h3>Integra IA</h3><p class="pr">De las licencias al uso real y responsable.</p><p class="it">Pulso de IA · casos de uso priorizados · política responsable · dos pilotos con horas ahorradas</p><span class="t2">8 semanas</span></div>
+    <div class="pe in" style="--i:2"><span class="hit V">Op</span><h3>Optimiza</h3><p class="pr">Libere tiempo y dinero para innovar.</p><p class="it">Pulso de eficiencia · dos procesos rediseñados · ahorro medido · regla de reinversión</p><span class="t2">8 semanas</span></div>
   </div>
   <p class="desc in" style="--i:3"><span class="badge">−15 %</span> Junto a cualquier paquete, porque comparten el diagnóstico.</p>
-  <aside class="notes">0:30 · Integra IA es para empresas que ya tienen licencias o interés en IA y no ven resultados. Optimiza es para empresas con presión de costos: parte del ahorro se reinvierte en el fondo de innovación.</aside>
+  <aside class="notes">0:25 · Integra IA es para empresas que ya tienen licencias o interés en IA y no ven resultados. Optimiza es para empresas con presión de costos: parte del ahorro se reinvierte en el fondo de innovación.</aside>
 </section>
 
-<!-- 8 · Tamaño y cotizador -->
-<section class="slide" aria-label="Precio por tamaño y cotizador" data-golpe="6" data-acto="Tensión · Cómo">
-  <h2 class="in" style="--i:0">Un precio claro, ajustado a su tamaño.</h2>
-  <div class="tam">
-    <div class="tabla-t in" style="--i:1" role="table" aria-label="Ajuste de precio por número de personas">
-      <div class="tt" role="row"><span role="cell">Hasta 20 personas</span><b role="cell">−35 %</b></div>
-      <div class="tt base" role="row"><span role="cell">21 a 60 personas</span><b role="cell">Precio base</b></div>
-      <div class="tt" role="row"><span role="cell">61 a 150 personas</span><b role="cell">+25 %</b></div>
-      <div class="tt" role="row"><span role="cell">151 a 300 personas</span><b role="cell">+50 %</b></div>
-      <div class="tt" role="row"><span role="cell">301 a 500 personas</span><b role="cell">+80 %</b></div>
-      <div class="tt" role="row"><span role="cell">Más de 500 o varias sedes</span><b role="cell">A la medida</b></div>
-      <p class="sm muted extra">Después de cualquier paquete: medición trimestral con tablero, $4,5 M + IVA.</p>
-    </div>
-    <div class="qz in" style="--i:2" id="cotiza" aria-label="Simulación del cotizador en línea">
-      <div class="qz-top"><span class="word sm-w">Clave</span><span class="qz-t">Cotice su ruta de innovación</span><span class="live"><i></i>en vivo</span></div>
-      <p class="qz-l">1 · Paquete</p>
+<!-- 9 · Inversión vs. impacto -->
+<section class="slide rey" aria-label="Inversión frente a impacto" data-golpe="6" data-acto="Tensión · Cómo">
+  <h2 class="in" style="--i:0">Inversión vs. impacto.</h2>
+  <div class="inv">
+    <div class="qz in" style="--i:1" id="cotiza" aria-label="Simulación del cotizador: inversión frente a impacto">
+      <div class="qz-top"><span class="word sm-w">Clave</span><span class="qz-t">Cotizador</span><span class="live"><i></i>en vivo</span></div>
       <div class="qz-pk">
         <span data-pk="0">Enciende</span><span data-pk="1">Potencia</span><span data-pk="2">Acelera</span><span data-pk="3">Evoluciona</span>
         <i class="qz-sel" aria-hidden="true"></i>
       </div>
-      <p class="qz-l">2 · Tamaño</p>
-      <div class="qz-sz"><span data-sz="0">21 a 60 · base</span><span data-sz="1">61 a 150 · +25 %</span></div>
-      <p class="qz-l">3 · Producto especializado</p>
-      <div class="qz-pr"><span class="chk" aria-hidden="true"></span><span class="qz-pn">Integra IA</span><span class="qz-off">−15 % con paquete</span></div>
-      <div class="qz-tot">
-        <span class="qz-cap">Su inversión</span>
-        <span class="qz-val num" id="qzVal">$9.500.000</span>
-        <span class="qz-sub" id="qzSub">Enciende · 6 semanas · + IVA</span>
-        <span class="qz-bar"><i id="qzBar"></i></span>
+      <div class="qz-row">
+        <div class="qz-sz"><span data-sz="0">21 a 60 · base</span><span data-sz="1">61 a 150 · +25 %</span></div>
+        <div class="qz-pr"><span class="chk" aria-hidden="true"></span><span class="qz-pn">Integra IA</span><span class="qz-off">−15 %</span></div>
+      </div>
+      <div class="qz-dos">
+        <div class="qz-tot"><span class="qz-cap">Inversión</span><span class="qz-val num" id="qzVal">$9.500.000</span><span class="qz-sub" id="qzSub">Enciende · 6 semanas · + IVA</span></div>
+        <div class="qz-imp"><span class="qz-cap">Impacto</span>
+          <div class="imp-m" aria-hidden="true"><i class="c-C"></i><i class="c-L"></i><i class="c-A"></i><i class="c-V"></i><i class="c-E"></i></div>
+          <span class="qz-it" id="qzImp">Línea base del Índice y un primer cambio medido</span></div>
       </div>
     </div>
+    <div class="precios in" style="--i:2">
+      <div class="pl" role="table" aria-label="Precios base en pesos colombianos más IVA, para 21 a 60 personas">
+        <div class="pr-r" role="row"><span role="cell">Enciende</span><b role="cell">$9,5 M</b></div>
+        <div class="pr-r" role="row"><span role="cell">Potencia</span><b role="cell">$18,5 M</b></div>
+        <div class="pr-r" role="row"><span role="cell">Acelera</span><b role="cell">$26,5 M</b></div>
+        <div class="pr-r" role="row"><span role="cell">Evoluciona</span><b role="cell">$39,5 M</b></div>
+        <div class="pr-r sp" role="row"><span role="cell">Integra IA</span><b role="cell">$22,5 M</b></div>
+        <div class="pr-r sp" role="row"><span role="cell">Optimiza</span><b role="cell">$19,5 M</b></div>
+      </div>
+      <p class="sm muted">Base de 21 a 60 personas, + IVA. Ajuste por tamaño:</p>
+      <div class="szs"><span class="szc">≤ 20 · −35 %</span><span class="szc">21–60 · base</span><span class="szc">61–150 · +25 %</span><span class="szc">151–300 · +50 %</span><span class="szc">301–500 · +80 %</span><span class="szc">500+ · a la medida</span></div>
+    </div>
   </div>
-  <aside class="notes">0:35 · El precio base es para 21 a 60 personas y se ajusta por tamaño. La tarjeta simula el cotizador en línea: sube de Enciende a Acelera, suma Integra IA con su 15 % de descuento y aplica el ajuste de 61 a 150 personas. En el sitio el cliente lo arma solo y ve también horas y avance esperado del Índice.</aside>
+  <aside class="notes">0:40 · La única diapositiva de precios. A mayor inversión, mayor impacto en los pilares: el cotizador sube de Enciende a Acelera, suma Integra IA con su 15 % de descuento y aplica el ajuste de 61 a 150 personas. El precio se ajusta al tamaño y a la madurez de cada cliente.</aside>
 </section>
 
-<!-- 6 · Caso -->
+<!-- 10 · Clientes -->
+<section class="slide" aria-label="Quiénes confían en nosotros" data-golpe="10" data-acto="Resolución · Qué veremos">
+  <h2 class="in" style="--i:0">Quiénes han confiado en nosotros.</h2>
+  <div class="logos">
+    <div class="lg in" style="--i:1"><span class="lg-k">Primer cliente</span><h3>Fintech de financiación de celulares</h3><p>Área de operaciones · Colombia</p><span class="lg-t">Diagnóstico en curso</span></div>
+    <div class="lg in" style="--i:2"><span class="lg-k">Respaldo académico</span><h3>Universidad Icesi</h3><p>Maestría en Gestión de la Innovación · iNNLab</p><span class="lg-t">Modelo validado en clase</span></div>
+    <div class="lg vacio in" style="--i:3"><span class="lg-k">Próximo caso</span><h3>Su organización</h3><p>Primera conversación sin costo</p></div>
+  </div>
+  <aside class="notes">0:20 · Quiénes han confiado en nosotros. Agregar aquí logos de clientes solo con su autorización.</aside>
+</section>
+
+<!-- 11 · Caso -->
 <section class="slide sol caso" aria-label="El caso" data-golpe="10" data-acto="Resolución · Qué veremos">
-  <h2 class="in" style="--i:0">Primer caso: el área de operaciones de una fintech.</h2>
-  <p class="lead in" style="--i:1">Un área de servicio que hace posible la venta.</p>
+  <h2 class="in" style="--i:0">Caso de éxito: tres de cuatro etapas en cuatro días.</h2>
+  <p class="lead in" style="--i:1">El área de operaciones de una fintech: un equipo de servicio que hace posible la venta.</p>
   <div class="fases">
     <div class="fase in" style="--i:2"><span class="st ok">Hecho</span><h3>Entender</h3><p class="d sm">Entrevista y estructura</p></div>
     <div class="fase in" style="--i:3"><span class="st ok">Hecho</span><h3>Configurar</h3><p class="d sm">45 ítems a su medida</p></div>
@@ -630,8 +761,8 @@ p{font-size:28px}
   <aside class="notes">0:25 · El modelo nació para la industria cultural y se adaptó a una fintech sin cambiar su estructura 5 × 3 × 3. Respondieron 15 de 16 personas elegibles.</aside>
 </section>
 
-<!-- 7 · Índice -->
-<section class="slide" aria-label="Índice Clave" data-golpe="10" data-acto="Resolución · Qué veremos">
+<!-- 12 · Índice -->
+<section class="slide" aria-label="Índice Clave" data-golpe="12" data-acto="Resolución · Qué entregamos">
   <h2 class="in" style="--i:0">En Adaptando, con dos golpes atrasados.</h2>
   <div class="idx">
     <div class="marcador in" style="--i:1">
@@ -651,33 +782,49 @@ p{font-size:28px}
   <aside class="notes">0:35 · Activos y Vía van atrasados: capacitación en IA, repositorio y criterios para seleccionar ideas. IC 95 % del índice: 75,0 a 86,8.</aside>
 </section>
 
-<!-- 8 · Lo que el promedio esconde -->
-<section class="slide noche" aria-label="Lo que el promedio esconde" data-golpe="10" data-acto="Resolución · Qué veremos">
-  <h2 class="in" style="--i:0">Lo que el promedio esconde.</h2>
-  <div class="hall">
-    <div class="in" style="--i:1"><span class="verbo">Dos miradas</span><h3>El liderazgo lee más bajo que su equipo.</h3><p>Sobre todo en rumbo y comunicación.</p></div>
-    <div class="in" style="--i:2"><span class="verbo">Cinco hechos</span><h3>El equipo afirma prácticas por confirmar.</h3><p>Sin ellas el índice no baja: 82,8.</p></div>
-    <div class="in" style="--i:3"><span class="verbo">Una idea</span><h3>Para el equipo, innovar es ser eficiente.</h3>
-      <div class="marcas" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i></div>
-      <p>14 de 14 definiciones.</p></div>
+<!-- 13 · Tablero -->
+<section class="slide noche" aria-label="Así entregamos los resultados" data-golpe="12" data-acto="Resolución · Qué entregamos">
+  <h2 class="in" style="--i:0">Así se ven los resultados.</h2>
+  <div class="tab in" style="--i:1">
+    <div class="tb-bar"><span class="word sm-w">Clave</span><span>Tablero de cultura de innovación</span><span class="ilus">Datos ilustrativos</span></div>
+    <div class="tb-grid">
+      <div class="tb-c">
+        <p class="tb-t">Dos miradas · dirección frente a base</p>
+        <div class="dm">
+          <div class="dm-r"><span>Conducción</span><div class="dm-l"><i class="dm-s" style="left:34%;width:34%"></i><b class="dm-a" style="--to:34%;--fr:68%"></b><b class="dm-b" style="left:68%"></b></div></div>
+          <div class="dm-r"><span>Lazos</span><div class="dm-l"><i class="dm-s" style="left:52%;width:22%"></i><b class="dm-a" style="--to:52%;--fr:74%"></b><b class="dm-b" style="left:74%"></b></div></div>
+          <div class="dm-r"><span>Activos</span><div class="dm-l"><i class="dm-s" style="left:44%;width:10%"></i><b class="dm-a" style="--to:54%;--fr:44%"></b><b class="dm-b" style="left:44%"></b></div></div>
+          <div class="dm-r"><span>Vía</span><div class="dm-l"><i class="dm-s" style="left:40%;width:16%"></i><b class="dm-a" style="--to:40%;--fr:56%"></b><b class="dm-b" style="left:56%"></b></div></div>
+          <div class="dm-r"><span>Efecto</span><div class="dm-l"><i class="dm-s" style="left:72%;width:6%"></i><b class="dm-a" style="--to:72%;--fr:78%"></b><b class="dm-b" style="left:78%"></b></div></div>
+        </div>
+        <p class="tb-ley"><b class="dm-a lgd"></b>Dirección <b class="dm-b lgd"></b>Base</p>
+      </div>
+      <div class="tb-c">
+        <p class="tb-t">La película · Índice por trimestre</p>
+        <svg class="pel" viewBox="0 0 600 240" aria-label="Índice ilustrativo: 54, 59, 64 y 70 en cuatro trimestres"><g stroke="#F3EFE6" stroke-opacity=".14" stroke-width="1"><line x1="0" y1="60" x2="600" y2="60"/><line x1="0" y1="140" x2="600" y2="140"/><line x1="0" y1="220" x2="600" y2="220"/></g><polyline class="pel-l" points="40,188 220,160 400,132 560,98" fill="none" stroke="#FFE42A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g fill="#FFE42A"><circle cx="40" cy="188" r="8"/><circle cx="220" cy="160" r="8"/><circle cx="400" cy="132" r="8"/><circle cx="560" cy="98" r="10"/></g></svg>
+        <div class="pel-x"><span>T1 · 54</span><span>T2 · 59</span><span>T3 · 64</span><span>T4 · 70</span></div>
+      </div>
+      <div class="tb-c">
+        <p class="tb-t">Hechos y percepciones · 45 conductas</p>
+        <div class="wf" aria-label="Ilustrativo: 24 con evidencia, 11 en inclinación, 6 barreras y 4 por verificar"><i class="ev" style="--i:0"></i><i class="ev" style="--i:1"></i><i class="ev" style="--i:2"></i><i class="ev" style="--i:3"></i><i class="ev" style="--i:4"></i><i class="ev" style="--i:5"></i><i class="ev" style="--i:6"></i><i class="ev" style="--i:7"></i><i class="ev" style="--i:8"></i><i class="ev" style="--i:9"></i><i class="ev" style="--i:10"></i><i class="ev" style="--i:11"></i><i class="ev" style="--i:12"></i><i class="ev" style="--i:13"></i><i class="ev" style="--i:14"></i><i class="ev" style="--i:15"></i><i class="ev" style="--i:16"></i><i class="ev" style="--i:17"></i><i class="ev" style="--i:18"></i><i class="ev" style="--i:19"></i><i class="ev" style="--i:20"></i><i class="ev" style="--i:21"></i><i class="ev" style="--i:22"></i><i class="ev" style="--i:23"></i><i class="in" style="--i:24"></i><i class="in" style="--i:25"></i><i class="in" style="--i:26"></i><i class="in" style="--i:27"></i><i class="in" style="--i:28"></i><i class="in" style="--i:29"></i><i class="in" style="--i:30"></i><i class="in" style="--i:31"></i><i class="in" style="--i:32"></i><i class="in" style="--i:33"></i><i class="in" style="--i:34"></i><i class="ba" style="--i:35"></i><i class="ba" style="--i:36"></i><i class="ba" style="--i:37"></i><i class="ba" style="--i:38"></i><i class="ba" style="--i:39"></i><i class="ba" style="--i:40"></i><i class="ve" style="--i:41"></i><i class="ve" style="--i:42"></i><i class="ve" style="--i:43"></i><i class="ve" style="--i:44"></i></div>
+        <p class="tb-ley"><b class="wl ev"></b>Evidencia <b class="wl in"></b>Inclinación <b class="wl ba"></b>Barrera <b class="wl ve"></b>Por verificar</p>
+      </div>
+      <div class="tb-c">
+        <p class="tb-t">Brechas priorizadas</p>
+        <div class="bp">
+          <div class="bp-r"><span>Capacitación en IA</span><i class="c-A" style="--w:78%"></i></div>
+          <div class="bp-r"><span>Repositorio de ideas</span><i class="c-V" style="--w:64%"></i></div>
+          <div class="bp-r"><span>Presupuesto propio</span><i class="c-A" style="--w:52%"></i></div>
+          <div class="bp-r"><span>Criterios de selección</span><i class="c-V" style="--w:40%"></i></div>
+        </div>
+      </div>
+    </div>
   </div>
-  <aside class="notes">0:45 · Tres hallazgos que un promedio global no muestra: la brecha vertical, la aquiescencia en ítems de hecho y una definición de innovación reducida a eficiencia y tiempos.</aside>
+  <aside class="notes">0:35 · Esto recibe la dirección: las dos miradas con los puntos que se separan, la película trimestral, hechos frente a percepciones y las brechas priorizadas. Datos ilustrativos; el tablero del cliente usa los suyos.</aside>
 </section>
 
-<!-- 9 · Ruta -->
-<section class="slide" aria-label="Lo que sigue" data-golpe="12" data-acto="Resolución · Qué haremos">
-  <h2 class="in" style="--i:0">Lo que sigue: aclarar, cerrar y medir.</h2>
-  <div class="tres">
-    <div class="in" style="--i:1"><span class="verbo">Aclarar</span><h3>Qué existe</h3><p>Licencias, política de IA y canal de ideas.</p></div>
-    <div class="in" style="--i:2"><span class="verbo">Cerrar</span><h3>Dos brechas</h3><p>Acceso a la IA y criterios para elegir ideas.</p></div>
-    <div class="in" style="--i:3"><span class="verbo">Medir</span><h3>El cambio</h3><p>Taller de propósito y segunda medición.</p><span class="mide">Antes y después</span></div>
-  </div>
-  <p class="propuesta in" style="--i:4">Ruta propuesta para este caso: <b>Enciende + Integra IA</b></p>
-  <aside class="notes">0:30 · Cada acción trae su indicador. Aclarar y cerrar las brechas de IA es Integra IA; el taller de propósito medido antes y después ya viene en Enciende.</aside>
-</section>
-
-<!-- 11 · Cierre -->
-<section class="slide sol cierre" aria-label="Cierre" data-golpe="12" data-acto="Resolución · Qué haremos">
+<!-- 14 · Cierre -->
+<section class="slide sol cierre" aria-label="Cierre" data-golpe="12" data-acto="Resolución · Qué entregamos">
   <div>
     <h1 class="in" style="--i:0">¿Tu organización suena en clave?</h1>
     <p class="lead in" style="--i:1">Conozca el modelo, el portafolio y el cotizador en nuestro sitio. La primera conversación no tiene costo.</p>
@@ -687,7 +834,7 @@ p{font-size:28px}
     <div class="qr-txt"><p class="qr-l">Escanee para conocer el portafolio</p><a class="btn" href="../" target="_blank" rel="noopener">josebdiaz.github.io/innovation-model/Consultora</a></div>
   </div>
   <div class="golpes" aria-hidden="true"><div class="hit C" style="--k:0;--p:0">C</div><div class="hit L" style="--k:1;--p:3">L</div><div class="hit A" style="--k:2;--p:6">A</div><div class="hit V" style="--k:3;--p:10">V</div><div class="hit E" style="--k:4;--p:12">E</div></div>
-  <aside class="notes">0:15 · Cerrar volviendo a la clave e invitar al sitio. Total del guion: 6:50.</aside>
+  <aside class="notes">0:15 · Cerrar volviendo a la clave e invitar a escanear el QR. Total del guion: 6:55.</aside>
 </section>
 
 </div>
@@ -755,8 +902,9 @@ p{font-size:28px}
   const PK=[['Enciende',9.5e6,6],['Potencia',18.5e6,8],['Acelera',26.5e6,10],['Evoluciona',39.5e6,16]];
   const steps=[{k:0,sz:0,ia:0},{k:1,sz:0,ia:0},{k:2,sz:0,ia:0},{k:2,sz:0,ia:1},{k:2,sz:1,ia:1}];
   let qt=null,shown=0,raf=0;
-  const rows=[...document.querySelectorAll('.tt')];
-  const val=document.getElementById('qzVal'),sub=document.getElementById('qzSub'),bar=document.getElementById('qzBar');
+  const szc=[...document.querySelectorAll('.szc')],imp=document.getElementById('qzImp'),meter=[...document.querySelectorAll('.imp-m i')];
+  const IMP=['Línea base del Índice y un primer cambio medido','Meta de +10 puntos en los factores trabajados','Dos proyectos reales probados y una segunda medición','Sistema instalado y tercera medición'];
+  const val=document.getElementById('qzVal'),sub=document.getElementById('qzSub');
   const paint=(st,anim)=>{
     const [nm,base,wk]=PK[st.k];
     let tot=(base+(st.ia?22.5e6*0.85:0))*(st.sz?1.25:1);
@@ -764,9 +912,10 @@ p{font-size:28px}
     qz.querySelectorAll('.qz-pk span').forEach((e,j)=>e.classList.toggle('on',j===st.k));
     qz.querySelectorAll('.qz-sz span').forEach((e,j)=>e.classList.toggle('on',j===st.sz));
     qz.querySelector('.qz-pr').classList.toggle('on',!!st.ia);
-    rows[1].classList.toggle('dim',!!st.sz);rows[2].classList.toggle('hl',!!st.sz);
+    szc.forEach((e,j)=>e.classList.toggle('on',j===(st.sz?2:1)));
+    imp.textContent=IMP[st.k]+(st.ia?' + dos pilotos de IA con horas ahorradas':'');
+    meter.forEach((e,j)=>e.style.setProperty('--lv',Math.max(0,Math.min(4,st.k+1+(st.ia?0.6:0)-j*0.35))));
     sub.textContent=`${nm}${st.ia?' + Integra IA':''} · ${wk} semanas · + IVA`;
-    bar.style.transform=`scaleX(${Math.min(1,tot/6e7)})`;
     cancelAnimationFrame(raf);
     if(!anim){val.textContent=fmt(tot);shown=tot;return}
     const from=shown,t0=performance.now(),d=700;
