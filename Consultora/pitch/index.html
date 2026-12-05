@@ -223,6 +223,42 @@ p{font-size:32px;line-height:1.45}
 .hall p{color:var(--niebla)}
 .hall .marcas{max-width:420px;gap:10px}
 
+
+/* ---------- Portafolio ---------- */
+.esc4{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:auto;align-items:stretch}
+.pq .pz{margin-top:auto}
+.pq{display:flex;flex-direction:column;gap:14px;background:rgba(255,248,230,.08);border:2px solid rgba(255,248,230,.2);border-radius:24px;padding:32px 32px 28px}
+.pq:last-child{background:rgba(255,228,42,.14);border-color:var(--sol)}
+.pq .hit,.pe .hit{width:64px;height:64px;font-size:28px;box-shadow:none;margin-bottom:8px}
+.pq .pr,.pe .pr{font-size:30px;line-height:1.3;font-weight:700;color:var(--papel)}
+.pq .suma{font-size:24px;line-height:1.4;color:var(--niebla)}
+.pz{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-top:2px solid rgba(255,248,230,.2);padding-top:18px;margin-top:8px}
+.cop{font-size:44px;font-weight:900;color:var(--sol);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.dur{font-size:24px;font-weight:700;color:var(--niebla)}
+.slide.active .pq{animation:sube .9s var(--out) both;animation-delay:calc(var(--h) * 140ms + 200ms)}
+@keyframes sube{from{opacity:0;transform:translateY(80px)}}
+.espe{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:auto}
+.pe{display:flex;flex-direction:column;gap:16px;border:2px solid rgba(255,248,230,.22);border-radius:28px;padding:44px}
+.pe .pr{font-size:36px}
+.pe .it{font-size:26px;line-height:1.5;color:var(--niebla)}
+.pe .hit{width:72px;height:72px;font-size:26px}
+.desc{margin-top:48px;display:flex;align-items:center;gap:24px;color:var(--niebla)}
+.badge{background:var(--sol);color:var(--tinta);font-weight:900;font-size:32px;padding:8px 22px;border-radius:999px}
+.tam{display:grid;grid-template-columns:1fr 640px;gap:96px;margin-top:40px;min-height:0;flex:1}
+.tabla-t{display:flex;flex-direction:column;align-self:end}
+.tt{display:flex;justify-content:space-between;padding:20px 0;border-bottom:2px solid var(--linea);font-size:32px}
+.tt b{font-weight:900;font-variant-numeric:tabular-nums}
+.tt.base{background:var(--sol);border-radius:14px;padding:20px 24px;border-bottom-color:transparent;margin:0 -24px}
+.extra{margin-top:28px}
+.cot{margin:0;display:flex;flex-direction:column;gap:16px;min-height:0;position:relative}
+.marco{height:40px;background:var(--tinta);border-radius:18px 18px 0 0;display:flex;align-items:center;gap:10px;padding:0 18px}
+.marco span{width:12px;height:12px;border-radius:50%;background:rgba(255,248,230,.35)}
+.cot img{width:640px;height:520px;object-fit:cover;object-position:top;border-radius:0 0 18px 18px;box-shadow:0 2px 6px rgba(23,10,51,.08),0 30px 60px rgba(23,10,51,.18);margin-top:-16px}
+.cot figcaption{color:var(--suave)}
+.slide.active .cot img{animation:desliza 6s cubic-bezier(.45,0,.2,1) 1.2s both}
+@keyframes desliza{0%,15%{object-position:50% 0%}70%,100%{object-position:50% 100%}}
+.propuesta{margin-top:56px;font-size:32px;align-self:flex-start;background:var(--arena);border-radius:999px;padding:14px 30px}
+
 /* ---------- Ruta ---------- */
 .tres{display:grid;grid-template-columns:repeat(3,1fr);gap:64px;margin-top:auto}
 .tres > div{display:flex;flex-direction:column;gap:18px;border-top:3px solid var(--tinta);padding-top:32px}
@@ -245,7 +281,7 @@ p{font-size:32px;line-height:1.45}
 
 /* ---------- Cierre ---------- */
 .cierre{justify-content:space-between}
-.cierre .lead{color:#3A2A57;margin-top:36px}
+.cierre .lead{color:#3A2A57;margin-top:36px;max-width:1300px}
 .cta{display:flex;gap:24px;align-items:center}
 .btn{font-size:32px;font-weight:900;background:var(--tinta);color:var(--papel);padding:24px 44px;border-radius:999px}
 .cierre .golpes{display:flex;gap:36px}
@@ -297,10 +333,24 @@ aside.notes{display:none}
     </div>
   </div>
   <div class="foot"><span class="lab">Grupo 4 · Maestría en Gestión de la Innovación · Universidad Icesi</span><span class="pg">Diciembre 2026</span></div>
-  <aside class="notes">Cinco golpes que casi nadie oye ordenan a toda la orquesta. Si uno se cruza, todo se descuadra. Así leemos la innovación. Tecla C para escuchar la clave.</aside>
+  <aside class="notes">0:20 · Cinco golpes que casi nadie oye ordenan a toda la orquesta. Si uno se cruza, todo se descuadra. Así leemos la innovación. Tecla C para escuchar la clave.</aside>
 </section>
 
-<!-- 2 · Creencias -->
+<!-- 2 · Equipo -->
+<section class="slide" aria-label="El equipo" data-golpe="0" data-acto="Tensión · Por qué">
+  <h2 class="in" style="--i:0">Cinco miradas, un mismo compás.</h2>
+  <div class="gente">
+    <div class="per in" style="--i:1"><span class="ini c-C">JB</span><h3>Jose Bolaños</h3><p>Estrategia y experiencia</p></div>
+    <div class="per in" style="--i:2"><span class="ini c-L">KC</span><h3>Katherine Castro</h3><p>Cultura y personas</p></div>
+    <div class="per in" style="--i:3"><span class="ini c-A">ME</span><h3>Maria del Mar Espinel</h3><p>Análisis y negocio</p></div>
+    <div class="per in" style="--i:4"><span class="ini c-V">PG</span><h3>Paola Giraldo</h3><p>Modelo de negocio</p></div>
+    <div class="per in" style="--i:5"><span class="ini c-E">JM</span><h3>Jorge Mario Murillo</h3><p>Metodología y medición</p></div>
+  </div>
+  <p class="casa sm in" style="--i:6">Maestría en Gestión de la Innovación · Universidad Icesi · iNNLab</p>
+  <aside class="notes">0:30 · Quiénes somos: cinco perfiles de la industria cultural, el consumo masivo, la banca y la economía de experiencias. Cada inicial lleva el color de un pilar.</aside>
+</section>
+
+<!-- 3 · Creencias -->
 <section class="slide" aria-label="Lo que creemos" data-golpe="0" data-acto="Tensión · Por qué">
   <h2 class="in" style="--i:0">Ningún solista salva a una orquesta descuadrada.</h2>
   <div class="trio">
@@ -308,7 +358,7 @@ aside.notes{display:none}
     <div class="in" style="--i:3"><h3>Se mide, no se adivina.</h3><p>Conductas observables, no opiniones.</p></div>
     <div class="in" style="--i:4"><h3>El promedio esconde brechas.</h3><p>Dirección frente a base, área frente a área.</p></div>
   </div>
-  <aside class="notes">Tres creencias. La tercera es la que demuestra el caso: el promedio es bueno, la brecha está debajo.</aside>
+  <aside class="notes">0:25 · Tres creencias. La tercera es la que demuestra el caso: el promedio es bueno, la brecha está debajo.</aside>
 </section>
 
 <!-- 3 · Modelo -->
@@ -318,19 +368,19 @@ aside.notes{display:none}
     <div class="grupo"><p class="sm in" style="--i:1">Tensión · lo que impulsa</p>
       <div class="pils">
         <div class="pil in" style="--i:2"><div class="hit C" style="--p:0">C</div><h3>Conducción</h3><p>Rumbo y liderazgo</p></div>
-        <div class="pil in" style="--i:3"><div class="hit L" style="--p:3">L</div><h3>Lazos</h3><p>Confianza para arriesgar</p></div>
-        <div class="pil in" style="--i:4"><div class="hit A" style="--p:6">A</div><h3>Activos</h3><p>Talento, tiempo, dinero e IA</p></div>
+        <div class="pil in" style="--i:3"><div class="hit L" style="--p:3">L</div><h3>Lazos</h3><p>Confianza para proponer</p></div>
+        <div class="pil in" style="--i:4"><div class="hit A" style="--p:6">A</div><h3>Activos</h3><p>Talento, tiempo, presupuesto y tecnología</p></div>
       </div>
     </div>
     <div class="grupo"><p class="sm in" style="--i:1">Resolución · lo que resuelve</p>
       <div class="pils">
         <div class="pil in" style="--i:5"><div class="hit V" style="--p:10">V</div><h3>Vía</h3><p>El camino de una idea</p></div>
-        <div class="pil in" style="--i:6"><div class="hit E" style="--p:12">E</div><h3>Efecto</h3><p>Lo que sienten clientes y negocio</p></div>
+        <div class="pil in" style="--i:6"><div class="hit E" style="--p:12">E</div><h3>Efecto</h3><p>Valor para clientes y negocio</p></div>
       </div>
     </div>
   </div>
-  <p class="sm refs in" style="--i:7">45 conductas observables · 10 modelos de referencia homologados (MIT Sloan, McKinsey, IBM, HYPE, Rainforest y otros)</p>
-  <aside class="notes">Tres golpes de tensión plantean las condiciones; dos de resolución muestran camino y resultado. Estructura simétrica: 5 pilares × 3 factores × 3 indicadores.</aside>
+  <p class="sm refs in" style="--i:7">Un mismo instrumento para todos: 45 conductas observables y 10 modelos de referencia. La medida a la organización está en los servicios.</p>
+  <aside class="notes">0:40 · Tres golpes de tensión plantean las condiciones; dos de resolución muestran camino y resultado. Estructura simétrica: 5 pilares × 3 factores × 3 indicadores.</aside>
 </section>
 
 <!-- 4 · Madurez -->
@@ -353,20 +403,53 @@ aside.notes{display:none}
     <div class="in" style="--i:4"><h3>Clave cruzada</h3><p>Más de 20 puntos entre pilares: orquesta descuadrada.</p></div>
     <div class="in" style="--i:5"><h3>Lectura 360°</h3><p>Por área y nivel, nunca con menos de cinco personas.</p></div>
   </div>
-  <aside class="notes">Seis puntos, sin punto medio: nadie se refugia en la neutralidad. Las bandas son exigentes: Transformando empieza en 85.</aside>
+  <aside class="notes">0:30 · Seis puntos, sin punto medio: nadie se refugia en la neutralidad. Las bandas son exigentes: Transformando empieza en 85.</aside>
 </section>
 
-<!-- 5 · Oferta -->
-<section class="slide rey" aria-label="La oferta" data-golpe="6" data-acto="Tensión · Cómo">
-  <h2 class="in" style="--i:0">Del diagnóstico a la acción.</h2>
-  <div class="ruta4">
-    <div class="paso in" style="--i:1"><span class="dot"></span><h3>Escuchar</h3><p class="svc">Diagnóstico Clave</p><p class="d">Brechas priorizadas</p><span class="t">4 a 6 semanas</span></div>
-    <div class="paso in" style="--i:3"><span class="dot"></span><h3>Afinar</h3><p class="svc">Taller de afinación</p><p class="d">Un cambio medible</p><span class="t">2 a 4 horas</span></div>
-    <div class="paso in" style="--i:5"><span class="dot"></span><h3>Seguir</h3><p class="svc">Tablero de seguimiento</p><p class="d">La película, no la foto</p><span class="t">Cada trimestre</span></div>
-    <div class="paso in" style="--i:7"><span class="dot"></span><h3>Acompañar</h3><p class="svc">Acompañamiento en clave</p><p class="d">Un sistema instalado</p><span class="t">3 a 6 meses</span></div>
+<!-- 6 · Paquetes -->
+<section class="slide rey" aria-label="Paquetes" data-golpe="6" data-acto="Tensión · Cómo">
+  <h2 class="in" style="--i:0">Cuatro paquetes, un solo punto de partida.</h2>
+  <div class="esc4">
+    <div class="pq in" style="--i:1;--h:0"><span class="hit C">1</span><h3>Enciende</h3><p class="pr">Sepa dónde está y pruebe el primer cambio.</p><p class="suma">Diagnóstico, hoja de ruta de 90 días y primer taller</p><div class="pz"><span class="cop">$9,5 M</span><span class="dur">6 semanas</span></div></div>
+    <div class="pq in" style="--i:2;--h:1"><span class="hit L">2</span><h3>Potencia</h3><p class="pr">Fortalezca a líderes y equipos.</p><p class="suma">+ tres talleres y mentorías para líderes</p><div class="pz"><span class="cop">$18,5 M</span><span class="dur">8 semanas</span></div></div>
+    <div class="pq in" style="--i:3;--h:2"><span class="hit A">3</span><h3>Acelera</h3><p class="pr">Aplique en dos proyectos reales.</p><p class="suma">+ ideación, prototipo y prueba con usuarios</p><div class="pz"><span class="cop">$26,5 M</span><span class="dur">10 semanas</span></div></div>
+    <div class="pq in" style="--i:4;--h:3"><span class="hit V">4</span><h3>Evoluciona</h3><p class="pr">Deje instalado su sistema.</p><p class="suma">+ comité, fondo semilla y tablero propio</p><div class="pz"><span class="cop">$39,5 M</span><span class="dur">16 semanas</span></div></div>
   </div>
-  <p class="nota sm in" style="--i:8">Por separado o como recorrido completo. La primera conversación no tiene costo.</p>
-  <aside class="notes">Cuatro servicios encadenados. El caso que sigue ya recorrió Escuchar; Afinar es el siguiente paso.</aside>
+  <p class="nota sm in" style="--i:5">Pesos colombianos + IVA, para 21 a 60 personas. Quien empieza con Enciende y sube de paquete paga solo la diferencia.</p>
+  <aside class="notes">0:50 · Enciende es la línea base de todo: entrevistas, encuesta de 45 preguntas, informe con la brecha entre dirección y base, hoja de ruta y un primer taller medido antes y después. Cada escalón suma acompañamiento. Potencia tiene una meta de +10 puntos en los factores trabajados.</aside>
+</section>
+
+<!-- 7 · Productos especializados -->
+<section class="slide noche" aria-label="Productos especializados" data-golpe="6" data-acto="Tensión · Cómo">
+  <h2 class="in" style="--i:0">Dos productos para dolores puntuales.</h2>
+  <div class="espe">
+    <div class="pe in" style="--i:1"><span class="hit A">IA</span><h3>Integra IA</h3><p class="pr">De las licencias al uso real y responsable.</p><p class="it">Pulso de IA · casos de uso priorizados · política responsable · dos pilotos con horas ahorradas</p><div class="pz"><span class="cop">$22,5 M</span><span class="dur">8 semanas</span></div></div>
+    <div class="pe in" style="--i:2"><span class="hit V">Op</span><h3>Optimiza</h3><p class="pr">Libere tiempo y dinero para innovar.</p><p class="it">Pulso de eficiencia · dos procesos rediseñados · ahorro medido · regla de reinversión</p><div class="pz"><span class="cop">$19,5 M</span><span class="dur">8 semanas</span></div></div>
+  </div>
+  <p class="desc in" style="--i:3"><span class="badge">−15 %</span> Junto a cualquier paquete, porque comparten el diagnóstico.</p>
+  <aside class="notes">0:30 · Integra IA es para empresas que ya tienen licencias o interés en IA y no ven resultados. Optimiza es para empresas con presión de costos: parte del ahorro se reinvierte en el fondo de innovación.</aside>
+</section>
+
+<!-- 8 · Tamaño y cotizador -->
+<section class="slide" aria-label="Precio por tamaño y cotizador" data-golpe="6" data-acto="Tensión · Cómo">
+  <h2 class="in" style="--i:0">Un precio claro, ajustado a su tamaño.</h2>
+  <div class="tam">
+    <div class="tabla-t in" style="--i:1" role="table" aria-label="Ajuste de precio por número de personas">
+      <div class="tt" role="row"><span role="cell">Hasta 20 personas</span><b role="cell">−35 %</b></div>
+      <div class="tt base" role="row"><span role="cell">21 a 60 personas</span><b role="cell">Precio base</b></div>
+      <div class="tt" role="row"><span role="cell">61 a 150 personas</span><b role="cell">+25 %</b></div>
+      <div class="tt" role="row"><span role="cell">151 a 300 personas</span><b role="cell">+50 %</b></div>
+      <div class="tt" role="row"><span role="cell">301 a 500 personas</span><b role="cell">+80 %</b></div>
+      <div class="tt" role="row"><span role="cell">Más de 500 o varias sedes</span><b role="cell">A la medida</b></div>
+      <p class="sm muted extra">Después de cualquier paquete: medición trimestral con tablero, $4,5 M + IVA.</p>
+    </div>
+    <figure class="cot in" style="--i:2">
+      <div class="marco"><span></span><span></span><span></span></div>
+      <img src="cotizador.webp" alt="Cotizador en línea de Clave: elige paquete, tamaño y productos, y muestra inversión, horas, duración e Índice esperado" width="1200" height="1380">
+      <figcaption class="sm">Cotizador en línea: inversión, horas, duración y avance esperado del Índice, al instante.</figcaption>
+    </figure>
+  </div>
+  <aside class="notes">0:35 · El precio base es para 21 a 60 personas y se ajusta por tamaño. En el cotizador el cliente elige paquete, tamaño y acompañamiento adicional y ve al instante la inversión, las horas y cuánto podría avanzar su Índice.</aside>
 </section>
 
 <!-- 6 · Caso -->
@@ -379,7 +462,7 @@ aside.notes{display:none}
     <div class="fase in" style="--i:4"><span class="st ok">Hecho</span><h3>Aplicar</h3><p class="d sm"><b>93,8 %</b> de cobertura en cuatro días</p></div>
     <div class="fase now in" style="--i:5"><span class="st">En curso</span><h3>Entregar</h3><p class="d sm">Informe, taller y tablero</p></div>
   </div>
-  <aside class="notes">El modelo nació para la industria cultural y se adaptó a una fintech sin cambiar su estructura 5 × 3 × 3. Respondieron 15 de 16 personas elegibles.</aside>
+  <aside class="notes">0:25 · El modelo nació para la industria cultural y se adaptó a una fintech sin cambiar su estructura 5 × 3 × 3. Respondieron 15 de 16 personas elegibles.</aside>
 </section>
 
 <!-- 7 · Índice -->
@@ -400,7 +483,7 @@ aside.notes{display:none}
       <div class="ejeb" aria-hidden="true"><span></span><div><span style="left:70%">70</span><span style="left:85%">85</span></div><span></span></div>
     </div>
   </div>
-  <aside class="notes">Activos y Vía van atrasados: capacitación en IA, repositorio y criterios para seleccionar ideas. IC 95 % del índice: 75,0 a 86,8.</aside>
+  <aside class="notes">0:35 · Activos y Vía van atrasados: capacitación en IA, repositorio y criterios para seleccionar ideas. IC 95 % del índice: 75,0 a 86,8.</aside>
 </section>
 
 <!-- 8 · Lo que el promedio esconde -->
@@ -413,7 +496,7 @@ aside.notes{display:none}
       <div class="marcas" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i></div>
       <p>14 de 14 definiciones.</p></div>
   </div>
-  <aside class="notes">Tres hallazgos que un promedio global no muestra: la brecha vertical, la aquiescencia en ítems de hecho y una definición de innovación reducida a eficiencia y tiempos.</aside>
+  <aside class="notes">0:45 · Tres hallazgos que un promedio global no muestra: la brecha vertical, la aquiescencia en ítems de hecho y una definición de innovación reducida a eficiencia y tiempos.</aside>
 </section>
 
 <!-- 9 · Ruta -->
@@ -424,32 +507,19 @@ aside.notes{display:none}
     <div class="in" style="--i:2"><span class="verbo">Cerrar</span><h3>Dos brechas</h3><p>Acceso a la IA y criterios para elegir ideas.</p></div>
     <div class="in" style="--i:3"><span class="verbo">Medir</span><h3>El cambio</h3><p>Taller de propósito y segunda medición.</p><span class="mide">Antes y después</span></div>
   </div>
-  <aside class="notes">Cada acción trae su indicador para demostrar el impacto con una medición antes y después.</aside>
-</section>
-
-<!-- 10 · Equipo -->
-<section class="slide" aria-label="El equipo" data-golpe="12" data-acto="Resolución · Qué haremos">
-  <h2 class="in" style="--i:0">Cinco miradas, un mismo compás.</h2>
-  <div class="gente">
-    <div class="per in" style="--i:1"><span class="ini c-C">JB</span><h3>Jose Bolaños</h3><p>Estrategia y experiencia</p></div>
-    <div class="per in" style="--i:2"><span class="ini c-L">KC</span><h3>Katherine Castro</h3><p>Cultura y personas</p></div>
-    <div class="per in" style="--i:3"><span class="ini c-A">ME</span><h3>Maria del Mar Espinel</h3><p>Análisis y negocio</p></div>
-    <div class="per in" style="--i:4"><span class="ini c-V">PG</span><h3>Paola Giraldo</h3><p>Modelo de negocio</p></div>
-    <div class="per in" style="--i:5"><span class="ini c-E">JM</span><h3>Jorge Mario Murillo</h3><p>Metodología y medición</p></div>
-  </div>
-  <p class="casa sm in" style="--i:6">Maestría en Gestión de la Innovación · Universidad Icesi · iNNLab</p>
-  <aside class="notes">Industria cultural, consumo masivo, banca y economía de experiencias.</aside>
+  <p class="propuesta in" style="--i:4">Ruta propuesta para este caso: <b>Enciende + Integra IA</b></p>
+  <aside class="notes">0:30 · Cada acción trae su indicador. Aclarar y cerrar las brechas de IA es Integra IA; el taller de propósito medido antes y después ya viene en Enciende.</aside>
 </section>
 
 <!-- 11 · Cierre -->
 <section class="slide sol cierre" aria-label="Cierre" data-golpe="12" data-acto="Resolución · Qué haremos">
   <div>
     <h1 class="in" style="--i:0">¿Tu organización suena en clave?</h1>
-    <p class="lead in" style="--i:1">30 minutos para entender tu reto.</p>
+    <p class="lead in" style="--i:1">Conozca el modelo, el portafolio y el cotizador en nuestro sitio. La primera conversación no tiene costo.</p>
   </div>
-  <div class="cta in" style="--i:2"><span class="btn">Agenda una conversación</span></div>
+  <div class="cta in" style="--i:2"><span class="btn">josebdiaz.github.io/innovation-model/Consultora</span></div>
   <div class="golpes" aria-hidden="true"><div class="hit C" style="--k:0;--p:0">C</div><div class="hit L" style="--k:1;--p:3">L</div><div class="hit A" style="--k:2;--p:6">A</div><div class="hit V" style="--k:3;--p:10">V</div><div class="hit E" style="--k:4;--p:12">E</div></div>
-  <aside class="notes">Cerrar volviendo a la clave: los cinco golpes laten juntos.</aside>
+  <aside class="notes">0:15 · Cerrar volviendo a la clave e invitar al sitio. Total del guion: 6:50.</aside>
 </section>
 
 </div>
