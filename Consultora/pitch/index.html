@@ -1146,6 +1146,7 @@ h3,.ix-h,.cr-nm,.lg h3{font-weight:800;letter-spacing:-.015em}
   // Sonido: un coro de palmas sintetizado con Web Audio. Cuatro "manos" con pequeñas
   // diferencias de tiempo, tono y fuerza, filtradas cálidas y con una sala corta:
   // suena humano, bajo y amable de principio a fin. Funciona sin archivos (también desde el disco).
+  const VOLUMEN=.15; // volumen general de la clave: 15 %
   let actx=null,noise=null,bus=null;
   const initAudio=async()=>{
     try{
@@ -1157,7 +1158,7 @@ h3,.ix-h,.cr-nm,.lg h3{font-weight:800;letter-spacing:-.015em}
         noise=actx.createBuffer(1,sr*0.3,sr);const d=noise.getChannelData(0);for(let n=0;n<d.length;n++)d[n]=Math.random()*2-1;
         const ir=actx.createBuffer(2,sr*1.1,sr);
         for(let c=0;c<2;c++){const x=ir.getChannelData(c);for(let n=0;n<x.length;n++)x[n]=(Math.random()*2-1)*Math.pow(1-n/x.length,3.2)}
-        const master=actx.createGain();master.gain.value=1.1;master.connect(actx.destination);
+        const master=actx.createGain();master.gain.value=VOLUMEN;master.connect(actx.destination);
         const warm=actx.createBiquadFilter();warm.type='lowpass';warm.frequency.value=3200;warm.Q.value=.5;warm.connect(master);
         const room=actx.createConvolver();room.buffer=ir;const wet=actx.createGain();wet.gain.value=.22;room.connect(wet);wet.connect(warm);
         bus=actx.createGain();bus.connect(warm);bus.connect(room);
