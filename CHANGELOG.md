@@ -10,6 +10,10 @@ Cada versión publicada tiene una etiqueta `vX.Y.Z` en Git. Cuando un cambio nac
 
 ## [Sin publicar]
 
+### Cambiado (05/12 · sitio de la consultora)
+- Sitio (`Consultora/index.html`): el equipo muestra los retratos del pitch, con el orden y el color de pilar del deck (C, L, A, V, E).
+- Sitio: el caso en curso pasa de la industria cultural a una fintech (sin nombrar al cliente); Aplicar queda hecho y Entregar en curso.
+
 ### Cambiado (29/11 · pivote de cliente)
 - Cliente: Fundación Delirio → Merchant Ops de PayJoy Colombia (D-009). Documento Ancla al día (T-01, T-02, T-03, T-09, T-11, T-14).
 - Pendiente de customizar: perfil D1–D4, ítems con vocabulario de Delirio, correos y metáfora (plan en el Proyecto de Claude).

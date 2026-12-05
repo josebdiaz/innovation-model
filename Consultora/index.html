@@ -205,10 +205,15 @@ section{padding:136px 0}
 /* Equipo */
 .equipo{background:var(--papel)}
 .team{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
-.persona{display:flex;flex-direction:column;background:var(--hoja);border:1px solid var(--linea);border-radius:var(--r);padding:28px 24px 26px;box-shadow:var(--sh-1);transition:transform .35s var(--ease),box-shadow .35s}
+.persona{display:flex;flex-direction:column;background:var(--hoja);border:1px solid var(--linea);border-radius:var(--r);padding:12px 12px 26px;box-shadow:var(--sh-1);transition:transform .35s var(--ease),box-shadow .35s}
+.persona>:not(.foto){padding-inline:12px}
 .persona:hover{transform:translateY(-6px);box-shadow:var(--sh-2)}
-.avatar{position:relative;width:76px;height:76px;border-radius:50%;background:var(--c);display:grid;place-items:center;font:800 24px/1 var(--body);color:var(--tinta);letter-spacing:-.02em;box-shadow:0 0 0 6px var(--hoja),0 0 0 7px var(--linea)}
-.persona h3{font:800 20px/1.2 var(--body);letter-spacing:-.01em;margin-top:24px}
+.foto{position:relative;aspect-ratio:4/5;border-radius:calc(var(--r) - 8px);overflow:hidden;background:var(--c);isolation:isolate}
+.foto img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;transform:scale(1.01);transition:transform 1.2s var(--ease)}
+.persona:hover .foto img{transform:scale(1.05)}
+.foto::after{content:"";position:absolute;inset:auto 0 0 0;height:6px;background:var(--c)}
+.foto .pil-l{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;background:var(--c);display:grid;place-items:center;font:800 15px/1 var(--body);color:var(--tinta);box-shadow:0 2px 8px rgba(23,10,51,.18)}
+.persona h3{font:800 20px/1.2 var(--body);letter-spacing:-.01em;margin-top:20px}
 .persona .rol{font:700 12px/1.35 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--cd);margin-top:8px}
 .persona .tray{font-size:15px;line-height:1.5;color:var(--suave);margin-top:12px}
 .persona blockquote{margin-top:auto;padding-top:20px}
@@ -292,6 +297,7 @@ footer .bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;p
 @media (max-width:560px){
   .wrap{width:calc(100% - 32px)}
   .team,.acro{grid-template-columns:1fr}
+  .foto{aspect-ratio:1/1}
   .acro{gap:14px}
   .pil{display:grid;grid-template-columns:62px minmax(0,1fr);column-gap:16px;padding:22px 20px}
   .pil .grupo{grid-column:1/-1}
@@ -464,21 +470,21 @@ footer .bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;p
   <div class="wrap">
     <div class="sec-head">
       <div class="rv"><p class="eyebrow">Caso en curso</p><h2 id="h-caso">Así se ve un diagnóstico <span class="script">en marcha.</span></h2></div>
-      <p class="rv d1">Nuestro primer caso es una organización de la industria cultural de Cali, con un espectáculo de gran formato y equipos de staff, producción y dirección.</p>
+      <p class="rv d1">Nuestro caso en curso es el equipo de operaciones comerciales de una fintech que opera en once países: un área de servicio que conecta comercios, precios y atención para que la venta ocurra.</p>
     </div>
     <div class="card rv">
       <div class="izq">
-        <p class="eyebrow">Industria cultural · Cali</p>
-        <h3>Del escenario a la oficina.</h3>
-        <p>El reto: entender si la innovación vive solo en el espectáculo o en toda la organización, incluido su modelo de negocio.</p>
+        <p class="eyebrow">Fintech · Operaciones comerciales</p>
+        <h3>Del servicio a la estrategia.</h3>
+        <p>El reto: entender si un área que hoy facilita la venta puede proponer, probar y escalar mejoras, desde la dirección hasta la operación.</p>
         <span class="golpes vivo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
       </div>
       <div class="der">
         <ol class="fases">
           <li><i class="dot" style="--c:var(--menta);--bg:var(--menta)"></i><div><b>Entender</b><span>Conversación con la dirección y lectura de la estructura.</span></div><em class="est-ok">Hecho</em></li>
-          <li><i class="dot" style="--c:var(--menta);--bg:var(--menta)"></i><div><b>Configurar</b><span>Instrumento ajustado a sus direcciones y su lenguaje.</span></div><em class="est-ok">Hecho</em></li>
-          <li><i class="dot" style="--c:var(--sol);--bg:var(--sol)"></i><div><b>Aplicar</b><span>Correo de expectativa y encuesta anónima a todo el equipo.</span></div><em class="est-on">En curso</em></li>
-          <li><i class="dot" style="--c:var(--linea)"></i><div><b>Entregar</b><span>Informe ejecutivo, taller de afinación y tablero.</span></div><em class="est-next">Siguiente</em></li>
+          <li><i class="dot" style="--c:var(--menta);--bg:var(--menta)"></i><div><b>Configurar</b><span>Instrumento ajustado a sus frentes y a su lenguaje.</span></div><em class="est-ok">Hecho</em></li>
+          <li><i class="dot" style="--c:var(--menta);--bg:var(--menta)"></i><div><b>Aplicar</b><span>Correo de expectativa y encuesta anónima a todo el equipo, en cuatro días.</span></div><em class="est-ok">Hecho</em></li>
+          <li><i class="dot" style="--c:var(--sol);--bg:var(--sol)"></i><div><b>Entregar</b><span>Informe ejecutivo, taller de afinación y tablero.</span></div><em class="est-on">En curso</em></li>
         </ol>
       </div>
     </div>
@@ -494,34 +500,34 @@ footer .bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;p
     </div>
     <div class="team">
       <article class="persona rv" style="--c:var(--sol);--cd:var(--sol-d)">
-        <div class="avatar" aria-hidden="true">JB</div>
+        <figure class="foto"><img src="pitch/equipo/jose.webp" alt="Retrato de Jose Bolaños" width="900" height="900" loading="lazy" decoding="async"><span class="pil-l" title="Pilar Conducción">C<span class="sr"> · pilar Conducción</span></span></figure>
         <h3>Jose Bolaños</h3><p class="rol">Estrategia y experiencia</p>
         <p class="tray">Del backstage de la industria cultural a la estrategia en consumo masivo.</p>
         <blockquote><p>La innovación no es un departamento: es la forma en que una organización se escucha.</p></blockquote>
       </article>
       <article class="persona rv d1" style="--c:var(--rosa);--cd:var(--rosa-d)">
-        <div class="avatar" aria-hidden="true">KC</div>
-        <h3>Katherine Castro</h3><p class="rol">Cultura y personas</p>
-        <p class="tray">Innovación y engagement en compañías de consumo y emprendimiento propio.</p>
-        <blockquote><p>Si la gente no se siente segura para equivocarse, ninguna metodología la salva.</p></blockquote>
-      </article>
-      <article class="persona rv d2" style="--c:var(--menta);--cd:var(--menta-d)">
-        <div class="avatar" aria-hidden="true">ME</div>
-        <h3>Maria del Mar Espinel</h3><p class="rol">Análisis y negocio</p>
-        <p class="tray">Banca y finanzas abiertas, con foco en datos y producto.</p>
-        <blockquote><p>Un buen dato no confirma lo que ya creías: te incomoda.</p></blockquote>
-      </article>
-      <article class="persona rv d3" style="--c:var(--mango);--cd:var(--mango-d)">
-        <div class="avatar" aria-hidden="true">PG</div>
+        <figure class="foto"><img src="pitch/equipo/pao.webp" alt="Retrato de Paola Giraldo" width="900" height="900" loading="lazy" decoding="async"><span class="pil-l" title="Pilar Lazos">L<span class="sr"> · pilar Lazos</span></span></figure>
         <h3>Paola Giraldo</h3><p class="rol">Modelo de negocio</p>
         <p class="tray">Industria cultural y servicios financieros.</p>
         <blockquote><p>Innovar también es cambiar el modelo de negocio, no solo el escenario.</p></blockquote>
       </article>
-      <article class="persona rv d4" style="--c:var(--lila);--cd:var(--lila-d)">
-        <div class="avatar" aria-hidden="true">JM</div>
+      <article class="persona rv d2" style="--c:var(--menta);--cd:var(--menta-d)">
+        <figure class="foto"><img src="pitch/equipo/jorge.webp" alt="Retrato de Jorge Mario Murillo" width="900" height="900" loading="lazy" decoding="async"><span class="pil-l" title="Pilar Activos">A<span class="sr"> · pilar Activos</span></span></figure>
         <h3>Jorge Mario Murillo</h3><p class="rol">Metodología y medición</p>
         <p class="tray">Economía de experiencias y diseño de instrumentos.</p>
         <blockquote><p>Las experiencias se diseñan. La cultura que las hace posibles, también.</p></blockquote>
+      </article>
+      <article class="persona rv d3" style="--c:var(--mango);--cd:var(--mango-d)">
+        <figure class="foto"><img src="pitch/equipo/kathe.webp" alt="Retrato de Katherine Castro" width="900" height="900" loading="lazy" decoding="async"><span class="pil-l" title="Pilar Vía">V<span class="sr"> · pilar Vía</span></span></figure>
+        <h3>Katherine Castro</h3><p class="rol">Cultura y personas</p>
+        <p class="tray">Innovación y engagement en compañías de consumo y emprendimiento propio.</p>
+        <blockquote><p>Si la gente no se siente segura para equivocarse, ninguna metodología la salva.</p></blockquote>
+      </article>
+      <article class="persona rv d4" style="--c:var(--lila);--cd:var(--lila-d)">
+        <figure class="foto"><img src="pitch/equipo/mar.webp" alt="Retrato de Maria del Mar Espinel" width="900" height="900" loading="lazy" decoding="async"><span class="pil-l" title="Pilar Efecto">E<span class="sr"> · pilar Efecto</span></span></figure>
+        <h3>Maria del Mar Espinel</h3><p class="rol">Análisis y negocio</p>
+        <p class="tray">Banca y finanzas abiertas, con foco en datos y producto.</p>
+        <blockquote><p>Un buen dato no confirma lo que ya creías: te incomoda.</p></blockquote>
       </article>
     </div>
     <div class="aval rv"><span class="golpes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Maestría en Gestión de la Innovación</span><span>Universidad Icesi</span><span>iNNLab</span></div>
