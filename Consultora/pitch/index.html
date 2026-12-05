@@ -696,12 +696,20 @@ a.lk{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-
 .an-f{justify-self:end;font-size:14px;font-weight:800;letter-spacing:.06em;padding:3px 8px;border:1px solid var(--regla);color:var(--gris)}
 .an-n{margin-top:20px;font-size:18px;color:var(--gris)}
 
-.arma{display:flex;flex-direction:column;gap:18px}
-.arma .lbl{color:#C9D6F2}
-.arma-l{margin:0;padding-left:30px;display:flex;flex-direction:column;gap:16px;font-size:26px;line-height:1.4;color:#E3E9F8}
-.arma-l b{color:var(--sol);font-weight:800}
-.arma-c{margin-top:12px;font-size:22px;color:#C9D6F2}
-.arma-c a.lk{color:#F2F2F0}
+
+/* ===== Vista previa del informe ===== */
+.inf{display:grid;grid-template-columns:440px minmax(0,1fr);gap:64px;align-items:start}
+.inf-a{display:flex;flex-direction:column;gap:20px}
+.inf-t{font-size:28px;line-height:1.4}
+.inf-q{font-size:26px;line-height:1.4;font-weight:700;padding-left:22px;border-left:4px solid var(--sol);color:var(--tinta)}
+.inf-s{font-size:17px;letter-spacing:.06em;text-transform:uppercase;color:var(--gris)}
+.ips{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ip{background:#FFFDF8;border:1px solid var(--regla);border-radius:12px;padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px}
+.ip-v{background:var(--hoja);border-radius:8px;padding:10px;margin-bottom:6px}
+.ip-v svg{display:block;width:100%;height:96px}
+.ip-n{font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--rey)}
+.ip h3{font-size:26px}
+.ip p{font-size:19px;line-height:1.4;color:var(--gris)}
 
 @media (prefers-reduced-motion:reduce){
   .cr.on{flex-grow:1}.cr img{filter:none}.cr-c{opacity:1;transform:none}.cr-v{opacity:0}
@@ -958,7 +966,29 @@ a.lk{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-
       </div>
     </div>
   </div>
-  <aside class="notes">0:35 · Esto recibe la dirección: las dos miradas con los puntos que se separan, la película trimestral, hechos frente a percepciones y las brechas priorizadas. Datos ilustrativos; el tablero del cliente usa los suyos.</aside>
+  <aside class="notes">0:25 · Esto recibe la dirección: las dos miradas con los puntos que se separan, la película trimestral, hechos frente a percepciones y las brechas priorizadas. Datos ilustrativos; el tablero del cliente usa los suyos.</aside>
+</section>
+
+<!-- 12b · Informe -->
+<section class="slide" aria-label="Así se ve el informe" data-golpe="12" data-acto="Resolución · Qué entregamos">
+  <h2 class="in" style="--i:0">Así se ve el informe.</h2>
+  <div class="inf">
+    <div class="inf-a in" style="--i:1">
+      <p class="lbl">Informe ejecutivo · web interactiva</p>
+      <p class="inf-t">Seis compases que se leen en orden, de lo general a la acción, más un anexo con los 45 ítems, los 15 factores y el método.</p>
+      <p class="inf-q">Cada compás responde una pregunta de la dirección y termina en una acción medible.</p>
+      <p class="inf-s">Visuales ilustrativos</p>
+    </div>
+    <div class="ips">
+      <div class="ip in" style="--i:1"><div class="ip-v"><svg viewBox="0 0 200 90" aria-hidden="true"><g stroke="#170A33" stroke-opacity=".18"><line x1="8" y1="12" x2="192" y2="12"/><line x1="8" y1="28" x2="192" y2="28"/><line x1="8" y1="44" x2="192" y2="44"/><line x1="8" y1="60" x2="192" y2="60"/><line x1="8" y1="76" x2="192" y2="76"/></g><circle cx="150" cy="12" r="6" fill="#FFE42A"/><circle cx="96" cy="12" r="6" fill="none" stroke="#170A33" stroke-width="2"/><circle cx="160" cy="28" r="6" fill="#FAAED4"/><circle cx="138" cy="28" r="6" fill="none" stroke="#170A33" stroke-width="2"/><circle cx="118" cy="44" r="6" fill="#47D59B"/><circle cx="126" cy="44" r="6" fill="none" stroke="#170A33" stroke-width="2"/><circle cx="124" cy="60" r="6" fill="#FA9331"/><circle cx="104" cy="60" r="6" fill="none" stroke="#170A33" stroke-width="2"/><circle cx="176" cy="76" r="6" fill="#A5A0F6"/><circle cx="168" cy="76" r="6" fill="none" stroke="#170A33" stroke-width="2"/></svg></div><span class="ip-n">Compás 01</span><h3>Los cinco pilares</h3><p>La partitura: la mirada de la dirección frente a la del equipo, pilar por pilar.</p></div>
+      <div class="ip in" style="--i:2"><div class="ip-v"><svg viewBox="0 0 200 90" aria-hidden="true"><rect x="8.0" y="24" width="8" height="62" rx="1.5" fill="#FFE42A"/><rect x="20.6" y="16" width="8" height="70" rx="1.5" fill="#FFE42A"/><rect x="33.2" y="32" width="8" height="54" rx="1.5" fill="#FFE42A"/><rect x="45.8" y="12" width="8" height="74" rx="1.5" fill="#FAAED4"/><rect x="58.4" y="20" width="8" height="66" rx="1.5" fill="#FAAED4"/><rect x="71.0" y="28" width="8" height="58" rx="1.5" fill="#FAAED4"/><rect x="83.6" y="42" width="8" height="44" rx="1.5" fill="#47D59B"/><rect x="96.2" y="26" width="8" height="60" rx="1.5" fill="#47D59B"/><rect x="108.8" y="34" width="8" height="52" rx="1.5" fill="#47D59B"/><rect x="121.39999999999999" y="38" width="8" height="48" rx="1.5" fill="#FA9331"/><rect x="134.0" y="22" width="8" height="64" rx="1.5" fill="#FA9331"/><rect x="146.6" y="30" width="8" height="56" rx="1.5" fill="#FA9331"/><rect x="159.2" y="14" width="8" height="72" rx="1.5" fill="#A5A0F6"/><rect x="171.79999999999998" y="8" width="8" height="78" rx="1.5" fill="#A5A0F6"/><rect x="184.4" y="18" width="8" height="68" rx="1.5" fill="#A5A0F6"/></svg></div><span class="ip-n">Compás 02</span><h3>Dos miradas</h3><p>Los 15 factores, para ver dónde se separan las lecturas.</p></div>
+      <div class="ip in" style="--i:3"><div class="ip-v"><svg viewBox="0 0 200 90" aria-hidden="true"><rect x="10" y="6" width="14" height="12" rx="2" fill="#47D59B" stroke="none" stroke-width="2" /><rect x="30" y="6" width="14" height="12" rx="2" fill="#47D59B" stroke="none" stroke-width="2" /><rect x="50" y="6" width="14" height="12" rx="2" fill="#47D59B" stroke="none" stroke-width="2" /><rect x="70" y="6" width="14" height="12" rx="2" fill="#47D59B" stroke="none" stroke-width="2" /><rect x="90" y="6" width="14" height="12" rx="2" fill="#47D59B" stroke="none" stroke-width="2" /><rect x="110" y="6" width="14" height="12" rx="2" fill="#47D59B" stroke="none" stroke-width="2" /><rect x="130" y="6" width="14" height="12" rx="2" fill="#47D59B" stroke="none" stroke-width="2" /><rect x="150" y="6" width="14" height="12" rx="2" fill="#47D59B" stroke="none" stroke-width="2" /><rect x="170" y="6" width="14" height="12" rx="2" fill="#47D59B" stroke="none" stroke-width="2" /><rect x="10" y="22" width="14" height="12" rx="2" fill="#47D59B" stroke="none" stroke-width="2" /><rect x="30" y="22" width="14" height="12" rx="2" fill="#47D59B" stroke="none" stroke-width="2" /><rect x="50" y="22" width="14" height="12" rx="2" fill="#47D59B" stroke="none" stroke-width="2" /><rect x="70" y="22" width="14" height="12" rx="2" fill="#47D59B" stroke="none" stroke-width="2" /><rect x="90" y="22" width="14" height="12" rx="2" fill="#47D59B" stroke="none" stroke-width="2" /><rect x="110" y="22" width="14" height="12" rx="2" fill="#47D59B" stroke="none" stroke-width="2" /><rect x="130" y="22" width="14" height="12" rx="2" fill="#47D59B" stroke="none" stroke-width="2" /><rect x="150" y="22" width="14" height="12" rx="2" fill="#47D59B" stroke="none" stroke-width="2" /><rect x="170" y="22" width="14" height="12" rx="2" fill="#47D59B" stroke="none" stroke-width="2" /><rect x="10" y="38" width="14" height="12" rx="2" fill="#47D59B" stroke="none" stroke-width="2" /><rect x="30" y="38" width="14" height="12" rx="2" fill="#47D59B" stroke="none" stroke-width="2" /><rect x="50" y="38" width="14" height="12" rx="2" fill="#47D59B" stroke="none" stroke-width="2" /><rect x="70" y="38" width="14" height="12" rx="2" fill="#47D59B" stroke="none" stroke-width="2" /><rect x="90" y="38" width="14" height="12" rx="2" fill="#47D59B" stroke="none" stroke-width="2" /><rect x="110" y="38" width="14" height="12" rx="2" fill="#47D59B" stroke="none" stroke-width="2" /><rect x="130" y="38" width="14" height="12" rx="2" fill="#47D59B" stroke="none" stroke-width="2" /><rect x="150" y="38" width="14" height="12" rx="2" fill="#47D59B" stroke="none" stroke-width="2" /><rect x="170" y="38" width="14" height="12" rx="2" fill="#47D59B" stroke="none" stroke-width="2" /><rect x="10" y="54" width="14" height="12" rx="2" fill="#47D59B" stroke="none" stroke-width="2" /><rect x="30" y="54" width="14" height="12" rx="2" fill="#47D59B" stroke="none" stroke-width="2" /><rect x="50" y="54" width="14" height="12" rx="2" fill="#47D59B" stroke="none" stroke-width="2" /><rect x="70" y="54" width="14" height="12" rx="2" fill="#FFE42A" stroke="none" stroke-width="2" /><rect x="90" y="54" width="14" height="12" rx="2" fill="#FFE42A" stroke="none" stroke-width="2" /><rect x="110" y="54" width="14" height="12" rx="2" fill="#FFE42A" stroke="none" stroke-width="2" /><rect x="130" y="54" width="14" height="12" rx="2" fill="#FFE42A" stroke="none" stroke-width="2" /><rect x="150" y="54" width="14" height="12" rx="2" fill="#FFE42A" stroke="none" stroke-width="2" /><rect x="170" y="54" width="14" height="12" rx="2" fill="#FFE42A" stroke="none" stroke-width="2" /><rect x="10" y="70" width="14" height="12" rx="2" fill="#FFE42A" stroke="none" stroke-width="2" /><rect x="30" y="70" width="14" height="12" rx="2" fill="#FFE42A" stroke="none" stroke-width="2" /><rect x="50" y="70" width="14" height="12" rx="2" fill="none" stroke="#B02A6B" stroke-width="2" stroke-dasharray="3 2"/><rect x="70" y="70" width="14" height="12" rx="2" fill="none" stroke="#B02A6B" stroke-width="2" stroke-dasharray="3 2"/><rect x="90" y="70" width="14" height="12" rx="2" fill="none" stroke="#B02A6B" stroke-width="2" stroke-dasharray="3 2"/><rect x="110" y="70" width="14" height="12" rx="2" fill="none" stroke="#B02A6B" stroke-width="2" stroke-dasharray="3 2"/><rect x="130" y="70" width="14" height="12" rx="2" fill="none" stroke="#B02A6B" stroke-width="2" stroke-dasharray="3 2"/><rect x="150" y="70" width="14" height="12" rx="2" fill="none" stroke="#B02A6B" stroke-width="2" stroke-dasharray="3 2"/><rect x="170" y="70" width="14" height="12" rx="2" fill="none" stroke="#B02A6B" stroke-width="2" stroke-dasharray="3 2"/></svg></div><span class="ip-n">Compás 03</span><h3>Hechos por confirmar</h3><p>Las prácticas que el equipo afirma y que se verifican antes de contarlas.</p></div>
+      <div class="ip in" style="--i:4"><div class="ip-v"><svg viewBox="0 0 200 90" aria-hidden="true"><line x1="100" y1="4" x2="100" y2="86" stroke="#170A33" stroke-opacity=".3"/><rect x="40" y="8" width="60" height="10" fill="#FAAED4"/><rect x="100" y="8" width="20" height="10" fill="#47D59B"/><rect x="48" y="24" width="52" height="10" fill="#FAAED4"/><rect x="100" y="24" width="28" height="10" fill="#47D59B"/><rect x="60" y="40" width="40" height="10" fill="#FAAED4"/><rect x="100" y="40" width="44" height="10" fill="#47D59B"/><rect x="70" y="56" width="30" height="10" fill="#FAAED4"/><rect x="100" y="56" width="56" height="10" fill="#47D59B"/><rect x="82" y="72" width="18" height="10" fill="#FAAED4"/><rect x="100" y="72" width="70" height="10" fill="#47D59B"/></svg></div><span class="ip-n">Compás 04</span><h3>Los huecos</h3><p>Barrera frente a evidencia: dónde la cultura frena y dónde empuja.</p></div>
+      <div class="ip in" style="--i:5"><div class="ip-v"><svg viewBox="0 0 200 90" aria-hidden="true"><line x1="40" y1="30" x2="40" y2="66" stroke="#170A33" stroke-width="2"/><circle cx="40" cy="48" r="7" fill="#1F4FA8"/><line x1="80" y1="20" x2="80" y2="56" stroke="#170A33" stroke-width="2"/><circle cx="80" cy="38" r="7" fill="#FA9331"/><line x1="130" y1="34" x2="130" y2="70" stroke="#170A33" stroke-width="2"/><circle cx="130" cy="52" r="7" fill="#1F4FA8"/><line x1="170" y1="16" x2="170" y2="52" stroke="#170A33" stroke-width="2"/><circle cx="170" cy="34" r="7" fill="#FA9331"/><line x1="8" y1="45" x2="192" y2="45" stroke="#170A33" stroke-opacity=".2" stroke-dasharray="4 4"/></svg></div><span class="ip-n">Compás 05</span><h3>Cortes con margen</h3><p>Las diferencias por grupo, con su intervalo, solo si hay cinco personas o más.</p></div>
+      <div class="ip in" style="--i:6"><div class="ip-v"><svg viewBox="0 0 200 90" aria-hidden="true"><rect x="8" y="10" width="56" height="70" rx="6" fill="none" stroke="#170A33" stroke-opacity=".25" stroke-width="2"/><rect x="16" y="20" width="18" height="18" rx="9" fill="#FFE42A"/><rect x="16" y="48" width="40" height="5" rx="2.5" fill="#170A33" fill-opacity=".2"/><rect x="16" y="60" width="30" height="5" rx="2.5" fill="#170A33" fill-opacity=".2"/><rect x="72" y="10" width="56" height="70" rx="6" fill="none" stroke="#170A33" stroke-opacity=".25" stroke-width="2"/><rect x="80" y="20" width="18" height="18" rx="9" fill="#FAAED4"/><rect x="80" y="48" width="40" height="5" rx="2.5" fill="#170A33" fill-opacity=".2"/><rect x="80" y="60" width="30" height="5" rx="2.5" fill="#170A33" fill-opacity=".2"/><rect x="136" y="10" width="56" height="70" rx="6" fill="none" stroke="#170A33" stroke-opacity=".25" stroke-width="2"/><rect x="144" y="20" width="18" height="18" rx="9" fill="#47D59B"/><rect x="144" y="48" width="40" height="5" rx="2.5" fill="#170A33" fill-opacity=".2"/><rect x="144" y="60" width="30" height="5" rx="2.5" fill="#170A33" fill-opacity=".2"/></svg></div><span class="ip-n">Compás 06</span><h3>Recomendaciones</h3><p>Aclarar, cerrar y medir: qué hacer primero y cómo sabremos que funcionó.</p></div>
+    </div>
+  </div>
+  <aside class="notes">0:25 · El informe no es un PDF de 40 páginas: son seis compases que la gerencia lee en orden, de lo general a la acción. Cada compás responde una pregunta y termina en una recomendación medible. Visuales ilustrativos.</aside>
 </section>
 
 <!-- 13 · Inversión vs. impacto -->
@@ -972,28 +1002,30 @@ a.lk{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-
         <i class="qz-sel" aria-hidden="true"></i>
       </div>
       <div class="qz-row">
-        <div class="qz-sz"><span data-sz="0">21 a 60 personas</span><span data-sz="1">61 a 150 personas</span></div>
-        <div class="qz-pr"><span class="chk" aria-hidden="true"></span><span class="qz-pn">Integra IA</span></div>
+        <div class="qz-sz"><span data-sz="0">21 a 60 · base</span><span data-sz="1">61 a 150 · +25 %</span></div>
+        <div class="qz-pr"><span class="chk" aria-hidden="true"></span><span class="qz-pn">Integra IA</span><span class="qz-off">−15 %</span></div>
       </div>
       <div class="qz-dos">
-        <div class="qz-tot"><span class="qz-cap">Duración</span><span class="qz-val num" id="qzVal">6 semanas</span><span class="qz-sub" id="qzSub">Enciende</span></div>
+        <div class="qz-tot"><span class="qz-cap">Inversión</span><span class="qz-val num" id="qzVal">$9.500.000</span><span class="qz-sub" id="qzSub">Enciende · 6 semanas · + IVA</span></div>
         <div class="qz-imp"><span class="qz-cap">Impacto</span>
           <div class="imp-m" aria-hidden="true"><i class="c-C"></i><i class="c-L"></i><i class="c-A"></i><i class="c-V"></i><i class="c-E"></i></div>
           <span class="qz-it" id="qzImp">Línea base del Índice y un primer cambio medido</span></div>
       </div>
     </div>
-    <div class="arma in" style="--i:2">
-      <p class="lbl">Cómo se arma tu inversión</p>
-      <ol class="arma-l">
-        <li><b>Paquete.</b> El punto de partida es Enciende; cada escalón suma acompañamiento y pagas solo la diferencia.</li>
-        <li><b>Tamaño.</b> La inversión se ajusta al número de personas, desde equipos de 20 hasta más de 500.</li>
-        <li><b>Productos.</b> Integra IA y Optimiza tienen descuento cuando se suman a un paquete.</li>
-        <li><b>Conversación.</b> Tu cotización llega en la primera conversación, sin costo.</li>
-      </ol>
-      <p class="arma-c">Regístrate en <a class="lk" href="https://josebdiaz.github.io/innovation-model/Consultora/#registro" target="_blank" rel="noopener">josebdiaz.github.io/innovation-model/Consultora</a></p>
+    <div class="precios in" style="--i:2">
+      <div class="pl" role="table" aria-label="Precios base en pesos colombianos más IVA, para 21 a 60 personas">
+        <div class="pr-r" role="row"><span role="cell">Enciende</span><b role="cell">$9,5 M</b></div>
+        <div class="pr-r" role="row"><span role="cell">Potencia</span><b role="cell">$18,5 M</b></div>
+        <div class="pr-r" role="row"><span role="cell">Acelera</span><b role="cell">$26,5 M</b></div>
+        <div class="pr-r" role="row"><span role="cell">Evoluciona</span><b role="cell">$39,5 M</b></div>
+        <div class="pr-r sp" role="row"><span role="cell">Integra IA</span><b role="cell">$22,5 M</b></div>
+        <div class="pr-r sp" role="row"><span role="cell">Optimiza</span><b role="cell">$19,5 M</b></div>
+      </div>
+      <p class="sm muted">Base de 21 a 60 personas, + IVA. Ajuste por tamaño:</p>
+      <div class="szs"><span class="szc">≤ 20 · −35 %</span><span class="szc">21–60 · base</span><span class="szc">61–150 · +25 %</span><span class="szc">151–300 · +50 %</span><span class="szc">301–500 · +80 %</span><span class="szc">500+ · a la medida</span></div>
     </div>
   </div>
-  <aside class="notes">0:40 · Versión pública sin cifras: los precios están solo en la copia privada del deck. La única diapositiva de inversión. A mayor inversión, mayor impacto en los pilares: el cotizador sube de Enciende a Acelera, suma Integra IA con su 15 % de descuento y aplica el ajuste de 61 a 150 personas. El precio se ajusta al tamaño y a la madurez de cada cliente.</aside>
+  <aside class="notes">0:35 · La única diapositiva de precios. A mayor inversión, mayor impacto en los pilares: el cotizador sube de Enciende a Acelera, suma Integra IA con su 15 % de descuento y aplica el ajuste de 61 a 150 personas. El precio se ajusta al tamaño y a la madurez de cada cliente.</aside>
 </section>
 
 <!-- 14 · Cierre -->
@@ -1016,7 +1048,7 @@ a.lk{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-
       </div>
     </div>
   </div>
-  <aside class="notes">0:15 · Cerrar con la pregunta e invitar a escanear el QR. Total del guion: 6:35.</aside>
+  <aside class="notes">0:15 · Cerrar con la pregunta e invitar a escanear el QR. Total del guion: 6:45.</aside>
 </section>
 
 <!-- 15 · Anexos -->
@@ -1104,7 +1136,7 @@ a.lk{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-
 
   // Cotizador animado
   const qz=document.getElementById('cotiza');
-  const fmt=v=>Math.round(v)+' semanas';
+  const fmt=v=>'$'+Math.round(v).toLocaleString('es-CO').replace(/,/g,'.');
   const PK=[['Enciende',9.5e6,6],['Potencia',18.5e6,8],['Acelera',26.5e6,10],['Evoluciona',39.5e6,16]];
   const steps=[{k:0,sz:0,ia:0},{k:1,sz:0,ia:0},{k:2,sz:0,ia:0},{k:2,sz:0,ia:1},{k:2,sz:1,ia:1}];
   let qt=null,shown=0,raf=0,crewK=0;
@@ -1113,7 +1145,7 @@ a.lk{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-
   const val=document.getElementById('qzVal'),sub=document.getElementById('qzSub');
   const paint=(st,anim)=>{
     const [nm,base,wk]=PK[st.k];
-    let tot=wk;
+    let tot=(base+(st.ia?22.5e6*0.85:0))*(st.sz?1.25:1);
     qz.querySelector('.qz-sel').style.setProperty('--k',st.k);
     qz.querySelectorAll('.qz-pk span').forEach((e,j)=>e.classList.toggle('on',j===st.k));
     qz.querySelectorAll('.qz-sz span').forEach((e,j)=>e.classList.toggle('on',j===st.sz));
@@ -1121,7 +1153,7 @@ a.lk{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-
     szc.forEach((e,j)=>e.classList.toggle('on',j===(st.sz?2:1)));
     imp.textContent=IMP[st.k]+(st.ia?' + dos pilotos de IA con horas ahorradas':'');
     meter.forEach((e,j)=>e.style.setProperty('--lv',Math.max(0,Math.min(4,st.k+1+(st.ia?0.6:0)-j*0.35))));
-    sub.textContent=`${nm}${st.ia?' + Integra IA en paralelo':''} · ${st.sz?'61 a 150':'21 a 60'} personas`;
+    sub.textContent=`${nm}${st.ia?' + Integra IA':''} · ${wk} semanas · + IVA`;
     cancelAnimationFrame(raf);
     if(!anim){val.textContent=fmt(tot);shown=tot;return}
     const from=shown,t0=performance.now(),d=700;
