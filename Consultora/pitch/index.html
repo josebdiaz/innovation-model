@@ -89,13 +89,13 @@ p{font-size:32px;line-height:1.45}
 .compas .sm{color:var(--papel);font-weight:800}
 .compas .sm span{color:var(--niebla);font-weight:600}
 /* golpes: entran al ritmo de la clave y luego laten con el compás */
-.slide.active .hit{animation:golpe .6s var(--out) both,late 4.486s linear infinite;animation-delay:calc(var(--p) * 70ms),calc(var(--p) * 280.4ms + 1.4s)}
+.slide.active.cover .hit{animation:golpe .6s var(--out) both;animation-delay:calc(var(--p) * 70ms)}
 @keyframes golpe{from{opacity:0;transform:scale(.3)}}
-@keyframes late{0%{transform:scale(1.14);box-shadow:0 0 0 10px rgba(255,228,42,.35),0 10px 30px rgba(23,10,51,.35)}9%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,228,42,0),0 10px 30px rgba(23,10,51,.35)}100%{transform:scale(1)}}
-.head{position:absolute;top:0;bottom:-2px;width:3px;background:var(--sol);border-radius:2px;opacity:0;left:0}
-.slide.active .head{animation:barre 4.486s linear 1.4s infinite}
-.compas:last-child .head{animation-delay:3.643s}
-@keyframes barre{0%{opacity:.9;transform:translateX(0)}49.9%{opacity:.9;transform:translateX(var(--w,820px))}50%,100%{opacity:0;transform:translateX(var(--w,820px))}}
+/* el pulso lo marca el reloj de la clave (JS), el mismo que suena */
+.hit.pulso{animation:pulso .42s cubic-bezier(.16,1,.3,1) both !important}
+@keyframes pulso{from{transform:scale(1.18);box-shadow:0 0 0 12px rgba(255,228,42,.4),0 10px 30px rgba(23,10,51,.35)}to{transform:scale(1);box-shadow:0 0 0 0 rgba(255,228,42,0),0 10px 30px rgba(23,10,51,.35)}}
+.head{position:absolute;top:0;bottom:-2px;width:3px;background:var(--sol);border-radius:2px;opacity:0;left:0;transition:opacity .2s}
+.head.run{opacity:.9}
 
 /* ---------- Creencias ---------- */
 .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:64px;margin-top:0}
@@ -327,7 +327,7 @@ p{font-size:32px;line-height:1.45}
 .btn{font-size:32px;font-weight:900;background:var(--tinta);color:var(--papel);padding:24px 44px;border-radius:999px}
 .cierre .golpes{display:flex;gap:36px}
 .cierre .hit{width:120px;height:120px;font-size:52px;box-shadow:0 10px 30px rgba(23,10,51,.18)}
-.slide.active.cierre .hit{animation:golpe .6s var(--out) both,late 4.486s linear infinite;animation-delay:calc(var(--k) * 90ms),calc(var(--p) * 280.4ms + 1s)}
+.slide.active.cierre .hit{animation:golpe .6s var(--out) both;animation-delay:calc(var(--k) * 90ms)}
 
 /* Controles */
 .ui{position:fixed;right:20px;bottom:16px;display:flex;gap:8px;z-index:10;opacity:.0;transition:opacity .3s}
@@ -586,7 +586,7 @@ aside.notes{display:none}
 </div>
 <div class="progress" id="progress"></div>
 <p class="sr" aria-live="polite" id="live"></p>
-<audio id="clave" src="../../Modelo/V0/clave.wav" loop preload="none"></audio>
+<audio id="clave" src="../../Modelo/V0/clave.wav" preload="auto"></audio>
 
 <script>
 (()=>{
@@ -675,6 +675,7 @@ aside.notes{display:none}
     document.getElementById('live').textContent=`Diapositiva ${n+1} de ${total}: ${slides[n].getAttribute('aria-label')}`;
     slides[n].querySelectorAll('[data-count]').forEach(count);
     runQz(slides[n].contains(qz));
+    if(typeof startClave==='function')startClave(1200);
     history.replaceState(null,'','#'+(n+1));
   };
   addEventListener('keydown',e=>{
@@ -693,8 +694,34 @@ aside.notes{display:none}
   document.getElementById('next').onclick=()=>go(i+1);
   const toggleFull=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()};
   document.getElementById('full').onclick=toggleFull;
+  // Reloj de la clave 3-2 a 107 BPM: una corchea = 280,4 ms, 16 por ciclo.
+  // Golpes en las corcheas 1, 4, 7 | 11, 13. El mismo reloj mueve el pulso visual y el sonido.
   const au=document.getElementById('clave'),ab=document.getElementById('audio');
-  const toggleAudio=()=>{if(au.paused){au.play().catch(()=>{});ab.setAttribute('aria-pressed','true');ab.textContent='Pausar la clave'}else{au.pause();ab.setAttribute('aria-pressed','false');ab.textContent='Escuchar la clave'}};
+  const BEAT=60000/107/2,HITPOS=[0,3,6,10,12];
+  let sound=false,clk=null,k=0,t0=0;
+  const hitSound=()=>{const a=au.cloneNode();a.volume=.9;a.play().catch(()=>{})};
+  const pulse=el=>{el.classList.remove('pulso');void el.offsetWidth;el.classList.add('pulso')};
+  const tickClave=()=>{
+    const s=slides[i],pos=k%16;
+    if(HITPOS.includes(pos)){
+      if(sound)hitSound();
+      if(!reduce)s.querySelectorAll(`.hit[style*="--p:${pos}"]`).forEach(pulse);
+    }
+    const heads=s.querySelectorAll('.head');
+    heads.forEach((h,j)=>{
+      const mine=(pos<8)===(j===0);h.classList.toggle('run',mine&&!reduce);
+      if(mine){const w=parseFloat(h.style.getPropertyValue('--w'))||820;
+        h.style.transition=pos%8===0?'opacity .2s':'opacity .2s,transform '+BEAT+'ms linear';
+        h.style.transform=`translateX(${(pos%8)/8*w+w/16}px)`}
+    });
+    k++;
+    clk=setTimeout(tickClave,Math.max(0,t0+k*BEAT-performance.now()));
+  };
+  const startClave=(delay)=>{clearTimeout(clk);k=0;
+    const s=slides[i];if(!(s.classList.contains('cover')||s.classList.contains('cierre'))&&!sound)return;
+    clk=setTimeout(()=>{t0=performance.now();tickClave()},delay)};
+  const toggleAudio=()=>{sound=!sound;ab.setAttribute('aria-pressed',String(sound));ab.textContent=sound?'Pausar la clave':'Escuchar la clave';
+    if(sound){au.load();startClave(0)}else if(!(slides[i].classList.contains('cover')||slides[i].classList.contains('cierre')))clearTimeout(clk)};
   ab.onclick=toggleAudio;
   const h=parseInt(location.hash.slice(1),10);
   go(Number.isFinite(h)?h-1:0);
