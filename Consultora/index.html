@@ -208,6 +208,10 @@ section{padding:136px 0}
 .persona{display:flex;flex-direction:column;background:var(--hoja);border:1px solid var(--linea);border-radius:var(--r);padding:28px 24px 26px;box-shadow:var(--sh-1);transition:transform .35s var(--ease),box-shadow .35s}
 .persona:hover{transform:translateY(-6px);box-shadow:var(--sh-2)}
 .avatar{position:relative;width:76px;height:76px;border-radius:50%;background:var(--c);display:grid;place-items:center;font:800 24px/1 var(--body);color:var(--tinta);letter-spacing:-.02em;box-shadow:0 0 0 6px var(--hoja),0 0 0 7px var(--linea)}
+.foto{position:relative;margin:-28px -24px 0;aspect-ratio:4/5;overflow:hidden;border-radius:var(--r) var(--r) 0 0;background:var(--c)}
+.foto img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:transform .6s var(--ease)}
+.persona:hover .foto img{transform:scale(1.04)}
+.foto .fp{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;background:var(--c);display:grid;place-items:center;font:800 15px/1 var(--body);color:var(--tinta);box-shadow:0 0 0 3px var(--hoja)}
 .persona h3{font:800 20px/1.2 var(--body);letter-spacing:-.01em;margin-top:24px}
 .persona .rol{font:700 12px/1.35 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--cd);margin-top:8px}
 .persona .tray{font-size:15px;line-height:1.5;color:var(--suave);margin-top:12px}
@@ -494,34 +498,34 @@ footer .bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;p
     </div>
     <div class="team">
       <article class="persona rv" style="--c:var(--sol);--cd:var(--sol-d)">
-        <div class="avatar" aria-hidden="true">JB</div>
+        <figure class="foto"><img src="pitch/equipo/jose.webp" alt="Jose Bolaños" width="900" height="900" loading="lazy" decoding="async"><span class="fp" aria-hidden="true">C</span></figure>
         <h3>Jose Bolaños</h3><p class="rol">Estrategia y experiencia</p>
         <p class="tray">Del backstage de la industria cultural a la estrategia en consumo masivo.</p>
         <blockquote><p>La innovación no es un departamento: es la forma en que una organización se escucha.</p></blockquote>
       </article>
       <article class="persona rv d1" style="--c:var(--rosa);--cd:var(--rosa-d)">
-        <div class="avatar" aria-hidden="true">KC</div>
+        <figure class="foto"><img src="pitch/equipo/pao.webp" alt="Paola Giraldo" width="900" height="900" loading="lazy" decoding="async"><span class="fp" aria-hidden="true">L</span></figure>
+        <h3>Paola Giraldo</h3><p class="rol">Modelo de negocio</p>
+        <p class="tray">Modelos de negocio que hacen sostenible la innovación.</p>
+        <blockquote><p>Innovar también es cambiar el modelo de negocio, no solo el escenario.</p></blockquote>
+      </article>
+      <article class="persona rv d2" style="--c:var(--menta);--cd:var(--menta-d)">
+        <figure class="foto"><img src="pitch/equipo/jorge.webp" alt="Jorge Mario Murillo" width="900" height="900" loading="lazy" decoding="async"><span class="fp" aria-hidden="true">A</span></figure>
+        <h3>Jorge Mario Murillo</h3><p class="rol">Metodología y medición</p>
+        <p class="tray">Economía de experiencias y diseño de instrumentos.</p>
+        <blockquote><p>Las experiencias se diseñan. La cultura que las hace posibles, también.</p></blockquote>
+      </article>
+      <article class="persona rv d3" style="--c:var(--mango);--cd:var(--mango-d)">
+        <figure class="foto"><img src="pitch/equipo/kathe.webp" alt="Katherine Castro" width="900" height="900" loading="lazy" decoding="async"><span class="fp" aria-hidden="true">V</span></figure>
         <h3>Katherine Castro</h3><p class="rol">Cultura y personas</p>
         <p class="tray">Innovación y engagement en compañías de consumo y emprendimiento propio.</p>
         <blockquote><p>Si la gente no se siente segura para equivocarse, ninguna metodología la salva.</p></blockquote>
       </article>
-      <article class="persona rv d2" style="--c:var(--menta);--cd:var(--menta-d)">
-        <div class="avatar" aria-hidden="true">ME</div>
+      <article class="persona rv d4" style="--c:var(--lila);--cd:var(--lila-d)">
+        <figure class="foto"><img src="pitch/equipo/mar.webp" alt="Maria del Mar Espinel" width="900" height="900" loading="lazy" decoding="async"><span class="fp" aria-hidden="true">E</span></figure>
         <h3>Maria del Mar Espinel</h3><p class="rol">Análisis y negocio</p>
         <p class="tray">Banca y finanzas abiertas, con foco en datos y producto.</p>
         <blockquote><p>Un buen dato no confirma lo que ya creías: te incomoda.</p></blockquote>
-      </article>
-      <article class="persona rv d3" style="--c:var(--mango);--cd:var(--mango-d)">
-        <div class="avatar" aria-hidden="true">PG</div>
-        <h3>Paola Giraldo</h3><p class="rol">Modelo de negocio</p>
-        <p class="tray">Industria cultural y servicios financieros.</p>
-        <blockquote><p>Innovar también es cambiar el modelo de negocio, no solo el escenario.</p></blockquote>
-      </article>
-      <article class="persona rv d4" style="--c:var(--lila);--cd:var(--lila-d)">
-        <div class="avatar" aria-hidden="true">JM</div>
-        <h3>Jorge Mario Murillo</h3><p class="rol">Metodología y medición</p>
-        <p class="tray">Economía de experiencias y diseño de instrumentos.</p>
-        <blockquote><p>Las experiencias se diseñan. La cultura que las hace posibles, también.</p></blockquote>
       </article>
     </div>
     <div class="aval rv"><span class="golpes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Maestría en Gestión de la Innovación</span><span>Universidad Icesi</span><span>iNNLab</span></div>
