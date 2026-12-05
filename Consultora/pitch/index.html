@@ -6,7 +6,7 @@
 <title>Clave · Pitch de la consultora</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400..900&family=Kaushan+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap" rel="stylesheet">
 <style>
 :root{
   --tinta:#170A33;--noche:#2E1466;--rey:#1F4FA8;--papel:#FFF8E6;--arena:#F4EBD6;--linea:#E3D8BE;--suave:#544A6B;--niebla:#D3DDF3;
@@ -25,7 +25,7 @@ h1,h2,h3,p{margin:0}
 
 /* Escenario 1920×1080 escalado */
 .stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center}
-.slide{position:absolute;inset:0;padding:120px 128px 168px;font-size:32px;line-height:1.45;display:flex;flex-direction:column;background:var(--papel);color:var(--tinta);
+.slide{position:absolute;inset:0;padding:128px 144px 200px;font-size:32px;line-height:1.45;display:flex;flex-direction:column;background:var(--papel);color:var(--tinta);
   opacity:0;visibility:hidden;transition:opacity .5s var(--out),visibility 0s .5s}
 .slide.active{opacity:1;visibility:visible;transition:opacity .5s var(--out),visibility 0s}
 .rey{background:var(--rey);color:var(--papel)}
@@ -48,8 +48,13 @@ p{font-size:32px;line-height:1.45}
 .in{transition:opacity .7s var(--out),transform .9s var(--out),filter .7s var(--out);transition-delay:calc(var(--i,0) * 90ms + 120ms)}
 .slide:not(.active) .in{opacity:0;transform:translateY(28px);filter:blur(6px);transition:none}
 
+
+/* Cuerpo: ocupa el espacio bajo el título y se centra en él */
+.body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;padding-top:64px}
+.caso .body{justify-content:space-between;padding-top:40px}
+
 /* Pie: tira de la clave + número */
-.foot{position:absolute;left:128px;right:128px;bottom:64px;height:32px;display:flex;align-items:center;justify-content:space-between;font-size:24px;font-weight:700}
+.foot{position:absolute;left:144px;right:144px;bottom:72px;height:32px;display:flex;align-items:center;justify-content:space-between;font-size:24px;font-weight:700}
 .foot .lab{display:flex;align-items:center;gap:24px}
 .strip{display:flex;gap:8px;align-items:center}
 .strip i{display:block;width:14px;height:4px;border-radius:2px;background:var(--linea)}
@@ -84,22 +89,22 @@ p{font-size:32px;line-height:1.45}
 .compas .sm{color:var(--papel);font-weight:800}
 .compas .sm span{color:var(--niebla);font-weight:600}
 /* golpes: entran al ritmo de la clave y luego laten con el compás */
-.slide.active .hit{animation:golpe .6s var(--out) both,late 4.486s linear infinite;animation-delay:calc(var(--p) * 70ms),calc(var(--p) * 280.4ms + 1.4s)}
+.slide.active.cover .hit{animation:golpe .6s var(--out) both;animation-delay:calc(var(--p) * 70ms)}
 @keyframes golpe{from{opacity:0;transform:scale(.3)}}
-@keyframes late{0%{transform:scale(1.14);box-shadow:0 0 0 10px rgba(255,228,42,.35),0 10px 30px rgba(23,10,51,.35)}9%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,228,42,0),0 10px 30px rgba(23,10,51,.35)}100%{transform:scale(1)}}
-.head{position:absolute;top:0;bottom:-2px;width:3px;background:var(--sol);border-radius:2px;opacity:0;left:0}
-.slide.active .head{animation:barre 4.486s linear 1.4s infinite}
-.compas:last-child .head{animation-delay:3.643s}
-@keyframes barre{0%{opacity:.9;transform:translateX(0)}49.9%{opacity:.9;transform:translateX(var(--w,820px))}50%,100%{opacity:0;transform:translateX(var(--w,820px))}}
+/* el pulso lo marca el reloj de la clave (JS), el mismo que suena */
+.hit.pulso{animation:pulso .42s cubic-bezier(.16,1,.3,1) both !important}
+@keyframes pulso{from{transform:scale(1.18);box-shadow:0 0 0 12px rgba(255,228,42,.4),0 10px 30px rgba(23,10,51,.35)}to{transform:scale(1);box-shadow:0 0 0 0 rgba(255,228,42,0),0 10px 30px rgba(23,10,51,.35)}}
+.head{position:absolute;top:0;bottom:-2px;width:3px;background:var(--sol);border-radius:2px;opacity:0;left:0;transition:opacity .2s}
+.head.run{opacity:.9}
 
 /* ---------- Creencias ---------- */
-.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:64px;margin-top:auto}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:64px;margin-top:0}
 .trio > div{border-top:3px solid var(--tinta);padding-top:36px;display:flex;flex-direction:column;gap:20px}
 .trio p{color:var(--suave)}
 .solo{position:absolute;right:128px;top:120px}
 
 /* ---------- Modelo ---------- */
-.mod{display:grid;grid-template-columns:3fr 2fr;gap:72px;margin-top:auto}
+.mod{display:grid;grid-template-columns:3fr 2fr;gap:72px;margin-top:0}
 .grupo{display:flex;flex-direction:column;gap:28px}
 .grupo > .sm{font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--niebla);border-bottom:2px solid rgba(255,248,230,.3);padding-bottom:16px}
 .pils{display:grid;gap:40px}
@@ -126,12 +131,12 @@ p{font-size:32px;line-height:1.45}
 .slide.active .bandas div{animation:crece .9s var(--out) both;animation-delay:calc(var(--i) * 120ms + 300ms)}
 @keyframes crece{from{opacity:0;transform:scaleX(.2)}}
 .ejes{position:relative;height:36px;margin-top:12px;color:var(--suave);font-variant-numeric:tabular-nums}.ejes span{position:absolute;transform:translateX(-50%)}.ejes span:first-child{transform:none}.ejes span:last-child{transform:translateX(-100%)}
-.dos{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:auto;padding-top:40px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:0;padding-top:40px}
 .dos h3{margin-bottom:10px}
 .dos p{color:var(--suave)}
 
 /* ---------- Oferta ---------- */
-.ruta4{display:grid;grid-template-columns:repeat(4,1fr);gap:48px;margin-top:auto;position:relative}
+.ruta4{display:grid;grid-template-columns:repeat(4,1fr);gap:48px;margin-top:0;position:relative}
 .ruta4::before{content:"";position:absolute;left:0;right:0;top:20px;height:3px;background:rgba(255,248,230,.25)}
 .ruta4::after{content:"";position:absolute;left:0;right:0;top:20px;height:3px;background:var(--sol);transform-origin:left;transform:scaleX(1);transition:transform 1.6s var(--out) .3s}
 .slide:not(.active) .ruta4::after{transform:scaleX(0);transition:none}
@@ -144,7 +149,7 @@ p{font-size:32px;line-height:1.45}
 
 /* ---------- Caso ---------- */
 .caso .lead{margin-top:32px;color:#3A2A57}
-.fases{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:auto;border-top:3px solid var(--tinta)}
+.fases{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:0;border-top:3px solid var(--tinta)}
 .fase{padding:32px 32px 0 0;display:flex;flex-direction:column;gap:12px}
 .fase .st{font-size:24px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
 .fase .st.ok{color:var(--tinta)}
@@ -153,7 +158,7 @@ p{font-size:32px;line-height:1.45}
 .big{font-size:120px;font-weight:900;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 
 /* ---------- Índice ---------- */
-.idx{display:grid;grid-template-columns:520px 1fr;gap:96px;margin-top:auto;align-items:end}
+.idx{display:grid;grid-template-columns:520px 1fr;gap:96px;margin-top:0;align-items:end}
 .marcador{display:flex;flex-direction:column;gap:14px}
 .marcador .band{align-self:flex-start;background:var(--sol);font-weight:900;font-size:32px;padding:6px 22px;border-radius:999px}
 .barras{display:flex;flex-direction:column;gap:26px}
@@ -174,7 +179,7 @@ p{font-size:32px;line-height:1.45}
 .leyenda{display:flex;gap:48px;margin-top:40px;font-weight:700;font-size:28px}
 .leyenda span{display:inline-flex;align-items:center;gap:14px}
 .leyenda b{width:26px;height:26px;border-radius:50%;display:inline-block}
-.pesas{display:flex;flex-direction:column;gap:30px;margin-top:auto}
+.pesas{display:flex;flex-direction:column;gap:30px;margin-top:0}
 .pesa{display:grid;grid-template-columns:260px 1000px 1fr;align-items:center;gap:40px}
 .pesa .nm{font-weight:800}
 .riel{height:52px;position:relative}
@@ -194,7 +199,7 @@ p{font-size:32px;line-height:1.45}
 .miradas .pie{margin-top:44px;display:flex;justify-content:space-between;gap:48px;color:var(--niebla)}
 
 /* ---------- Hechos ---------- */
-.hx{display:grid;grid-template-columns:1fr 560px;gap:96px;margin-top:auto;align-items:end}
+.hx{display:grid;grid-template-columns:1fr 560px;gap:96px;margin-top:0;align-items:end}
 .tabla{display:flex;flex-direction:column}
 .tr{display:grid;grid-template-columns:1fr 210px 170px;font-size:30px;gap:24px;align-items:center;padding:20px 0;border-bottom:2px solid var(--linea)}
 .tr.th{white-space:nowrap;font-size:24px;font-weight:800;color:var(--suave);padding-top:0}
@@ -206,7 +211,7 @@ p{font-size:32px;line-height:1.45}
 .ladocaja p.m{color:var(--suave)}
 
 /* ---------- Voces ---------- */
-.voces{display:grid;grid-template-columns:1.25fr 1fr;gap:96px;margin-top:auto;align-items:end}
+.voces{display:grid;grid-template-columns:1.25fr 1fr;gap:96px;margin-top:0;align-items:end}
 .quien{font-size:24px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--niebla);margin-bottom:24px}
 .cita{font-size:52px;line-height:1.25;font-weight:700;text-wrap:pretty}
 .cita .sol-t{color:var(--sol)}
@@ -217,14 +222,86 @@ p{font-size:32px;line-height:1.45}
 .slide:not(.active) .marcas i{transform:scale(0);opacity:0;transition:none}
 .equipo14 p{color:var(--niebla)}
 
-.hall{display:grid;grid-template-columns:repeat(3,1fr);gap:64px;margin-top:auto}
+.hall{display:grid;grid-template-columns:repeat(3,1fr);gap:64px;margin-top:0}
 .hall > div{display:flex;flex-direction:column;gap:20px;border-top:3px solid rgba(255,248,230,.35);padding-top:32px}
 .hall .verbo{font-family:var(--script);font-size:64px;line-height:1.1;color:var(--sol)}
 .hall p{color:var(--niebla)}
 .hall .marcas{max-width:420px;gap:10px}
 
+
+/* ---------- Portafolio ---------- */
+.esc4{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:0;align-items:stretch}
+.pq .pz{margin-top:auto}
+.pq{display:flex;flex-direction:column;gap:14px;background:rgba(255,248,230,.08);border:2px solid rgba(255,248,230,.2);border-radius:24px;padding:32px 32px 28px}
+.pq:last-child{background:rgba(255,228,42,.14);border-color:var(--sol)}
+.pq .hit,.pe .hit{width:64px;height:64px;font-size:28px;box-shadow:none;margin-bottom:8px}
+.pq .pr,.pe .pr{font-size:30px;line-height:1.3;font-weight:700;color:var(--papel)}
+.pq .suma{font-size:24px;line-height:1.4;color:var(--niebla)}
+.pz{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-top:2px solid rgba(255,248,230,.2);padding-top:18px;margin-top:8px}
+.cop{font-size:44px;font-weight:900;color:var(--sol);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.dur{font-size:24px;font-weight:700;color:var(--niebla)}
+.slide.active .pq{animation:sube .9s var(--out) both;animation-delay:calc(var(--h) * 140ms + 200ms)}
+@keyframes sube{from{opacity:0;transform:translateY(80px)}}
+.espe{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:0}
+.pe{display:flex;flex-direction:column;gap:16px;border:2px solid rgba(255,248,230,.22);border-radius:28px;padding:44px}
+.pe .pr{font-size:36px}
+.pe .it{font-size:26px;line-height:1.5;color:var(--niebla)}
+.pe .hit{width:72px;height:72px;font-size:26px}
+.desc{margin-top:48px;display:flex;align-items:center;gap:24px;color:var(--niebla)}
+.badge{background:var(--sol);color:var(--tinta);font-weight:900;font-size:32px;padding:8px 22px;border-radius:999px}
+.tam{display:grid;grid-template-columns:1fr 680px;gap:112px;align-items:center}
+.tabla-t{display:flex;flex-direction:column;align-self:end}
+.tt{display:flex;justify-content:space-between;padding:16px 0;border-bottom:2px solid var(--linea);font-size:32px}
+.tt b{font-weight:900;font-variant-numeric:tabular-nums}
+.tt.base{background:var(--sol);border-radius:14px;padding:16px 24px;border-bottom-color:transparent;margin:0 -24px}
+.extra{margin-top:28px}
+.cot{margin:0;display:flex;flex-direction:column;gap:16px;min-height:0;position:relative}
+.marco{height:40px;background:var(--tinta);border-radius:18px 18px 0 0;display:flex;align-items:center;gap:10px;padding:0 18px}
+.marco span{width:12px;height:12px;border-radius:50%;background:rgba(255,248,230,.35)}
+.cot img{width:640px;height:520px;object-fit:cover;object-position:top;border-radius:0 0 18px 18px;box-shadow:0 2px 6px rgba(23,10,51,.08),0 30px 60px rgba(23,10,51,.18);margin-top:-16px}
+.cot figcaption{color:var(--suave)}
+.slide.active .cot img{animation:desliza 6s cubic-bezier(.45,0,.2,1) 1.2s both}
+@keyframes desliza{0%,15%{object-position:50% 0%}70%,100%{object-position:50% 100%}}
+.propuesta{margin-top:56px;font-size:32px;align-self:flex-start;background:var(--arena);border-radius:999px;padding:14px 30px}
+
+
+/* ---------- Cotizador animado ---------- */
+.qz{background:var(--tinta);color:var(--papel);border-radius:28px;padding:28px 36px 32px;display:flex;flex-direction:column;gap:8px;box-shadow:0 2px 6px rgba(23,10,51,.1),0 30px 60px rgba(23,10,51,.22);align-self:end}
+.qz-top{display:flex;align-items:baseline;gap:18px;margin-bottom:6px}
+.sm-w{font-size:40px}
+.qz-t{font-size:24px;font-weight:800;color:var(--niebla);flex:1}
+.live{font-size:20px;font-weight:800;color:var(--menta);display:inline-flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.1em}
+.live i{width:10px;height:10px;border-radius:50%;background:var(--menta);animation:parpadea 1.6s ease-in-out infinite}
+@keyframes parpadea{50%{opacity:.25}}
+.qz-l{font-size:20px;font-weight:800;color:var(--niebla);letter-spacing:.08em;text-transform:uppercase;margin-top:10px}
+.qz-pk{display:grid;grid-template-columns:repeat(4,1fr);position:relative;background:rgba(255,248,230,.08);border-radius:16px;padding:6px}
+.qz-pk span{position:relative;z-index:1;text-align:center;font-size:22px;font-weight:800;padding:10px 0;color:var(--niebla);transition:color .4s var(--out)}
+.qz-pk span.on{color:var(--tinta)}
+.qz-sel{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px) / 4);border-radius:12px;background:var(--sol);transform:translateX(calc(var(--k,0) * 100%));transition:transform .7s var(--out)}
+.qz-sz{display:flex;gap:12px}
+.qz-sz span{font-size:22px;font-weight:800;padding:10px 18px;border-radius:999px;border:2px solid rgba(255,248,230,.3);color:var(--niebla);transition:background .4s,color .4s,border-color .4s}
+.qz-sz span.on{background:var(--papel);color:var(--tinta);border-color:var(--papel)}
+.qz-pr{display:flex;align-items:center;gap:16px;border:2px solid rgba(255,248,230,.2);border-radius:16px;padding:14px 18px;transition:border-color .4s,background .4s}
+.qz-pr.on{border-color:var(--menta);background:rgba(71,213,155,.12)}
+.chk{width:28px;height:28px;border-radius:8px;border:3px solid var(--niebla);position:relative;transition:background .3s,border-color .3s}
+.qz-pr.on .chk{background:var(--menta);border-color:var(--menta)}
+.qz-pr.on .chk::after{content:"";position:absolute;left:7px;top:2px;width:8px;height:14px;border:solid var(--tinta);border-width:0 4px 4px 0;transform:rotate(45deg)}
+.qz-pn{font-size:24px;font-weight:800;flex:1}
+.qz-off{font-size:20px;font-weight:800;color:var(--menta)}
+.qz-tot{margin-top:10px;border-top:2px solid rgba(255,248,230,.18);padding-top:20px;display:flex;flex-direction:column;gap:6px}
+.qz-cap{font-size:20px;font-weight:800;color:var(--niebla);letter-spacing:.08em;text-transform:uppercase}
+.qz-val{font-size:60px;font-weight:900;line-height:1;color:var(--sol);letter-spacing:-.02em}
+.qz-val.tick{animation:tick .5s var(--out)}
+@keyframes tick{from{transform:translateY(-6px);filter:blur(3px)}}
+.qz-sub{font-size:24px;color:var(--niebla);font-weight:700}
+.qz-bar{height:8px;border-radius:4px;background:rgba(255,248,230,.14);overflow:hidden;margin-top:12px}
+.qz-bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--sol),var(--mango));transform-origin:left;transition:transform .9s var(--out)}
+.tt{transition:background .5s var(--out),color .5s}
+.tt.hl{background:var(--tinta);color:var(--papel);border-radius:14px;padding:16px 24px;margin:0 -24px;border-bottom-color:transparent}
+.tt.base.dim{background:transparent;padding:16px 0;margin:0;border-bottom-color:var(--linea)}
+
 /* ---------- Ruta ---------- */
-.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:64px;margin-top:auto}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:64px;margin-top:0}
 .tres > div{display:flex;flex-direction:column;gap:18px;border-top:3px solid var(--tinta);padding-top:32px}
 .tres .verbo{font-family:var(--script);font-size:72px;line-height:1;color:var(--rosa-d)}
 .tres p{color:var(--suave)}
@@ -236,7 +313,7 @@ p{font-size:32px;line-height:1.45}
 .slide:not(.active) .paises i:not(.co){background:transparent;transition:none}
 
 /* ---------- Equipo ---------- */
-.gente{display:grid;grid-template-columns:repeat(5,1fr);gap:40px;margin-top:auto}
+.gente{display:grid;grid-template-columns:repeat(5,1fr);gap:40px;margin-top:0}
 .per{display:flex;flex-direction:column;gap:14px}
 .ini{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:40px;color:var(--tinta);margin-bottom:12px}
 .per h3{font-size:36px}
@@ -245,12 +322,12 @@ p{font-size:32px;line-height:1.45}
 
 /* ---------- Cierre ---------- */
 .cierre{justify-content:space-between}
-.cierre .lead{color:#3A2A57;margin-top:36px}
+.cierre .lead{color:#3A2A57;margin-top:36px;max-width:1300px}
 .cta{display:flex;gap:24px;align-items:center}
 .btn{font-size:32px;font-weight:900;background:var(--tinta);color:var(--papel);padding:24px 44px;border-radius:999px}
 .cierre .golpes{display:flex;gap:36px}
 .cierre .hit{width:120px;height:120px;font-size:52px;box-shadow:0 10px 30px rgba(23,10,51,.18)}
-.slide.active.cierre .hit{animation:golpe .6s var(--out) both,late 4.486s linear infinite;animation-delay:calc(var(--k) * 90ms),calc(var(--p) * 280.4ms + 1s)}
+.slide.active.cierre .hit{animation:golpe .6s var(--out) both;animation-delay:calc(var(--k) * 90ms)}
 
 /* Controles */
 .ui{position:fixed;right:20px;bottom:16px;display:flex;gap:8px;z-index:10;opacity:.0;transition:opacity .3s}
@@ -260,6 +337,105 @@ body:hover .ui,.ui:focus-within{opacity:1}
 .progress{position:fixed;left:0;bottom:0;height:4px;background:var(--sol);transition:width .5s var(--out);z-index:10}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 aside.notes{display:none}
+
+
+/* ================= Registro corporativo =================
+   Misma marca (clave 3-2, cinco colores de pilar) en un registro sobrio:
+   serif editorial para títulos, Inter para lectura, tinta profunda y papel,
+   color de pilar solo donde hay dato. */
+:root{--ink:#121029;--ink-2:#1B1838;--hoja:#FAF7F0;--regla:#DDD5C3;--gris:#5B566E;--gris-o:#B9B4CC;
+  --body:"Inter","Segoe UI",system-ui,sans-serif;--serif:"Newsreader",Georgia,serif;--script:var(--serif)}
+body{font-family:var(--body)}
+.slide{background:var(--hoja);font-feature-settings:"ss01","cv11"}
+.rey,.noche{background:var(--ink);color:#F3EFE6}
+.sol{background:var(--hoja);color:var(--tinta);box-shadow:inset 0 12px 0 var(--sol)}
+.rey .muted,.noche .muted{color:var(--gris-o)}
+h1,h2{font-family:var(--serif);font-weight:500;letter-spacing:-.015em}
+h1{font-size:112px;line-height:1.02}
+h2{font-size:68px;line-height:1.1}
+h3{font-size:34px;font-weight:650;letter-spacing:-.01em}
+p{font-size:28px}
+.lead{font-size:36px;font-weight:400;line-height:1.4}
+.sm{font-size:22px}
+.script{font-family:var(--serif);font-style:italic;font-weight:400;transform:none;letter-spacing:-.01em}
+.word{font-family:var(--serif);font-style:italic;font-size:48px;font-weight:500;color:#F3EFE6}
+.brand .sm{color:var(--gris-o);font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:20px}
+.cover .script{font-size:112px;color:var(--sol);margin:0 0 40px}
+.cover .lead{color:var(--gris-o)}
+.cells{border-bottom:1px solid rgba(243,239,230,.18)}
+.cell .tk{width:8px;height:8px;background:rgba(243,239,230,.22)}
+.hit{box-shadow:none;font-family:var(--body);font-weight:700}
+.compas .sm{font-weight:600;letter-spacing:.04em}
+.compas .sm span{color:var(--gris-o)}
+/* pie */
+.foot{font-size:20px;font-weight:500;letter-spacing:.02em}
+.foot .pg{opacity:.6}
+/* creencias, ruta, hallazgos: reglas finas */
+.trio > div,.tres > div,.ladocaja > div{border-top:1px solid var(--tinta);padding-top:28px}
+.hall > div{border-top:1px solid rgba(243,239,230,.3)}
+.trio p,.tres p{color:var(--gris)}
+.tres .verbo,.hall .verbo{font-family:var(--serif);font-style:italic;font-size:52px;font-weight:400}
+.tres .verbo{color:var(--rey)}
+.hall .verbo{color:var(--sol)}
+.hall p,.pil p,.refs,.pe .it,.pq .suma,.nota,.desc{color:var(--gris-o)}
+.tres .mide,.propuesta{border-radius:4px;background:transparent;border:1px solid var(--regla);font-weight:600}
+.propuesta b{color:var(--rey)}
+/* modelo */
+.grupo > .sm{color:var(--gris-o);border-bottom:1px solid rgba(243,239,230,.2);font-weight:600}
+.pil .hit{width:56px;height:56px;font-size:24px}
+.pil p{font-size:24px}
+/* escala */
+.esc > div{border-radius:6px}
+.esc .n{font-family:var(--serif);font-weight:500}
+.bandas{border-radius:4px;height:56px}
+.bandas div{font-size:20px;font-weight:650}
+.esc-lab p{font-weight:650}
+/* paquetes */
+.pq,.pe{border-radius:10px;border:1px solid rgba(243,239,230,.18);background:var(--ink-2)}
+.pq:last-child{background:var(--ink-2);border-color:var(--sol)}
+.pq .hit,.pe .hit{width:48px;height:48px;font-size:20px}
+.pq .pr,.pe .pr{font-weight:500;color:#F3EFE6}
+.pz{border-top:1px solid rgba(243,239,230,.18)}
+.cop{font-family:var(--serif);font-weight:600;font-size:48px;color:var(--sol)}
+.pq .pz{flex-direction:column;align-items:flex-start;gap:4px}
+.cop{white-space:nowrap}
+.dur{font-weight:500;color:var(--gris-o)}
+.badge{border-radius:4px;font-size:26px;padding:6px 16px}
+/* tamaño y cotizador */
+.tt{border-bottom:1px solid var(--regla);font-size:28px}
+.tt b{font-weight:650}
+.tt.base,.tt.hl{border-radius:4px}
+.tt.base{background:#F5ECC2}
+.qz{border-radius:12px;background:var(--ink);box-shadow:0 1px 2px rgba(18,16,41,.08),0 24px 48px rgba(18,16,41,.16)}
+.qz-pk{border-radius:8px}.qz-sel{border-radius:6px}
+.qz-sz span{border-radius:6px}
+.qz-pr{border-radius:8px}
+.qz-val{font-family:var(--serif);font-weight:600}
+.qz-l,.qz-cap{color:var(--gris-o);font-weight:600}
+/* caso */
+.caso .lead{color:var(--gris)}
+.fases{border-top:1px solid var(--tinta)}
+.fase .st{font-size:18px;font-weight:700;color:var(--gris)}
+.fase.now .st{background:var(--tinta);color:var(--hoja);border-radius:4px}
+.fase p.d{color:var(--gris)}
+/* índice */
+.big{font-family:var(--serif);font-weight:500;font-size:160px;letter-spacing:-.03em}
+.marcador .band{border-radius:4px;font-size:24px;font-weight:650}
+.track{height:28px;border-radius:2px;background:#ECE6D8}
+.fill{border-radius:2px}
+.fila .nm,.fila .v{font-weight:600}
+/* equipo */
+.ini{width:88px;height:88px;font-size:28px;font-weight:650}
+.per h3{font-size:30px}
+.per p{font-size:22px;color:var(--gris)}
+.casa{color:var(--gris);font-weight:500}
+/* cierre */
+.cierre .lead{color:var(--gris)}
+.btn{border-radius:6px;font-size:26px;font-weight:600;padding:22px 36px;background:var(--ink)}
+.cierre .hit{width:88px;height:88px;font-size:36px}
+/* controles */
+.ui button{border-radius:6px}
+::selection{background:#F5ECC2}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -297,10 +473,24 @@ aside.notes{display:none}
     </div>
   </div>
   <div class="foot"><span class="lab">Grupo 4 · Maestría en Gestión de la Innovación · Universidad Icesi</span><span class="pg">Diciembre 2026</span></div>
-  <aside class="notes">Cinco golpes que casi nadie oye ordenan a toda la orquesta. Si uno se cruza, todo se descuadra. Así leemos la innovación. Tecla C para escuchar la clave.</aside>
+  <aside class="notes">0:20 · Cinco golpes que casi nadie oye ordenan a toda la orquesta. Si uno se cruza, todo se descuadra. Así leemos la innovación. Tecla C para escuchar la clave.</aside>
 </section>
 
-<!-- 2 · Creencias -->
+<!-- 2 · Equipo -->
+<section class="slide" aria-label="El equipo" data-golpe="0" data-acto="Tensión · Por qué">
+  <h2 class="in" style="--i:0">Cinco miradas, un mismo compás.</h2>
+  <div class="gente">
+    <div class="per in" style="--i:1"><span class="ini c-C">JB</span><h3>Jose Bolaños</h3><p>Estrategia y experiencia</p></div>
+    <div class="per in" style="--i:2"><span class="ini c-L">KC</span><h3>Katherine Castro</h3><p>Cultura y personas</p></div>
+    <div class="per in" style="--i:3"><span class="ini c-A">ME</span><h3>Maria del Mar Espinel</h3><p>Análisis y negocio</p></div>
+    <div class="per in" style="--i:4"><span class="ini c-V">PG</span><h3>Paola Giraldo</h3><p>Modelo de negocio</p></div>
+    <div class="per in" style="--i:5"><span class="ini c-E">JM</span><h3>Jorge Mario Murillo</h3><p>Metodología y medición</p></div>
+  </div>
+  <p class="casa sm in" style="--i:6">Maestría en Gestión de la Innovación · Universidad Icesi · iNNLab</p>
+  <aside class="notes">0:30 · Quiénes somos: cinco perfiles de la industria cultural, el consumo masivo, la banca y la economía de experiencias. Cada inicial lleva el color de un pilar.</aside>
+</section>
+
+<!-- 3 · Creencias -->
 <section class="slide" aria-label="Lo que creemos" data-golpe="0" data-acto="Tensión · Por qué">
   <h2 class="in" style="--i:0">Ningún solista salva a una orquesta descuadrada.</h2>
   <div class="trio">
@@ -308,7 +498,7 @@ aside.notes{display:none}
     <div class="in" style="--i:3"><h3>Se mide, no se adivina.</h3><p>Conductas observables, no opiniones.</p></div>
     <div class="in" style="--i:4"><h3>El promedio esconde brechas.</h3><p>Dirección frente a base, área frente a área.</p></div>
   </div>
-  <aside class="notes">Tres creencias. La tercera es la que demuestra el caso: el promedio es bueno, la brecha está debajo.</aside>
+  <aside class="notes">0:25 · Tres creencias. La tercera es la que demuestra el caso: el promedio es bueno, la brecha está debajo.</aside>
 </section>
 
 <!-- 3 · Modelo -->
@@ -318,19 +508,19 @@ aside.notes{display:none}
     <div class="grupo"><p class="sm in" style="--i:1">Tensión · lo que impulsa</p>
       <div class="pils">
         <div class="pil in" style="--i:2"><div class="hit C" style="--p:0">C</div><h3>Conducción</h3><p>Rumbo y liderazgo</p></div>
-        <div class="pil in" style="--i:3"><div class="hit L" style="--p:3">L</div><h3>Lazos</h3><p>Confianza para arriesgar</p></div>
-        <div class="pil in" style="--i:4"><div class="hit A" style="--p:6">A</div><h3>Activos</h3><p>Talento, tiempo, dinero e IA</p></div>
+        <div class="pil in" style="--i:3"><div class="hit L" style="--p:3">L</div><h3>Lazos</h3><p>Confianza para proponer</p></div>
+        <div class="pil in" style="--i:4"><div class="hit A" style="--p:6">A</div><h3>Activos</h3><p>Talento, tiempo, presupuesto y tecnología</p></div>
       </div>
     </div>
     <div class="grupo"><p class="sm in" style="--i:1">Resolución · lo que resuelve</p>
       <div class="pils">
         <div class="pil in" style="--i:5"><div class="hit V" style="--p:10">V</div><h3>Vía</h3><p>El camino de una idea</p></div>
-        <div class="pil in" style="--i:6"><div class="hit E" style="--p:12">E</div><h3>Efecto</h3><p>Lo que sienten clientes y negocio</p></div>
+        <div class="pil in" style="--i:6"><div class="hit E" style="--p:12">E</div><h3>Efecto</h3><p>Valor para clientes y negocio</p></div>
       </div>
     </div>
   </div>
-  <p class="sm refs in" style="--i:7">45 conductas observables · 10 modelos de referencia homologados (MIT Sloan, McKinsey, IBM, HYPE, Rainforest y otros)</p>
-  <aside class="notes">Tres golpes de tensión plantean las condiciones; dos de resolución muestran camino y resultado. Estructura simétrica: 5 pilares × 3 factores × 3 indicadores.</aside>
+  <p class="sm refs in" style="--i:7">Un mismo instrumento para todos: 45 conductas observables y 10 modelos de referencia. La medida a la organización está en los servicios.</p>
+  <aside class="notes">0:40 · Tres golpes de tensión plantean las condiciones; dos de resolución muestran camino y resultado. Estructura simétrica: 5 pilares × 3 factores × 3 indicadores.</aside>
 </section>
 
 <!-- 4 · Madurez -->
@@ -353,20 +543,66 @@ aside.notes{display:none}
     <div class="in" style="--i:4"><h3>Clave cruzada</h3><p>Más de 20 puntos entre pilares: orquesta descuadrada.</p></div>
     <div class="in" style="--i:5"><h3>Lectura 360°</h3><p>Por área y nivel, nunca con menos de cinco personas.</p></div>
   </div>
-  <aside class="notes">Seis puntos, sin punto medio: nadie se refugia en la neutralidad. Las bandas son exigentes: Transformando empieza en 85.</aside>
+  <aside class="notes">0:30 · Seis puntos, sin punto medio: nadie se refugia en la neutralidad. Las bandas son exigentes: Transformando empieza en 85.</aside>
 </section>
 
-<!-- 5 · Oferta -->
-<section class="slide rey" aria-label="La oferta" data-golpe="6" data-acto="Tensión · Cómo">
-  <h2 class="in" style="--i:0">Del diagnóstico a la acción.</h2>
-  <div class="ruta4">
-    <div class="paso in" style="--i:1"><span class="dot"></span><h3>Escuchar</h3><p class="svc">Diagnóstico Clave</p><p class="d">Brechas priorizadas</p><span class="t">4 a 6 semanas</span></div>
-    <div class="paso in" style="--i:3"><span class="dot"></span><h3>Afinar</h3><p class="svc">Taller de afinación</p><p class="d">Un cambio medible</p><span class="t">2 a 4 horas</span></div>
-    <div class="paso in" style="--i:5"><span class="dot"></span><h3>Seguir</h3><p class="svc">Tablero de seguimiento</p><p class="d">La película, no la foto</p><span class="t">Cada trimestre</span></div>
-    <div class="paso in" style="--i:7"><span class="dot"></span><h3>Acompañar</h3><p class="svc">Acompañamiento en clave</p><p class="d">Un sistema instalado</p><span class="t">3 a 6 meses</span></div>
+<!-- 6 · Paquetes -->
+<section class="slide rey" aria-label="Paquetes" data-golpe="6" data-acto="Tensión · Cómo">
+  <h2 class="in" style="--i:0">Cuatro paquetes, un solo punto de partida.</h2>
+  <div class="esc4">
+    <div class="pq in" style="--i:1;--h:0"><span class="hit C">1</span><h3>Enciende</h3><p class="pr">Sepa dónde está y pruebe el primer cambio.</p><p class="suma">Diagnóstico, hoja de ruta de 90 días y primer taller</p><div class="pz"><span class="cop">$9,5 M</span><span class="dur">6 semanas</span></div></div>
+    <div class="pq in" style="--i:2;--h:1"><span class="hit L">2</span><h3>Potencia</h3><p class="pr">Fortalezca a líderes y equipos.</p><p class="suma">+ tres talleres y mentorías para líderes</p><div class="pz"><span class="cop">$18,5 M</span><span class="dur">8 semanas</span></div></div>
+    <div class="pq in" style="--i:3;--h:2"><span class="hit A">3</span><h3>Acelera</h3><p class="pr">Aplique en dos proyectos reales.</p><p class="suma">+ ideación, prototipo y prueba con usuarios</p><div class="pz"><span class="cop">$26,5 M</span><span class="dur">10 semanas</span></div></div>
+    <div class="pq in" style="--i:4;--h:3"><span class="hit V">4</span><h3>Evoluciona</h3><p class="pr">Deje instalado su sistema.</p><p class="suma">+ comité, fondo semilla y tablero propio</p><div class="pz"><span class="cop">$39,5 M</span><span class="dur">16 semanas</span></div></div>
   </div>
-  <p class="nota sm in" style="--i:8">Por separado o como recorrido completo. La primera conversación no tiene costo.</p>
-  <aside class="notes">Cuatro servicios encadenados. El caso que sigue ya recorrió Escuchar; Afinar es el siguiente paso.</aside>
+  <p class="nota sm in" style="--i:5">Pesos colombianos + IVA, para 21 a 60 personas. Quien empieza con Enciende y sube de paquete paga solo la diferencia.</p>
+  <aside class="notes">0:50 · Enciende es la línea base de todo: entrevistas, encuesta de 45 preguntas, informe con la brecha entre dirección y base, hoja de ruta y un primer taller medido antes y después. Cada escalón suma acompañamiento. Potencia tiene una meta de +10 puntos en los factores trabajados.</aside>
+</section>
+
+<!-- 7 · Productos especializados -->
+<section class="slide noche" aria-label="Productos especializados" data-golpe="6" data-acto="Tensión · Cómo">
+  <h2 class="in" style="--i:0">Dos productos para dolores puntuales.</h2>
+  <div class="espe">
+    <div class="pe in" style="--i:1"><span class="hit A">IA</span><h3>Integra IA</h3><p class="pr">De las licencias al uso real y responsable.</p><p class="it">Pulso de IA · casos de uso priorizados · política responsable · dos pilotos con horas ahorradas</p><div class="pz"><span class="cop">$22,5 M</span><span class="dur">8 semanas</span></div></div>
+    <div class="pe in" style="--i:2"><span class="hit V">Op</span><h3>Optimiza</h3><p class="pr">Libere tiempo y dinero para innovar.</p><p class="it">Pulso de eficiencia · dos procesos rediseñados · ahorro medido · regla de reinversión</p><div class="pz"><span class="cop">$19,5 M</span><span class="dur">8 semanas</span></div></div>
+  </div>
+  <p class="desc in" style="--i:3"><span class="badge">−15 %</span> Junto a cualquier paquete, porque comparten el diagnóstico.</p>
+  <aside class="notes">0:30 · Integra IA es para empresas que ya tienen licencias o interés en IA y no ven resultados. Optimiza es para empresas con presión de costos: parte del ahorro se reinvierte en el fondo de innovación.</aside>
+</section>
+
+<!-- 8 · Tamaño y cotizador -->
+<section class="slide" aria-label="Precio por tamaño y cotizador" data-golpe="6" data-acto="Tensión · Cómo">
+  <h2 class="in" style="--i:0">Un precio claro, ajustado a su tamaño.</h2>
+  <div class="tam">
+    <div class="tabla-t in" style="--i:1" role="table" aria-label="Ajuste de precio por número de personas">
+      <div class="tt" role="row"><span role="cell">Hasta 20 personas</span><b role="cell">−35 %</b></div>
+      <div class="tt base" role="row"><span role="cell">21 a 60 personas</span><b role="cell">Precio base</b></div>
+      <div class="tt" role="row"><span role="cell">61 a 150 personas</span><b role="cell">+25 %</b></div>
+      <div class="tt" role="row"><span role="cell">151 a 300 personas</span><b role="cell">+50 %</b></div>
+      <div class="tt" role="row"><span role="cell">301 a 500 personas</span><b role="cell">+80 %</b></div>
+      <div class="tt" role="row"><span role="cell">Más de 500 o varias sedes</span><b role="cell">A la medida</b></div>
+      <p class="sm muted extra">Después de cualquier paquete: medición trimestral con tablero, $4,5 M + IVA.</p>
+    </div>
+    <div class="qz in" style="--i:2" id="cotiza" aria-label="Simulación del cotizador en línea">
+      <div class="qz-top"><span class="word sm-w">Clave</span><span class="qz-t">Cotice su ruta de innovación</span><span class="live"><i></i>en vivo</span></div>
+      <p class="qz-l">1 · Paquete</p>
+      <div class="qz-pk">
+        <span data-pk="0">Enciende</span><span data-pk="1">Potencia</span><span data-pk="2">Acelera</span><span data-pk="3">Evoluciona</span>
+        <i class="qz-sel" aria-hidden="true"></i>
+      </div>
+      <p class="qz-l">2 · Tamaño</p>
+      <div class="qz-sz"><span data-sz="0">21 a 60 · base</span><span data-sz="1">61 a 150 · +25 %</span></div>
+      <p class="qz-l">3 · Producto especializado</p>
+      <div class="qz-pr"><span class="chk" aria-hidden="true"></span><span class="qz-pn">Integra IA</span><span class="qz-off">−15 % con paquete</span></div>
+      <div class="qz-tot">
+        <span class="qz-cap">Su inversión</span>
+        <span class="qz-val num" id="qzVal">$9.500.000</span>
+        <span class="qz-sub" id="qzSub">Enciende · 6 semanas · + IVA</span>
+        <span class="qz-bar"><i id="qzBar"></i></span>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">0:35 · El precio base es para 21 a 60 personas y se ajusta por tamaño. La tarjeta simula el cotizador en línea: sube de Enciende a Acelera, suma Integra IA con su 15 % de descuento y aplica el ajuste de 61 a 150 personas. En el sitio el cliente lo arma solo y ve también horas y avance esperado del Índice.</aside>
 </section>
 
 <!-- 6 · Caso -->
@@ -379,7 +615,7 @@ aside.notes{display:none}
     <div class="fase in" style="--i:4"><span class="st ok">Hecho</span><h3>Aplicar</h3><p class="d sm"><b>93,8 %</b> de cobertura en cuatro días</p></div>
     <div class="fase now in" style="--i:5"><span class="st">En curso</span><h3>Entregar</h3><p class="d sm">Informe, taller y tablero</p></div>
   </div>
-  <aside class="notes">El modelo nació para la industria cultural y se adaptó a una fintech sin cambiar su estructura 5 × 3 × 3. Respondieron 15 de 16 personas elegibles.</aside>
+  <aside class="notes">0:25 · El modelo nació para la industria cultural y se adaptó a una fintech sin cambiar su estructura 5 × 3 × 3. Respondieron 15 de 16 personas elegibles.</aside>
 </section>
 
 <!-- 7 · Índice -->
@@ -400,7 +636,7 @@ aside.notes{display:none}
       <div class="ejeb" aria-hidden="true"><span></span><div><span style="left:70%">70</span><span style="left:85%">85</span></div><span></span></div>
     </div>
   </div>
-  <aside class="notes">Activos y Vía van atrasados: capacitación en IA, repositorio y criterios para seleccionar ideas. IC 95 % del índice: 75,0 a 86,8.</aside>
+  <aside class="notes">0:35 · Activos y Vía van atrasados: capacitación en IA, repositorio y criterios para seleccionar ideas. IC 95 % del índice: 75,0 a 86,8.</aside>
 </section>
 
 <!-- 8 · Lo que el promedio esconde -->
@@ -413,7 +649,7 @@ aside.notes{display:none}
       <div class="marcas" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i></div>
       <p>14 de 14 definiciones.</p></div>
   </div>
-  <aside class="notes">Tres hallazgos que un promedio global no muestra: la brecha vertical, la aquiescencia en ítems de hecho y una definición de innovación reducida a eficiencia y tiempos.</aside>
+  <aside class="notes">0:45 · Tres hallazgos que un promedio global no muestra: la brecha vertical, la aquiescencia en ítems de hecho y una definición de innovación reducida a eficiencia y tiempos.</aside>
 </section>
 
 <!-- 9 · Ruta -->
@@ -424,32 +660,19 @@ aside.notes{display:none}
     <div class="in" style="--i:2"><span class="verbo">Cerrar</span><h3>Dos brechas</h3><p>Acceso a la IA y criterios para elegir ideas.</p></div>
     <div class="in" style="--i:3"><span class="verbo">Medir</span><h3>El cambio</h3><p>Taller de propósito y segunda medición.</p><span class="mide">Antes y después</span></div>
   </div>
-  <aside class="notes">Cada acción trae su indicador para demostrar el impacto con una medición antes y después.</aside>
-</section>
-
-<!-- 10 · Equipo -->
-<section class="slide" aria-label="El equipo" data-golpe="12" data-acto="Resolución · Qué haremos">
-  <h2 class="in" style="--i:0">Cinco miradas, un mismo compás.</h2>
-  <div class="gente">
-    <div class="per in" style="--i:1"><span class="ini c-C">JB</span><h3>Jose Bolaños</h3><p>Estrategia y experiencia</p></div>
-    <div class="per in" style="--i:2"><span class="ini c-L">KC</span><h3>Katherine Castro</h3><p>Cultura y personas</p></div>
-    <div class="per in" style="--i:3"><span class="ini c-A">ME</span><h3>Maria del Mar Espinel</h3><p>Análisis y negocio</p></div>
-    <div class="per in" style="--i:4"><span class="ini c-V">PG</span><h3>Paola Giraldo</h3><p>Modelo de negocio</p></div>
-    <div class="per in" style="--i:5"><span class="ini c-E">JM</span><h3>Jorge Mario Murillo</h3><p>Metodología y medición</p></div>
-  </div>
-  <p class="casa sm in" style="--i:6">Maestría en Gestión de la Innovación · Universidad Icesi · iNNLab</p>
-  <aside class="notes">Industria cultural, consumo masivo, banca y economía de experiencias.</aside>
+  <p class="propuesta in" style="--i:4">Ruta propuesta para este caso: <b>Enciende + Integra IA</b></p>
+  <aside class="notes">0:30 · Cada acción trae su indicador. Aclarar y cerrar las brechas de IA es Integra IA; el taller de propósito medido antes y después ya viene en Enciende.</aside>
 </section>
 
 <!-- 11 · Cierre -->
 <section class="slide sol cierre" aria-label="Cierre" data-golpe="12" data-acto="Resolución · Qué haremos">
   <div>
     <h1 class="in" style="--i:0">¿Tu organización suena en clave?</h1>
-    <p class="lead in" style="--i:1">30 minutos para entender tu reto.</p>
+    <p class="lead in" style="--i:1">Conozca el modelo, el portafolio y el cotizador en nuestro sitio. La primera conversación no tiene costo.</p>
   </div>
-  <div class="cta in" style="--i:2"><span class="btn">Agenda una conversación</span></div>
+  <div class="cta in" style="--i:2"><span class="btn">josebdiaz.github.io/innovation-model/Consultora</span></div>
   <div class="golpes" aria-hidden="true"><div class="hit C" style="--k:0;--p:0">C</div><div class="hit L" style="--k:1;--p:3">L</div><div class="hit A" style="--k:2;--p:6">A</div><div class="hit V" style="--k:3;--p:10">V</div><div class="hit E" style="--k:4;--p:12">E</div></div>
-  <aside class="notes">Cerrar volviendo a la clave: los cinco golpes laten juntos.</aside>
+  <aside class="notes">0:15 · Cerrar volviendo a la clave e invitar al sitio. Total del guion: 6:50.</aside>
 </section>
 
 </div>
@@ -462,7 +685,7 @@ aside.notes{display:none}
 </div>
 <div class="progress" id="progress"></div>
 <p class="sr" aria-live="polite" id="live"></p>
-<audio id="clave" src="../../Modelo/V0/clave.wav" loop preload="none"></audio>
+<audio id="clave" src="../../Modelo/V0/clave.wav" preload="auto"></audio>
 
 <script>
 (()=>{
@@ -470,6 +693,14 @@ aside.notes{display:none}
   const slides=[...stage.querySelectorAll('.slide')];
   const total=slides.length;
   const HITS=[0,3,6,10,12];
+  // Agrupa el contenido bajo el título en un cuerpo centrado
+  slides.forEach(s=>{
+    const h=s.querySelector(':scope > h2');if(!h)return;
+    const b=document.createElement('div');b.className='body';
+    let n=h.nextElementSibling;
+    while(n&&n.tagName!=='ASIDE'&&!n.classList.contains('foot')){const x=n.nextElementSibling;b.appendChild(n);n=x}
+    h.after(b);
+  });
   // Pie con tira de la clave: el golpe de cada acto se enciende
   slides.forEach((s,k)=>{
     if(!s.dataset.acto) return;
@@ -502,6 +733,39 @@ aside.notes{display:none}
       if(p<1) requestAnimationFrame(step)};
     requestAnimationFrame(step);
   };
+
+  // Cotizador animado
+  const qz=document.getElementById('cotiza');
+  const fmt=v=>'$'+Math.round(v).toLocaleString('es-CO').replace(/,/g,'.');
+  const PK=[['Enciende',9.5e6,6],['Potencia',18.5e6,8],['Acelera',26.5e6,10],['Evoluciona',39.5e6,16]];
+  const steps=[{k:0,sz:0,ia:0},{k:1,sz:0,ia:0},{k:2,sz:0,ia:0},{k:2,sz:0,ia:1},{k:2,sz:1,ia:1}];
+  let qt=null,shown=0,raf=0;
+  const rows=[...document.querySelectorAll('.tt')];
+  const val=document.getElementById('qzVal'),sub=document.getElementById('qzSub'),bar=document.getElementById('qzBar');
+  const paint=(st,anim)=>{
+    const [nm,base,wk]=PK[st.k];
+    let tot=(base+(st.ia?22.5e6*0.85:0))*(st.sz?1.25:1);
+    qz.querySelector('.qz-sel').style.setProperty('--k',st.k);
+    qz.querySelectorAll('.qz-pk span').forEach((e,j)=>e.classList.toggle('on',j===st.k));
+    qz.querySelectorAll('.qz-sz span').forEach((e,j)=>e.classList.toggle('on',j===st.sz));
+    qz.querySelector('.qz-pr').classList.toggle('on',!!st.ia);
+    rows[1].classList.toggle('dim',!!st.sz);rows[2].classList.toggle('hl',!!st.sz);
+    sub.textContent=`${nm}${st.ia?' + Integra IA':''} · ${wk} semanas · + IVA`;
+    bar.style.transform=`scaleX(${Math.min(1,tot/6e7)})`;
+    cancelAnimationFrame(raf);
+    if(!anim){val.textContent=fmt(tot);shown=tot;return}
+    const from=shown,t0=performance.now(),d=700;
+    val.classList.remove('tick');void val.offsetWidth;val.classList.add('tick');
+    const f=t=>{const p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,3);val.textContent=fmt(from+(tot-from)*e);if(p<1)raf=requestAnimationFrame(f);else shown=tot};
+    raf=requestAnimationFrame(f);
+  };
+  const runQz=on=>{
+    clearInterval(qt);
+    if(!on){return}
+    if(reduce){paint(steps[steps.length-1],false);return}
+    let j=0;paint(steps[0],false);
+    qt=setInterval(()=>{j=(j+1)%(steps.length+1);if(j<steps.length)paint(steps[j],true)},1800);
+  };
   const go=(n)=>{
     n=Math.max(0,Math.min(total-1,n));
     slides.forEach((s,k)=>{s.classList.toggle('active',k===n);s.setAttribute('aria-hidden',k!==n)});
@@ -509,6 +773,8 @@ aside.notes{display:none}
     document.getElementById('progress').style.width=((n+1)/total*100)+'%';
     document.getElementById('live').textContent=`Diapositiva ${n+1} de ${total}: ${slides[n].getAttribute('aria-label')}`;
     slides[n].querySelectorAll('[data-count]').forEach(count);
+    runQz(slides[n].contains(qz));
+    if(typeof startClave==='function')startClave(1200);
     history.replaceState(null,'','#'+(n+1));
   };
   addEventListener('keydown',e=>{
@@ -527,8 +793,34 @@ aside.notes{display:none}
   document.getElementById('next').onclick=()=>go(i+1);
   const toggleFull=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()};
   document.getElementById('full').onclick=toggleFull;
+  // Reloj de la clave 3-2 a 107 BPM: una corchea = 280,4 ms, 16 por ciclo.
+  // Golpes en las corcheas 1, 4, 7 | 11, 13. El mismo reloj mueve el pulso visual y el sonido.
   const au=document.getElementById('clave'),ab=document.getElementById('audio');
-  const toggleAudio=()=>{if(au.paused){au.play().catch(()=>{});ab.setAttribute('aria-pressed','true');ab.textContent='Pausar la clave'}else{au.pause();ab.setAttribute('aria-pressed','false');ab.textContent='Escuchar la clave'}};
+  const BEAT=60000/107/2,HITPOS=[0,3,6,10,12];
+  let sound=false,clk=null,k=0,t0=0;
+  const hitSound=()=>{const a=au.cloneNode();a.volume=.9;a.play().catch(()=>{})};
+  const pulse=el=>{el.classList.remove('pulso');void el.offsetWidth;el.classList.add('pulso')};
+  const tickClave=()=>{
+    const s=slides[i],pos=k%16;
+    if(HITPOS.includes(pos)){
+      if(sound)hitSound();
+      if(!reduce)s.querySelectorAll(`.hit[style*="--p:${pos}"]`).forEach(pulse);
+    }
+    const heads=s.querySelectorAll('.head');
+    heads.forEach((h,j)=>{
+      const mine=(pos<8)===(j===0);h.classList.toggle('run',mine&&!reduce);
+      if(mine){const w=parseFloat(h.style.getPropertyValue('--w'))||820;
+        h.style.transition=pos%8===0?'opacity .2s':'opacity .2s,transform '+BEAT+'ms linear';
+        h.style.transform=`translateX(${(pos%8)/8*w+w/16}px)`}
+    });
+    k++;
+    clk=setTimeout(tickClave,Math.max(0,t0+k*BEAT-performance.now()));
+  };
+  const startClave=(delay)=>{clearTimeout(clk);k=0;
+    const s=slides[i];if(!(s.classList.contains('cover')||s.classList.contains('cierre'))&&!sound)return;
+    clk=setTimeout(()=>{t0=performance.now();tickClave()},delay)};
+  const toggleAudio=()=>{sound=!sound;ab.setAttribute('aria-pressed',String(sound));ab.textContent=sound?'Pausar la clave':'Escuchar la clave';
+    if(sound){au.load();startClave(0)}else if(!(slides[i].classList.contains('cover')||slides[i].classList.contains('cierre')))clearTimeout(clk)};
   ab.onclick=toggleAudio;
   const h=parseInt(location.hash.slice(1),10);
   go(Number.isFinite(h)?h-1:0);
