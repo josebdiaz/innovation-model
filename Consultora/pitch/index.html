@@ -6,7 +6,7 @@
 <title>Clave · Pitch de la consultora</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=Inter+Tight:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --tinta:#170A33;--noche:#2E1466;--rey:#1F4FA8;--papel:#FFF8E6;--arena:#F4EBD6;--linea:#E3D8BE;--suave:#544A6B;--niebla:#D3DDF3;
@@ -346,21 +346,25 @@ aside.notes{display:none}
    serif editorial para títulos, Inter para lectura, tinta profunda y papel,
    color de pilar solo donde hay dato. */
 :root{--ink:#121029;--ink-2:#1B1838;--hoja:#FAF7F0;--regla:#DDD5C3;--gris:#5B566E;--gris-o:#B9B4CC;
-  --body:"Inter","Segoe UI",system-ui,sans-serif;--serif:"Newsreader",Georgia,serif;--script:var(--serif)}
+  --body:"Inter","Segoe UI",system-ui,sans-serif;--serif:"Graphik","Inter Tight","Inter",system-ui,sans-serif;--script:var(--serif)}
+/* Graphik Semibold (Commercial Type, licencia comercial): se usa si está instalada
+   en el equipo o si se agregan los archivos web con licencia en fonts/. Si no, Inter Tight 600. */
+@font-face{font-family:"Graphik";font-style:normal;font-weight:600;font-display:swap;src:local("Graphik Semibold"),local("Graphik-Semibold"),url(fonts/Graphik-Semibold-Web.woff2) format("woff2")}
+@font-face{font-family:"Graphik";font-style:normal;font-weight:500;font-display:swap;src:local("Graphik Medium"),local("Graphik-Medium"),url(fonts/Graphik-Medium-Web.woff2) format("woff2")}
 body{font-family:var(--body)}
 .slide{background:var(--hoja);font-feature-settings:"ss01","cv11"}
 .rey,.noche{background:var(--ink);color:#F3EFE6}
 .sol{background:var(--hoja);color:var(--tinta);box-shadow:inset 0 12px 0 var(--sol)}
 .rey .muted,.noche .muted{color:var(--gris-o)}
-h1,h2{font-family:var(--serif);font-weight:500;letter-spacing:-.015em}
+h1,h2{font-family:var(--serif);font-weight:600;letter-spacing:-.025em}
 h1{font-size:112px;line-height:1.02}
 h2{font-size:68px;line-height:1.1}
 h3{font-size:34px;font-weight:650;letter-spacing:-.01em}
 p{font-size:28px}
 .lead{font-size:36px;font-weight:400;line-height:1.4}
 .sm{font-size:22px}
-.script{font-family:var(--serif);font-style:italic;font-weight:400;transform:none;letter-spacing:-.01em}
-.word{font-family:var(--serif);font-style:italic;font-size:48px;font-weight:500;color:#F3EFE6}
+.script{font-family:var(--serif);font-style:normal;font-weight:600;transform:none;letter-spacing:-.025em}
+.word{font-family:var(--serif);font-style:normal;font-size:40px;font-weight:600;letter-spacing:-.02em;color:#F3EFE6}
 .brand .sm{color:var(--gris-o);font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:20px}
 .cover .script{font-size:112px;color:var(--sol);margin:0 0 40px}
 .cover .lead{color:var(--gris-o)}
@@ -376,7 +380,7 @@ p{font-size:28px}
 .trio > div,.tres > div,.ladocaja > div{border-top:1px solid var(--tinta);padding-top:28px}
 .hall > div{border-top:1px solid rgba(243,239,230,.3)}
 .trio p,.tres p{color:var(--gris)}
-.tres .verbo,.hall .verbo{font-family:var(--serif);font-style:italic;font-size:52px;font-weight:400}
+.tres .verbo,.hall .verbo{font-family:var(--serif);font-style:normal;font-size:44px;font-weight:600;letter-spacing:-.02em}
 .tres .verbo{color:var(--rey)}
 .hall .verbo{color:var(--sol)}
 .hall p,.pil p,.refs,.pe .it,.pq .suma,.nota,.desc{color:var(--gris-o)}
@@ -388,7 +392,7 @@ p{font-size:28px}
 .pil p{font-size:24px}
 /* escala */
 .esc > div{border-radius:6px}
-.esc .n{font-family:var(--serif);font-weight:500}
+.esc .n{font-family:var(--serif);font-weight:600}
 .bandas{border-radius:4px;height:56px}
 .bandas div{font-size:20px;font-weight:650}
 .esc-lab p{font-weight:650}
@@ -421,7 +425,7 @@ p{font-size:28px}
 .fase.now .st{background:var(--tinta);color:var(--hoja);border-radius:4px}
 .fase p.d{color:var(--gris)}
 /* índice */
-.big{font-family:var(--serif);font-weight:500;font-size:160px;letter-spacing:-.03em}
+.big{font-family:var(--serif);font-weight:600;font-size:160px;letter-spacing:-.03em}
 .marcador .band{border-radius:4px;font-size:24px;font-weight:650}
 .track{height:28px;border-radius:2px;background:#ECE6D8}
 .fill{border-radius:2px}
