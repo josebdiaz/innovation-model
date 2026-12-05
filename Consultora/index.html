@@ -152,6 +152,43 @@ section{padding:136px 0}
 .srv dd strong{font-weight:800;color:var(--tinta)}
 .srv .dur{justify-self:end;align-self:start;display:inline-flex;align-items:center;gap:8px;font:700 14px/1.2 var(--body);color:var(--tinta);background:var(--ct);padding:10px 14px;border-radius:999px;white-space:nowrap}
 .srv .dur::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c)}
+.srv .para-q{font-size:15px;font-weight:700;color:var(--cd);margin-top:10px}
+.prods{margin-top:72px}
+.prods-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px 48px;align-items:end}
+.prods-h .eyebrow{grid-column:1/-1}
+.prods-h h3{font:800 clamp(26px,2.6vw,34px)/1.1 var(--body);letter-spacing:-.02em}
+.prods-h p{color:var(--suave);font-size:17px}
+.prods-h strong{color:var(--tinta)}
+.prods-g{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:32px}
+.prod{position:relative;display:flex;flex-direction:column;gap:10px;padding:32px;background:var(--papel);border:1px solid var(--linea);border-radius:var(--r);transition:transform .35s var(--ease),box-shadow .35s}
+.prod:hover{transform:translateY(-4px);box-shadow:var(--sh-2)}
+.prod-i{width:44px;height:44px;border-radius:50%;background:var(--c);display:grid;place-items:center;font:800 15px/1 var(--body);color:var(--tinta);margin-bottom:8px}
+.prod h3{font:800 24px/1.15 var(--body);letter-spacing:-.015em}
+.prod-p{font-weight:700;font-size:17px}
+.prod-x{color:var(--suave);font-size:16px;line-height:1.55}
+.prod-q{font:700 14px/1.4 var(--body);color:var(--cd)}
+.prod-d{margin-top:auto;padding-top:14px;border-top:1px solid var(--linea);font:700 14px/1 var(--body);color:var(--sutil)}
+.inv{margin-top:72px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,.85fr);gap:40px;padding:40px;border-radius:var(--r);background:var(--rey);color:var(--papel);position:relative;overflow:hidden;isolation:isolate}
+.inv::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 70% at 85% 20%,rgba(165,160,246,.28),transparent 60%),radial-gradient(50% 60% at 0% 100%,rgba(46,20,102,.55),transparent 70%)}
+.inv .eyebrow{color:var(--sol)}
+.inv-h h3{font:800 clamp(24px,2.4vw,32px)/1.12 var(--body);letter-spacing:-.02em;margin-top:14px}
+.inv-h p{margin-top:14px;font-size:16px;color:rgba(255,248,230,.82)}
+.inv-h .btn{margin-top:24px;background:var(--sol);color:var(--tinta)}
+.inv table{width:100%;border-collapse:collapse;font-size:16px}
+.inv th,.inv td{text-align:left;padding:11px 0;border-bottom:1px solid rgba(255,248,230,.16)}
+.inv thead th{font:700 12px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,248,230,.65)}
+.inv tbody th{font-weight:800}
+.inv td{color:rgba(255,248,230,.8);white-space:nowrap;padding-left:12px}
+.inv .pz{text-align:right;font-variant-numeric:tabular-nums}
+.inv td.pz{font-weight:800;color:var(--sol)}
+.inv-n{margin-top:14px;font-size:14px;color:rgba(255,248,230,.75)}
+.inv-l{font:700 12px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,248,230,.65);margin-bottom:6px}
+.inv-s ul{display:flex;flex-direction:column}
+.inv-s li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid rgba(255,248,230,.16);font-size:15px}
+.inv-s li b{font-weight:800;white-space:nowrap}
+.inv-s li.base{color:var(--sol)}
+@media (max-width:1100px){.inv{grid-template-columns:1fr 1fr}.inv-h{grid-column:1/-1}}
+@media (max-width:900px){.prods-h{grid-template-columns:1fr}.prods-g{grid-template-columns:1fr}.inv{grid-template-columns:1fr;padding:28px}}
 .oferta .nota{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;margin-top:48px;padding:28px 32px;background:var(--papel);border:1px solid var(--linea);border-radius:var(--r)}
 .oferta .nota p{font-size:17px;color:var(--suave);max-width:60ch}
 .oferta .nota strong{color:var(--tinta)}
@@ -395,38 +432,62 @@ footer .bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;p
 <section class="oferta" id="oferta" aria-labelledby="h-ofe">
   <div class="wrap">
     <div class="sec-head">
-      <div class="rv"><p class="eyebrow">La oferta</p><h2 id="h-ofe">Del diagnóstico a la <span class="script">acción.</span></h2></div>
-      <p class="rv d1">Cuatro servicios que se contratan por separado o como un recorrido completo: escuchar, afinar, seguir y acompañar.</p>
+      <div class="rv"><p class="eyebrow">El portafolio</p><h2 id="h-ofe">Cuatro paquetes, un solo <span class="script">punto de partida.</span></h2></div>
+      <p class="rv d1">Todo empieza con Enciende, el diagnóstico que sirve de línea base. Cada escalón suma acompañamiento sobre el anterior, y quien sube de paquete paga solo la diferencia.</p>
     </div>
     <div class="servicios">
       <article class="srv rv" style="--c:var(--sol);--cd:var(--sol-d);--ct:#FFF6C7">
         <p class="n">01</p>
-        <div><p class="verbo">Escuchar</p><h3>Diagnóstico Clave</h3><p class="para">Para organizaciones que quieren innovar y no saben qué las frena.</p></div>
-        <dl><div><dt>Qué hacemos</dt><dd>Una encuesta breve y anónima ajustada a tu organización, con análisis por área y nivel jerárquico.</dd></div><div><dt>Qué recibes</dt><dd><strong>Un mapa de fortalezas y brechas priorizadas</strong>, en lenguaje de junta directiva.</dd></div></dl>
-        <p class="dur">4 a 6 semanas</p>
+        <div><p class="verbo">Paquete</p><h3>Enciende</h3><p class="para">Descubre dónde estás, qué priorizar y prueba el primer cambio.</p><p class="para para-q">Es la línea base de todos los paquetes.</p></div>
+        <dl><div><dt>Qué hacemos</dt><dd>Entrevistas con actores clave y encuesta anónima de 45 preguntas. Informe ejecutivo con el Índice, los 5 pilares, los 15 factores y la comparación entre la dirección y la base.</dd></div><div><dt>Qué recibes</dt><dd><strong>Taller de priorización, hoja de ruta de 90 días</strong> con responsables y un primer taller de afinación, medido antes y después.</dd></div></dl>
+        <p class="dur">6 semanas</p>
       </article>
-      <article class="srv rv" style="--c:var(--rosa);--cd:var(--rosa-d);--ct:#FFE7F2">
+      <article class="srv rv d1" style="--c:var(--rosa);--cd:var(--rosa-d);--ct:#FFE7F2">
         <p class="n">02</p>
-        <div><p class="verbo">Afinar</p><h3>Taller de afinación</h3><p class="para">Para equipos que necesitan mover un indicador concreto, rápido.</p></div>
-        <dl><div><dt>Qué hacemos</dt><dd>Una sesión de cocreación sobre la brecha más crítica, con medición antes y después.</dd></div><div><dt>Qué recibes</dt><dd><strong>Un cambio medible</strong> y un acuerdo de equipo para sostenerlo.</dd></div></dl>
-        <p class="dur">2 a 4 horas</p>
+        <div><p class="verbo">Paquete</p><h3>Potencia</h3><p class="para">Fortalece a líderes y equipos en sus brechas críticas.</p><p class="para para-q">Para organizaciones que están arrancando.</p></div>
+        <dl><div><dt>Qué hacemos</dt><dd>Todo lo de Enciende, más tres talleres de afinación, uno por cada brecha prioritaria, y mentorías para líderes en patrocinio, comunicación y reconocimiento.</dd></div><div><dt>Qué recibes</dt><dd><strong>Kit de herramientas, compromisos de equipo</strong> y la medición del cambio, con una meta de +10 puntos en los factores trabajados.</dd></div></dl>
+        <p class="dur">8 semanas</p>
       </article>
-      <article class="srv rv" style="--c:var(--menta);--cd:var(--menta-d);--ct:#D6F7E8">
+      <article class="srv rv d2" style="--c:var(--menta);--cd:var(--menta-d);--ct:#D6F7E8">
         <p class="n">03</p>
-        <div><p class="verbo">Seguir</p><h3>Tablero de seguimiento</h3><p class="para">Para direcciones que quieren ver la cultura evolucionar, no solo una foto.</p></div>
-        <dl><div><dt>Qué hacemos</dt><dd>Repetimos la medición y la llevamos a un tablero con los signos vitales de la innovación.</dd></div><div><dt>Qué recibes</dt><dd><strong>La película, no la foto</strong>: tendencias por pilar, área y nivel.</dd></div></dl>
-        <p class="dur">Cada trimestre</p>
+        <div><p class="verbo">Paquete</p><h3>Acelera</h3><p class="para">Aplica las capacidades en dos proyectos reales.</p><p class="para para-q">Para equipos con ideas que se quedan en el camino.</p></div>
+        <dl><div><dt>Qué hacemos</dt><dd>Todo lo de Enciende, más dos proyectos prioritarios ligados a las brechas del diagnóstico, con talleres de ideación, prototipo y prueba con usuarios.</dd></div><div><dt>Qué recibes</dt><dd><strong>Criterios claros para escalar</strong>, mentorías por proyecto, una muestra de cierre con la dirección y una segunda medición.</dd></div></dl>
+        <p class="dur">10 semanas</p>
       </article>
-      <article class="srv rv" style="--c:var(--lila);--cd:var(--lila-d);--ct:#ECEBFD">
+      <article class="srv rv d3" style="--c:var(--mango);--cd:var(--mango-d);--ct:#FFEADB">
         <p class="n">04</p>
-        <div><p class="verbo">Acompañar</p><h3>Acompañamiento en clave</h3><p class="para">Para organizaciones listas para cambiar cómo innovan, incluido su modelo de negocio.</p></div>
-        <dl><div><dt>Qué hacemos</dt><dd>Diseñamos contigo una ruta de intervención con logros tempranos y la acompañamos hasta instalarla.</dd></div><div><dt>Qué recibes</dt><dd><strong>Un sistema de innovación funcionando</strong>, con responsables y métricas.</dd></div></dl>
-        <p class="dur">3 a 6 meses</p>
+        <div><p class="verbo">Paquete</p><h3>Evoluciona</h3><p class="para">Rediseña y deja instalado tu sistema de innovación.</p><p class="para para-q">Para organizaciones listas para dar el salto.</p></div>
+        <dl><div><dt>Qué hacemos</dt><dd>Todo lo de Acelera, más el rediseño del recorrido de las ideas, con roles y criterios de decisión, un comité de innovación y un fondo semilla para probar.</dd></div><div><dt>Qué recibes</dt><dd><strong>Indicadores y tablero de seguimiento propio</strong>, mentorías de apropiación y una tercera medición.</dd></div></dl>
+        <p class="dur">16 semanas</p>
       </article>
     </div>
+    <div class="prods">
+      <div class="prods-h rv"><p class="eyebrow">Productos especializados</p><h3>Dos productos para dolores puntuales.</h3><p>Se contratan solos o junto a cualquier paquete. Junto a un paquete tienen <strong>15 % de descuento</strong>, porque comparten el diagnóstico.</p></div>
+      <div class="prods-g">
+        <article class="prod rv" style="--c:var(--lila);--cd:var(--lila-d)">
+          <span class="prod-i" aria-hidden="true">IA</span>
+          <h3>Integra IA</h3><p class="prod-p">Lleva la inteligencia artificial del entusiasmo al uso real y responsable.</p><p class="prod-x">Pulso Clave de IA de 15 preguntas, mapa de casos de uso, política de uso responsable, dos talleres de alfabetización y dos pilotos con medición de horas ahorradas.</p><p class="prod-q">Para empresas que ya tienen licencias o interés en IA y todavía no ven resultados.</p>
+          <p class="prod-d">8 semanas</p>
+        </article>
+        <article class="prod rv d1" style="--c:var(--mango);--cd:var(--mango-d)">
+          <span class="prod-i" aria-hidden="true">Op</span>
+          <h3>Optimiza</h3><p class="prod-p">Libera tiempo y dinero para reinvertirlos en innovar.</p><p class="prod-x">Pulso Clave de eficiencia, mapeo de dos procesos críticos, taller de rediseño, dos mejoras piloto con ahorro medido y un tablero de eficiencia.</p><p class="prod-q">Para empresas con presión de costos que quieren crecer sin sumar recursos.</p>
+          <p class="prod-d">8 semanas</p>
+        </article>
+      </div>
+    </div>
+    <div class="inv rv" id="inversion">
+      <div class="inv-h"><p class="eyebrow">Inversión vs. impacto</p><h3>Un precio claro, ajustado a tu tamaño.</h3><p>A mayor inversión, más pilares trabajados, más mediciones y más cambio demostrado. Valores en pesos colombianos, antes de IVA, para organizaciones de 21 a 60 personas.</p>
+        <a class="btn btn-ink" href="https://claude.ai/artifact/58ey7Zt2FS4qyTgwVcSuMT" target="_blank" rel="noopener">Arma tu cotización <span class="arr" aria-hidden="true">→</span></a></div>
+      <div class="inv-t">
+        <table><thead><tr><th scope="col">Paquete o producto</th><th scope="col">Duración</th><th scope="col" class="pz">Inversión base</th></tr></thead><tbody><tr><th scope="row">Enciende</th><td>6 semanas</td><td class="pz">$9.500.000</td></tr><tr><th scope="row">Potencia</th><td>8 semanas</td><td class="pz">$18.500.000</td></tr><tr><th scope="row">Acelera</th><td>10 semanas</td><td class="pz">$26.500.000</td></tr><tr><th scope="row">Evoluciona</th><td>16 semanas</td><td class="pz">$39.500.000</td></tr><tr><th scope="row">Integra IA</th><td>8 semanas</td><td class="pz">$22.500.000</td></tr><tr><th scope="row">Optimiza</th><td>8 semanas</td><td class="pz">$19.500.000</td></tr></tbody></table>
+        <p class="inv-n">Después de cualquier paquete: medición trimestral con tablero por $4.500.000 + IVA.</p>
+      </div>
+      <div class="inv-s"><p class="inv-l">Ajuste por tamaño</p><ul><li><span>Hasta 20 personas</span><b>−35 %</b></li><li class="base"><span>21 a 60 personas</span><b>Precio base</b></li><li><span>61 a 150 personas</span><b>+25 %</b></li><li><span>151 a 300 personas</span><b>+50 %</b></li><li><span>301 a 500 personas</span><b>+80 %</b></li><li><span>Más de 500 o varias sedes</span><b>A la medida</b></li></ul></div>
+    </div>
     <div class="nota rv">
-      <p><strong>Cada propuesta se cotiza a la medida</strong> según el tamaño del equipo y el alcance. La primera conversación no tiene costo.</p>
-      <a class="btn btn-ink" href="#contacto">Pide una propuesta <span class="arr" aria-hidden="true">→</span></a>
+      <p><strong>La primera conversación no tiene costo.</strong> En 30 minutos entendemos tu reto y te decimos por dónde empezaríamos.</p>
+      <a class="btn btn-ink" href="#contacto">Agenda una conversación <span class="arr" aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
