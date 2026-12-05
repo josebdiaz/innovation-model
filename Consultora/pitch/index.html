@@ -1184,7 +1184,7 @@ h3,.ix-h,.cr-nm,.lg h3{font-weight:800;letter-spacing:-.015em}
     if(!actx||!bus)return;
     if(palmas.length){const t=actx.currentTime+.02+(Math.random()-.5)*.01;const src=actx.createBufferSource();
       src.buffer=palmas[Math.floor(Math.random()*palmas.length)];src.playbackRate.value=.97+Math.random()*.06;
-      const g=actx.createGain();g.gain.value=(acc?.85:.65)*(.85+Math.random()*.15);src.connect(g);g.connect(bus);src.start(t);return}
+      const g=actx.createGain();g.gain.value=(acc?.62:.48)*(.85+Math.random()*.15);src.connect(g);g.connect(bus);src.start(t);return}
     const t=actx.currentTime+.02+(Math.random()-.5)*.008;
     for(let h=0;h<4;h++)hand(t+Math.random()*.026,(acc?.9:.7)*(.75+Math.random()*.25),950+Math.random()*650);
   };
