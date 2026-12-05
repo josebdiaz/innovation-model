@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clave · Pitch de la consultora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400..900&family=Kaushan+Script&display=swap" rel="stylesheet">
+<style>
+:root{
+  --tinta:#170A33;--noche:#2E1466;--rey:#1F4FA8;--papel:#FFF8E6;--arena:#F4EBD6;--linea:#E3D8BE;--suave:#544A6B;--niebla:#D3DDF3;
+  --sol:#FFE42A;--rosa:#FAAED4;--menta:#47D59B;--mango:#FA9331;--lila:#A5A0F6;
+  --sol-d:#7D6400;--rosa-d:#B02A6B;--menta-d:#0A7751;--mango-d:#A84B00;--lila-d:#5A4FC4;
+  --body:"Nunito","Segoe UI",system-ui,sans-serif;--script:"Kaushan Script","Brush Script MT",cursive;
+  --out:cubic-bezier(.16,1,.3,1);--beat:280ms;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--tinta);overflow:hidden}
+body{font-family:var(--body);color:var(--tinta);-webkit-font-smoothing:antialiased}
+::selection{background:var(--sol);color:var(--tinta)}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:4px solid var(--sol);outline-offset:4px;border-radius:8px}
+
+/* Escenario 1920×1080 escalado */
+.stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center}
+.slide{position:absolute;inset:0;padding:120px 128px 168px;font-size:32px;line-height:1.45;display:flex;flex-direction:column;background:var(--papel);color:var(--tinta);
+  opacity:0;visibility:hidden;transition:opacity .5s var(--out),visibility 0s .5s}
+.slide.active{opacity:1;visibility:visible;transition:opacity .5s var(--out),visibility 0s}
+.rey{background:var(--rey);color:var(--papel)}
+.noche{background:var(--noche);color:var(--papel)}
+.sol{background:var(--sol);color:var(--tinta)}
+
+/* Tipografía: 120 / 72 / 44 / 32 / 24 */
+h1{font-size:120px;font-weight:900;line-height:1.02;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:72px;font-weight:850;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;max-width:1500px}
+h3{font-size:44px;font-weight:850;line-height:1.12;letter-spacing:-.01em}
+p{font-size:32px;line-height:1.45}
+.lead{font-size:44px;line-height:1.3;font-weight:600;max-width:1400px;text-wrap:pretty}
+.sm{font-size:24px;line-height:1.45}
+.muted{color:var(--suave)}
+.rey .muted,.noche .muted{color:var(--niebla)}
+.script{font-family:var(--script);font-weight:400;font-size:120px;line-height:1.1;display:inline-block;transform:rotate(-3deg);transform-origin:left center}
+.num{font-variant-numeric:tabular-nums}
+
+/* Entradas: estado final visible, arranque en .pre */
+.in{transition:opacity .7s var(--out),transform .9s var(--out),filter .7s var(--out);transition-delay:calc(var(--i,0) * 90ms + 120ms)}
+.slide:not(.active) .in{opacity:0;transform:translateY(28px);filter:blur(6px);transition:none}
+
+/* Pie: tira de la clave + número */
+.foot{position:absolute;left:128px;right:128px;bottom:64px;height:32px;display:flex;align-items:center;justify-content:space-between;font-size:24px;font-weight:700}
+.foot .lab{display:flex;align-items:center;gap:24px}
+.strip{display:flex;gap:8px;align-items:center}
+.strip i{display:block;width:14px;height:4px;border-radius:2px;background:var(--linea)}
+.strip i.g{height:14px;border-radius:7px;background:var(--suave);opacity:.45}
+.strip i.on{background:var(--rosa-d);opacity:1;transform:scale(1.25)}
+.strip i.bar{width:2px;height:20px;background:var(--suave);opacity:.5;margin:0 6px}
+.rey .strip i,.noche .strip i{background:rgba(255,248,230,.28)}
+.rey .strip i.g,.noche .strip i.g{background:var(--papel);opacity:.4}
+.rey .strip i.on,.noche .strip i.on{background:var(--sol);opacity:1}
+.rey .strip i.bar,.noche .strip i.bar{background:var(--papel)}
+.sol .strip i{background:rgba(23,10,51,.25)}
+.sol .strip i.g{background:var(--tinta);opacity:.45}
+.sol .strip i.on{background:var(--tinta);opacity:1}
+.foot .pg{font-variant-numeric:tabular-nums;opacity:.75}
+
+/* ---------- Portada ---------- */
+.cover{justify-content:space-between}
+.brand{display:flex;align-items:baseline;gap:28px}
+.word{font-family:var(--script);font-size:64px;color:var(--sol);line-height:1}
+.brand .sm{color:var(--niebla);font-weight:700;letter-spacing:.02em}
+.cover h1{max-width:1500px}
+.cover .script{color:var(--sol);margin:20px 0 36px 8px}
+.cover .lead{color:var(--niebla);max-width:1250px}
+.clave{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:40px}
+.compas{display:flex;flex-direction:column;gap:18px}
+.cells{display:flex;justify-content:space-between;align-items:center;height:112px;border-bottom:2px solid rgba(255,248,230,.25);position:relative}
+.cell{width:96px;height:96px;display:grid;place-items:center;position:relative}
+.cell .tk{width:12px;height:12px;border-radius:6px;background:rgba(255,248,230,.3)}
+.hit{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font-size:44px;font-weight:900;color:var(--tinta);
+  box-shadow:0 10px 30px rgba(23,10,51,.35)}
+.hit.C{background:var(--sol)}.hit.L{background:var(--rosa)}.hit.A{background:var(--menta)}.hit.V{background:var(--mango)}.hit.E{background:var(--lila)}
+.compas .sm{color:var(--papel);font-weight:800}
+.compas .sm span{color:var(--niebla);font-weight:600}
+/* golpes: entran al ritmo de la clave y luego laten con el compás */
+.slide.active .hit{animation:golpe .6s var(--out) both,late 4.486s linear infinite;animation-delay:calc(var(--p) * 70ms),calc(var(--p) * 280.4ms + 1.4s)}
+@keyframes golpe{from{opacity:0;transform:scale(.3)}}
+@keyframes late{0%{transform:scale(1.14);box-shadow:0 0 0 10px rgba(255,228,42,.35),0 10px 30px rgba(23,10,51,.35)}9%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,228,42,0),0 10px 30px rgba(23,10,51,.35)}100%{transform:scale(1)}}
+.head{position:absolute;top:0;bottom:-2px;width:3px;background:var(--sol);border-radius:2px;opacity:0;left:0}
+.slide.active .head{animation:barre 4.486s linear 1.4s infinite}
+.compas:last-child .head{animation-delay:3.643s}
+@keyframes barre{0%{opacity:.9;transform:translateX(0)}49.9%{opacity:.9;transform:translateX(var(--w,820px))}50%,100%{opacity:0;transform:translateX(var(--w,820px))}}
+
+/* ---------- Creencias ---------- */
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:64px;margin-top:auto}
+.trio > div{border-top:3px solid var(--tinta);padding-top:36px;display:flex;flex-direction:column;gap:20px}
+.trio p{color:var(--suave)}
+.solo{position:absolute;right:128px;top:120px}
+
+/* ---------- Modelo ---------- */
+.mod{display:grid;grid-template-columns:3fr 2fr;gap:72px;margin-top:auto}
+.grupo{display:flex;flex-direction:column;gap:28px}
+.grupo > .sm{font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--niebla);border-bottom:2px solid rgba(255,248,230,.3);padding-bottom:16px}
+.pils{display:grid;gap:40px}
+.grupo:first-child .pils{grid-template-columns:repeat(3,1fr)}
+.grupo:last-child .pils{grid-template-columns:repeat(2,1fr)}
+.pil{display:flex;flex-direction:column;gap:18px}
+.pil .hit{width:80px;height:80px;font-size:36px}
+.pil p{font-size:28px;line-height:1.4;color:var(--niebla)}
+.refs{margin-top:56px;color:var(--niebla)}
+.slide.active .pil .hit{animation:golpe .6s var(--out) both;animation-delay:calc(var(--p) * 70ms + 200ms)}
+
+/* ---------- Madurez ---------- */
+.esc{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:56px}
+.esc > div{border-radius:16px;padding:22px 24px;display:flex;flex-direction:column;gap:6px;background:var(--arena)}
+.esc .n{font-size:44px;font-weight:900;line-height:1}
+.esc .b{background:#F7DCE6}.esc .ii{background:var(--sol-t,#FFF6C7)}.esc .e{background:#D6F7E8}
+.esc .sm{color:var(--suave)}
+.esc-lab{display:grid;grid-template-columns:3fr 1fr 2fr;gap:12px;margin-top:14px}
+.esc-lab p{font-weight:800}
+.esc-lab .cut{text-align:center;color:var(--rosa-d)}
+.bandas{margin-top:48px;display:flex;height:76px;border-radius:38px;overflow:hidden}
+.bandas div{display:flex;align-items:center;padding:0 28px;font-size:24px;font-weight:800;color:var(--tinta);transform-origin:left center}
+.bandas .b1{flex:50;background:var(--rosa)}.bandas .b2{flex:20;background:var(--mango)}.bandas .b3{flex:15;background:var(--sol)}.bandas .b4{flex:15;background:var(--menta)}
+.slide.active .bandas div{animation:crece .9s var(--out) both;animation-delay:calc(var(--i) * 120ms + 300ms)}
+@keyframes crece{from{opacity:0;transform:scaleX(.2)}}
+.ejes{position:relative;height:36px;margin-top:12px;color:var(--suave);font-variant-numeric:tabular-nums}.ejes span{position:absolute;transform:translateX(-50%)}.ejes span:first-child{transform:none}.ejes span:last-child{transform:translateX(-100%)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:auto;padding-top:40px}
+.dos h3{margin-bottom:10px}
+.dos p{color:var(--suave)}
+
+/* ---------- Oferta ---------- */
+.ruta4{display:grid;grid-template-columns:repeat(4,1fr);gap:48px;margin-top:auto;position:relative}
+.ruta4::before{content:"";position:absolute;left:0;right:0;top:20px;height:3px;background:rgba(255,248,230,.25)}
+.ruta4::after{content:"";position:absolute;left:0;right:0;top:20px;height:3px;background:var(--sol);transform-origin:left;transform:scaleX(1);transition:transform 1.6s var(--out) .3s}
+.slide:not(.active) .ruta4::after{transform:scaleX(0);transition:none}
+.paso{display:flex;flex-direction:column;gap:16px;padding-top:0}
+.paso .dot{width:44px;height:44px;border-radius:50%;background:var(--sol);border:6px solid var(--rey);box-shadow:0 0 0 3px var(--sol);margin-bottom:20px}
+.paso .svc{font-size:24px;font-weight:800;color:var(--sol);letter-spacing:.02em}
+.paso p.d{color:var(--niebla);font-size:30px}
+.paso .t{margin-top:8px;font-size:24px;font-weight:800;color:var(--papel);border:2px solid rgba(255,248,230,.4);border-radius:999px;padding:6px 18px;align-self:flex-start}
+.nota{margin-top:64px;color:var(--niebla)}
+
+/* ---------- Caso ---------- */
+.caso .lead{margin-top:32px;color:#3A2A57}
+.fases{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:auto;border-top:3px solid var(--tinta)}
+.fase{padding:32px 32px 0 0;display:flex;flex-direction:column;gap:12px}
+.fase .st{font-size:24px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+.fase .st.ok{color:var(--tinta)}
+.fase p.d{color:#3A2A57}
+.fase.now .st{color:var(--tinta);background:var(--papel);align-self:flex-start;padding:4px 14px;border-radius:999px}
+.big{font-size:120px;font-weight:900;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+
+/* ---------- Índice ---------- */
+.idx{display:grid;grid-template-columns:520px 1fr;gap:96px;margin-top:auto;align-items:end}
+.marcador{display:flex;flex-direction:column;gap:14px}
+.marcador .band{align-self:flex-start;background:var(--sol);font-weight:900;font-size:32px;padding:6px 22px;border-radius:999px}
+.barras{display:flex;flex-direction:column;gap:26px}
+.fila{display:grid;grid-template-columns:240px 1fr 120px;align-items:center;gap:28px}
+.fila .nm{font-weight:800}
+.track{height:44px;border-radius:22px;background:var(--arena);position:relative;overflow:hidden}
+.fill{position:absolute;left:0;top:0;bottom:0;border-radius:22px;transform-origin:left center;transition:transform 1.2s var(--out);transition-delay:calc(var(--i) * 110ms + 250ms)}
+.slide:not(.active) .fill{transform:scaleX(0);transition:none}
+.ref{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--tinta);opacity:.25}
+.fila .v{text-align:right;font-weight:900;font-variant-numeric:tabular-nums}
+.fila.bajo .nm,.fila.bajo .v{color:var(--mango-d)}
+.c-C{background:var(--sol)}.c-L{background:var(--rosa)}.c-A{background:var(--menta)}.c-V{background:var(--mango)}.c-E{background:var(--lila)}
+.ejeb{display:grid;grid-template-columns:240px 1fr 120px;gap:28px}
+.ejeb div{position:relative;height:30px}
+.ejeb div span{position:absolute;transform:translateX(-50%);font-size:24px;color:var(--suave);font-variant-numeric:tabular-nums}
+
+/* ---------- Miradas (pesas) ---------- */
+.leyenda{display:flex;gap:48px;margin-top:40px;font-weight:700;font-size:28px}
+.leyenda span{display:inline-flex;align-items:center;gap:14px}
+.leyenda b{width:26px;height:26px;border-radius:50%;display:inline-block}
+.pesas{display:flex;flex-direction:column;gap:30px;margin-top:auto}
+.pesa{display:grid;grid-template-columns:260px 1000px 1fr;align-items:center;gap:40px}
+.pesa .nm{font-weight:800}
+.riel{height:52px;position:relative}
+.riel::before{content:"";position:absolute;left:0;right:0;top:25px;height:2px;background:rgba(255,248,230,.22)}
+.seg{position:absolute;top:22px;height:8px;border-radius:4px;background:var(--sol);opacity:.55;transform-origin:var(--o,right) center;transition:transform 1.1s var(--out) .6s}
+.pt{position:absolute;top:8px;width:36px;height:36px;margin-left:-18px;border-radius:50%}
+.pt.eq{background:var(--papel)}
+.pt.di{background:var(--sol);box-shadow:0 0 0 6px rgba(255,228,42,.25);transition:left 1.1s var(--out) .6s}
+.slide:not(.active) .pt.di{left:var(--from)!important;transition:none}
+.slide:not(.active) .seg{transform:scaleX(0);transition:none}
+.pesa .gap{font-weight:900;font-variant-numeric:tabular-nums}
+.pesa.fuerte .gap{color:var(--sol)}
+.pesa.fuerte .nm{color:var(--sol)}
+.ejem{display:grid;grid-template-columns:260px 1000px 1fr;gap:40px}
+.ejem div{position:relative;height:30px}
+.ejem div span{position:absolute;transform:translateX(-50%);font-size:24px;color:var(--niebla);font-variant-numeric:tabular-nums}
+.miradas .pie{margin-top:44px;display:flex;justify-content:space-between;gap:48px;color:var(--niebla)}
+
+/* ---------- Hechos ---------- */
+.hx{display:grid;grid-template-columns:1fr 560px;gap:96px;margin-top:auto;align-items:end}
+.tabla{display:flex;flex-direction:column}
+.tr{display:grid;grid-template-columns:1fr 210px 170px;font-size:30px;gap:24px;align-items:center;padding:20px 0;border-bottom:2px solid var(--linea)}
+.tr.th{white-space:nowrap;font-size:24px;font-weight:800;color:var(--suave);padding-top:0}
+.tr .eq,.tr .di{text-align:right;font-weight:900;font-variant-numeric:tabular-nums}
+.tr .di{color:var(--rosa-d)}
+.tr .hc{display:grid;grid-template-columns:96px 1fr;align-items:baseline}.tr .cod{font-size:24px;color:var(--suave);font-weight:700;margin-right:12px}
+.ladocaja{display:flex;flex-direction:column;gap:36px}
+.ladocaja > div{border-top:3px solid var(--tinta);padding-top:24px;display:flex;flex-direction:column;gap:12px}
+.ladocaja p.m{color:var(--suave)}
+
+/* ---------- Voces ---------- */
+.voces{display:grid;grid-template-columns:1.25fr 1fr;gap:96px;margin-top:auto;align-items:end}
+.quien{font-size:24px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--niebla);margin-bottom:24px}
+.cita{font-size:52px;line-height:1.25;font-weight:700;text-wrap:pretty}
+.cita .sol-t{color:var(--sol)}
+.equipo14{display:flex;flex-direction:column;gap:28px}
+.marcas{display:grid;grid-template-columns:repeat(7,1fr);gap:14px;max-width:560px}
+.marcas i{display:block;aspect-ratio:1;border-radius:50%;background:var(--niebla);transition:transform .5s var(--out),opacity .5s;transition-delay:calc(var(--i) * 45ms + 400ms)}
+.marcas i.neg{background:var(--mango)}
+.slide:not(.active) .marcas i{transform:scale(0);opacity:0;transition:none}
+.equipo14 p{color:var(--niebla)}
+
+.hall{display:grid;grid-template-columns:repeat(3,1fr);gap:64px;margin-top:auto}
+.hall > div{display:flex;flex-direction:column;gap:20px;border-top:3px solid rgba(255,248,230,.35);padding-top:32px}
+.hall .verbo{font-family:var(--script);font-size:64px;line-height:1.1;color:var(--sol)}
+.hall p{color:var(--niebla)}
+.hall .marcas{max-width:420px;gap:10px}
+
+/* ---------- Ruta ---------- */
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:64px;margin-top:auto}
+.tres > div{display:flex;flex-direction:column;gap:18px;border-top:3px solid var(--tinta);padding-top:32px}
+.tres .verbo{font-family:var(--script);font-size:72px;line-height:1;color:var(--rosa-d)}
+.tres p{color:var(--suave)}
+.tres .mide{font-size:24px;font-weight:800;color:var(--tinta);background:var(--arena);border-radius:12px;padding:12px 18px;align-self:flex-start}
+.esca{margin-top:64px;display:flex;align-items:center;gap:32px}
+.paises{display:flex;gap:10px}
+.paises i{width:22px;height:22px;border-radius:50%;border:2px solid var(--rey);display:block;transition:background .4s var(--out);transition-delay:calc(var(--i) * 80ms + 900ms)}
+.paises i.co,.slide.active .paises i{background:var(--rey)}
+.slide:not(.active) .paises i:not(.co){background:transparent;transition:none}
+
+/* ---------- Equipo ---------- */
+.gente{display:grid;grid-template-columns:repeat(5,1fr);gap:40px;margin-top:auto}
+.per{display:flex;flex-direction:column;gap:14px}
+.ini{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:40px;color:var(--tinta);margin-bottom:12px}
+.per h3{font-size:36px}
+.per p{font-size:26px;color:var(--suave)}
+.casa{margin-top:72px;color:var(--suave);font-weight:700}
+
+/* ---------- Cierre ---------- */
+.cierre{justify-content:space-between}
+.cierre .lead{color:#3A2A57;margin-top:36px}
+.cta{display:flex;gap:24px;align-items:center}
+.btn{font-size:32px;font-weight:900;background:var(--tinta);color:var(--papel);padding:24px 44px;border-radius:999px}
+.cierre .golpes{display:flex;gap:36px}
+.cierre .hit{width:120px;height:120px;font-size:52px;box-shadow:0 10px 30px rgba(23,10,51,.18)}
+.slide.active.cierre .hit{animation:golpe .6s var(--out) both,late 4.486s linear infinite;animation-delay:calc(var(--k) * 90ms),calc(var(--p) * 280.4ms + 1s)}
+
+/* Controles */
+.ui{position:fixed;right:20px;bottom:16px;display:flex;gap:8px;z-index:10;opacity:.0;transition:opacity .3s}
+body:hover .ui,.ui:focus-within{opacity:1}
+.ui button{font:800 14px/1 var(--body);background:rgba(255,248,230,.14);color:var(--papel);border:1px solid rgba(255,248,230,.3);border-radius:999px;padding:10px 14px;cursor:pointer}
+.ui button:hover{background:rgba(255,248,230,.28)}
+.progress{position:fixed;left:0;bottom:0;height:4px;background:var(--sol);transition:width .5s var(--out);z-index:10}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+aside.notes{display:none}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .slide:not(.active) .in{opacity:1;transform:none;filter:none}
+}
+</style>
+</head>
+<body>
+<div class="stage" id="stage" role="region" aria-roledescription="presentación" aria-label="Clave, pitch de la consultora">
+
+<!-- 1 · Portada -->
+<section class="slide rey cover" aria-label="Portada">
+  <div class="brand in" style="--i:0"><span class="word">Clave</span><span class="sm">Consultora de cultura e innovación</span></div>
+  <div>
+    <h1 class="in" style="--i:1">Que tu organización</h1>
+    <p class="script in" style="--i:2">entre en clave.</p>
+    <p class="lead in" style="--i:3">Medimos y afinamos la cultura de innovación, de la dirección a la operación.</p>
+  </div>
+  <div class="clave" aria-label="Patrón de la son clave 3-2: tres golpes de tensión y dos de resolución">
+    <div class="compas">
+      <div class="cells"><span class="head" aria-hidden="true"></span>
+        <div class="cell"><div class="hit C" style="--p:0">C</div></div><div class="cell"><i class="tk"></i></div><div class="cell"><i class="tk"></i></div>
+        <div class="cell"><div class="hit L" style="--p:3">L</div></div><div class="cell"><i class="tk"></i></div><div class="cell"><i class="tk"></i></div>
+        <div class="cell"><div class="hit A" style="--p:6">A</div></div><div class="cell"><i class="tk"></i></div>
+      </div>
+      <p class="sm">Tensión <span>· lo que impulsa</span></p>
+    </div>
+    <div class="compas">
+      <div class="cells"><span class="head" aria-hidden="true"></span>
+        <div class="cell"><i class="tk"></i></div><div class="cell"><i class="tk"></i></div>
+        <div class="cell"><div class="hit V" style="--p:10">V</div></div><div class="cell"><i class="tk"></i></div>
+        <div class="cell"><div class="hit E" style="--p:12">E</div></div><div class="cell"><i class="tk"></i></div><div class="cell"><i class="tk"></i></div><div class="cell"><i class="tk"></i></div>
+      </div>
+      <p class="sm">Resolución <span>· lo que resuelve</span></p>
+    </div>
+  </div>
+  <div class="foot"><span class="lab">Grupo 4 · Maestría en Gestión de la Innovación · Universidad Icesi</span><span class="pg">Diciembre 2026</span></div>
+  <aside class="notes">Cinco golpes que casi nadie oye ordenan a toda la orquesta. Si uno se cruza, todo se descuadra. Así leemos la innovación. Tecla C para escuchar la clave.</aside>
+</section>
+
+<!-- 2 · Creencias -->
+<section class="slide" aria-label="Lo que creemos" data-golpe="0" data-acto="Tensión · Por qué">
+  <h2 class="in" style="--i:0">Ningún solista salva a una orquesta descuadrada.</h2>
+  <div class="trio">
+    <div class="in" style="--i:2"><h3>Es de toda la organización.</h3><p>No de un líder ni de un área creativa.</p></div>
+    <div class="in" style="--i:3"><h3>Se mide, no se adivina.</h3><p>Conductas observables, no opiniones.</p></div>
+    <div class="in" style="--i:4"><h3>El promedio esconde brechas.</h3><p>Dirección frente a base, área frente a área.</p></div>
+  </div>
+  <aside class="notes">Tres creencias. La tercera es la que demuestra el caso: el promedio es bueno, la brecha está debajo.</aside>
+</section>
+
+<!-- 3 · Modelo -->
+<section class="slide noche" aria-label="El modelo" data-golpe="3" data-acto="Tensión · Qué">
+  <h2 class="in" style="--i:0">Cinco golpes, un mismo compás.</h2>
+  <div class="mod">
+    <div class="grupo"><p class="sm in" style="--i:1">Tensión · lo que impulsa</p>
+      <div class="pils">
+        <div class="pil in" style="--i:2"><div class="hit C" style="--p:0">C</div><h3>Conducción</h3><p>Rumbo y liderazgo</p></div>
+        <div class="pil in" style="--i:3"><div class="hit L" style="--p:3">L</div><h3>Lazos</h3><p>Confianza para arriesgar</p></div>
+        <div class="pil in" style="--i:4"><div class="hit A" style="--p:6">A</div><h3>Activos</h3><p>Talento, tiempo, dinero e IA</p></div>
+      </div>
+    </div>
+    <div class="grupo"><p class="sm in" style="--i:1">Resolución · lo que resuelve</p>
+      <div class="pils">
+        <div class="pil in" style="--i:5"><div class="hit V" style="--p:10">V</div><h3>Vía</h3><p>El camino de una idea</p></div>
+        <div class="pil in" style="--i:6"><div class="hit E" style="--p:12">E</div><h3>Efecto</h3><p>Lo que sienten clientes y negocio</p></div>
+      </div>
+    </div>
+  </div>
+  <p class="sm refs in" style="--i:7">45 conductas observables · 10 modelos de referencia homologados (MIT Sloan, McKinsey, IBM, HYPE, Rainforest y otros)</p>
+  <aside class="notes">Tres golpes de tensión plantean las condiciones; dos de resolución muestran camino y resultado. Estructura simétrica: 5 pilares × 3 factores × 3 indicadores.</aside>
+</section>
+
+<!-- 4 · Madurez -->
+<section class="slide" aria-label="Escala y madurez" data-golpe="3" data-acto="Tensión · Qué">
+  <h2 class="in" style="--i:0">Una escala sin «ni fu ni fa».</h2>
+  <div class="esc in" style="--i:1" aria-label="Escala de seis puntos sin punto medio">
+    <div class="b"><span class="n">1</span><span class="sm">Totalmente en desacuerdo</span></div>
+    <div class="b"><span class="n">2</span><span class="sm">En desacuerdo</span></div>
+    <div class="b"><span class="n">3</span><span class="sm">Ligeramente en desacuerdo</span></div>
+    <div class="ii"><span class="n">4</span><span class="sm">Ligeramente de acuerdo</span></div>
+    <div class="e"><span class="n">5</span><span class="sm">De acuerdo</span></div>
+    <div class="e"><span class="n">6</span><span class="sm">Totalmente de acuerdo</span></div>
+  </div>
+  <div class="esc-lab in" style="--i:2"><p class="sm">Barrera</p><p class="sm">Inclinación</p><p class="sm">Evidencia</p></div>
+  <div class="bandas" aria-label="Bandas de madurez del índice de 0 a 100">
+    <div class="b1" style="--i:0">Entrando</div><div class="b2" style="--i:1">Emergiendo</div><div class="b3" style="--i:2">Adaptando</div><div class="b4" style="--i:3">Transformando</div>
+  </div>
+  <div class="ejes sm" aria-hidden="true"><span style="left:0">0</span><span style="left:50%">50</span><span style="left:70%">70</span><span style="left:85%">85</span><span style="left:100%">100</span></div>
+  <div class="dos">
+    <div class="in" style="--i:4"><h3>Clave cruzada</h3><p>Más de 20 puntos entre pilares: orquesta descuadrada.</p></div>
+    <div class="in" style="--i:5"><h3>Lectura 360°</h3><p>Por área y nivel, nunca con menos de cinco personas.</p></div>
+  </div>
+  <aside class="notes">Seis puntos, sin punto medio: nadie se refugia en la neutralidad. Las bandas son exigentes: Transformando empieza en 85.</aside>
+</section>
+
+<!-- 5 · Oferta -->
+<section class="slide rey" aria-label="La oferta" data-golpe="6" data-acto="Tensión · Cómo">
+  <h2 class="in" style="--i:0">Del diagnóstico a la acción.</h2>
+  <div class="ruta4">
+    <div class="paso in" style="--i:1"><span class="dot"></span><h3>Escuchar</h3><p class="svc">Diagnóstico Clave</p><p class="d">Brechas priorizadas</p><span class="t">4 a 6 semanas</span></div>
+    <div class="paso in" style="--i:3"><span class="dot"></span><h3>Afinar</h3><p class="svc">Taller de afinación</p><p class="d">Un cambio medible</p><span class="t">2 a 4 horas</span></div>
+    <div class="paso in" style="--i:5"><span class="dot"></span><h3>Seguir</h3><p class="svc">Tablero de seguimiento</p><p class="d">La película, no la foto</p><span class="t">Cada trimestre</span></div>
+    <div class="paso in" style="--i:7"><span class="dot"></span><h3>Acompañar</h3><p class="svc">Acompañamiento en clave</p><p class="d">Un sistema instalado</p><span class="t">3 a 6 meses</span></div>
+  </div>
+  <p class="nota sm in" style="--i:8">Por separado o como recorrido completo. La primera conversación no tiene costo.</p>
+  <aside class="notes">Cuatro servicios encadenados. El caso que sigue ya recorrió Escuchar; Afinar es el siguiente paso.</aside>
+</section>
+
+<!-- 6 · Caso -->
+<section class="slide sol caso" aria-label="El caso" data-golpe="10" data-acto="Resolución · Qué veremos">
+  <h2 class="in" style="--i:0">Primer caso: el área de operaciones de una fintech.</h2>
+  <p class="lead in" style="--i:1">Un área de servicio que hace posible la venta.</p>
+  <div class="fases">
+    <div class="fase in" style="--i:2"><span class="st ok">Hecho</span><h3>Entender</h3><p class="d sm">Entrevista y estructura</p></div>
+    <div class="fase in" style="--i:3"><span class="st ok">Hecho</span><h3>Configurar</h3><p class="d sm">45 ítems a su medida</p></div>
+    <div class="fase in" style="--i:4"><span class="st ok">Hecho</span><h3>Aplicar</h3><p class="d sm"><b>93,8 %</b> de cobertura en cuatro días</p></div>
+    <div class="fase now in" style="--i:5"><span class="st">En curso</span><h3>Entregar</h3><p class="d sm">Informe, taller y tablero</p></div>
+  </div>
+  <aside class="notes">El modelo nació para la industria cultural y se adaptó a una fintech sin cambiar su estructura 5 × 3 × 3. Respondieron 15 de 16 personas elegibles.</aside>
+</section>
+
+<!-- 7 · Índice -->
+<section class="slide" aria-label="Índice Clave" data-golpe="10" data-acto="Resolución · Qué veremos">
+  <h2 class="in" style="--i:0">En Adaptando, con dos golpes atrasados.</h2>
+  <div class="idx">
+    <div class="marcador in" style="--i:1">
+      <span class="big" data-count="81.3">81,3</span>
+      <span class="band">Adaptando</span>
+      <p class="sm muted">Índice Clave · desfase 19,1, bajo el umbral de 20</p>
+    </div>
+    <div class="barras" role="img" aria-label="Puntaje por pilar: Conducción 84,1; Lazos 86,8; Activos 71,9; Vía 72,6; Efecto 91,0">
+      <div class="fila"><span class="nm">Conducción</span><div class="track"><span class="fill c-C" style="width:84.1%;--i:0"></span><span class="ref" style="left:70%"></span><span class="ref" style="left:85%"></span></div><span class="v">84,1</span></div>
+      <div class="fila"><span class="nm">Lazos</span><div class="track"><span class="fill c-L" style="width:86.8%;--i:1"></span><span class="ref" style="left:70%"></span><span class="ref" style="left:85%"></span></div><span class="v">86,8</span></div>
+      <div class="fila bajo"><span class="nm">Activos</span><div class="track"><span class="fill c-A" style="width:71.9%;--i:2"></span><span class="ref" style="left:70%"></span><span class="ref" style="left:85%"></span></div><span class="v">71,9</span></div>
+      <div class="fila bajo"><span class="nm">Vía</span><div class="track"><span class="fill c-V" style="width:72.6%;--i:3"></span><span class="ref" style="left:70%"></span><span class="ref" style="left:85%"></span></div><span class="v">72,6</span></div>
+      <div class="fila"><span class="nm">Efecto</span><div class="track"><span class="fill c-E" style="width:91%;--i:4"></span><span class="ref" style="left:70%"></span><span class="ref" style="left:85%"></span></div><span class="v">91,0</span></div>
+      <div class="ejeb" aria-hidden="true"><span></span><div><span style="left:70%">70</span><span style="left:85%">85</span></div><span></span></div>
+    </div>
+  </div>
+  <aside class="notes">Activos y Vía van atrasados: capacitación en IA, repositorio y criterios para seleccionar ideas. IC 95 % del índice: 75,0 a 86,8.</aside>
+</section>
+
+<!-- 8 · Lo que el promedio esconde -->
+<section class="slide noche" aria-label="Lo que el promedio esconde" data-golpe="10" data-acto="Resolución · Qué veremos">
+  <h2 class="in" style="--i:0">Lo que el promedio esconde.</h2>
+  <div class="hall">
+    <div class="in" style="--i:1"><span class="verbo">Dos miradas</span><h3>El liderazgo lee más bajo que su equipo.</h3><p>Sobre todo en rumbo y comunicación.</p></div>
+    <div class="in" style="--i:2"><span class="verbo">Cinco hechos</span><h3>El equipo afirma prácticas por confirmar.</h3><p>Sin ellas el índice no baja: 82,8.</p></div>
+    <div class="in" style="--i:3"><span class="verbo">Una idea</span><h3>Para el equipo, innovar es ser eficiente.</h3>
+      <div class="marcas" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i></div>
+      <p>14 de 14 definiciones.</p></div>
+  </div>
+  <aside class="notes">Tres hallazgos que un promedio global no muestra: la brecha vertical, la aquiescencia en ítems de hecho y una definición de innovación reducida a eficiencia y tiempos.</aside>
+</section>
+
+<!-- 9 · Ruta -->
+<section class="slide" aria-label="Lo que sigue" data-golpe="12" data-acto="Resolución · Qué haremos">
+  <h2 class="in" style="--i:0">Lo que sigue: aclarar, cerrar y medir.</h2>
+  <div class="tres">
+    <div class="in" style="--i:1"><span class="verbo">Aclarar</span><h3>Qué existe</h3><p>Licencias, política de IA y canal de ideas.</p></div>
+    <div class="in" style="--i:2"><span class="verbo">Cerrar</span><h3>Dos brechas</h3><p>Acceso a la IA y criterios para elegir ideas.</p></div>
+    <div class="in" style="--i:3"><span class="verbo">Medir</span><h3>El cambio</h3><p>Taller de propósito y segunda medición.</p><span class="mide">Antes y después</span></div>
+  </div>
+  <aside class="notes">Cada acción trae su indicador para demostrar el impacto con una medición antes y después.</aside>
+</section>
+
+<!-- 10 · Equipo -->
+<section class="slide" aria-label="El equipo" data-golpe="12" data-acto="Resolución · Qué haremos">
+  <h2 class="in" style="--i:0">Cinco miradas, un mismo compás.</h2>
+  <div class="gente">
+    <div class="per in" style="--i:1"><span class="ini c-C">JB</span><h3>Jose Bolaños</h3><p>Estrategia y experiencia</p></div>
+    <div class="per in" style="--i:2"><span class="ini c-L">KC</span><h3>Katherine Castro</h3><p>Cultura y personas</p></div>
+    <div class="per in" style="--i:3"><span class="ini c-A">ME</span><h3>Maria del Mar Espinel</h3><p>Análisis y negocio</p></div>
+    <div class="per in" style="--i:4"><span class="ini c-V">PG</span><h3>Paola Giraldo</h3><p>Modelo de negocio</p></div>
+    <div class="per in" style="--i:5"><span class="ini c-E">JM</span><h3>Jorge Mario Murillo</h3><p>Metodología y medición</p></div>
+  </div>
+  <p class="casa sm in" style="--i:6">Maestría en Gestión de la Innovación · Universidad Icesi · iNNLab</p>
+  <aside class="notes">Industria cultural, consumo masivo, banca y economía de experiencias.</aside>
+</section>
+
+<!-- 11 · Cierre -->
+<section class="slide sol cierre" aria-label="Cierre" data-golpe="12" data-acto="Resolución · Qué haremos">
+  <div>
+    <h1 class="in" style="--i:0">¿Tu organización suena en clave?</h1>
+    <p class="lead in" style="--i:1">30 minutos para entender tu reto.</p>
+  </div>
+  <div class="cta in" style="--i:2"><span class="btn">Agenda una conversación</span></div>
+  <div class="golpes" aria-hidden="true"><div class="hit C" style="--k:0;--p:0">C</div><div class="hit L" style="--k:1;--p:3">L</div><div class="hit A" style="--k:2;--p:6">A</div><div class="hit V" style="--k:3;--p:10">V</div><div class="hit E" style="--k:4;--p:12">E</div></div>
+  <aside class="notes">Cerrar volviendo a la clave: los cinco golpes laten juntos.</aside>
+</section>
+
+</div>
+
+<div class="ui" aria-label="Controles">
+  <button type="button" id="prev" aria-label="Diapositiva anterior">←</button>
+  <button type="button" id="audio" aria-pressed="false">Escuchar la clave</button>
+  <button type="button" id="full">Pantalla completa</button>
+  <button type="button" id="next" aria-label="Diapositiva siguiente">→</button>
+</div>
+<div class="progress" id="progress"></div>
+<p class="sr" aria-live="polite" id="live"></p>
+<audio id="clave" src="../../Modelo/V0/clave.wav" loop preload="none"></audio>
+
+<script>
+(()=>{
+  const stage=document.getElementById('stage');
+  const slides=[...stage.querySelectorAll('.slide')];
+  const total=slides.length;
+  const HITS=[0,3,6,10,12];
+  // Pie con tira de la clave: el golpe de cada acto se enciende
+  slides.forEach((s,k)=>{
+    if(!s.dataset.acto) return;
+    const g=+s.dataset.golpe;
+    let strip='';
+    for(let c=0;c<16;c++){
+      if(c===8) strip+='<i class="bar"></i>';
+      strip+=HITS.includes(c)?`<i class="g${c===g?' on':''}"></i>`:'<i></i>';
+    }
+    const f=document.createElement('div');
+    f.className='foot';f.setAttribute('aria-hidden','true');
+    f.innerHTML=`<span class="lab"><span class="strip">${strip}</span><span>${s.dataset.acto}</span></span><span class="pg">${String(k+1).padStart(2,'0')} / ${total}</span>`;
+    s.insertBefore(f,s.querySelector('aside'));
+  });
+  // Escala del escenario y ancho del cabezal de la portada
+  const fit=()=>{
+    const z=Math.min(innerWidth/1920,innerHeight/1080);
+    stage.style.transform=`translate(-50%,-50%) scale(${z})`;
+    document.querySelectorAll('.cells').forEach(c=>c.querySelector('.head').style.setProperty('--w',(c.clientWidth-3)+'px'));
+  };
+  addEventListener('resize',fit);fit();
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let i=0;
+  const count=(el)=>{
+    const to=parseFloat(el.dataset.count);
+    if(reduce){return}
+    const t0=performance.now(),d=1200;
+    const step=t=>{const p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,4);
+      el.textContent=(to*e).toFixed(1).replace('.',',');
+      if(p<1) requestAnimationFrame(step)};
+    requestAnimationFrame(step);
+  };
+  const go=(n)=>{
+    n=Math.max(0,Math.min(total-1,n));
+    slides.forEach((s,k)=>{s.classList.toggle('active',k===n);s.setAttribute('aria-hidden',k!==n)});
+    i=n;
+    document.getElementById('progress').style.width=((n+1)/total*100)+'%';
+    document.getElementById('live').textContent=`Diapositiva ${n+1} de ${total}: ${slides[n].getAttribute('aria-label')}`;
+    slides[n].querySelectorAll('[data-count]').forEach(count);
+    history.replaceState(null,'','#'+(n+1));
+  };
+  addEventListener('keydown',e=>{
+    if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(i+1)}
+    else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(i-1)}
+    else if(e.key==='Home') go(0);
+    else if(e.key==='End') go(total-1);
+    else if(e.key==='f') toggleFull();
+    else if(e.key==='c') toggleAudio();
+  });
+  stage.addEventListener('click',e=>{const x=e.clientX/innerWidth;go(x<.25?i-1:i+1)});
+  let sx=null;
+  addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+  addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));sx=null});
+  document.getElementById('prev').onclick=()=>go(i-1);
+  document.getElementById('next').onclick=()=>go(i+1);
+  const toggleFull=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()};
+  document.getElementById('full').onclick=toggleFull;
+  const au=document.getElementById('clave'),ab=document.getElementById('audio');
+  const toggleAudio=()=>{if(au.paused){au.play().catch(()=>{});ab.setAttribute('aria-pressed','true');ab.textContent='Pausar la clave'}else{au.pause();ab.setAttribute('aria-pressed','false');ab.textContent='Escuchar la clave'}};
+  ab.onclick=toggleAudio;
+  const h=parseInt(location.hash.slice(1),10);
+  go(Number.isFinite(h)?h-1:0);
+})();
+</script>
+</body>
+</html>
