@@ -553,7 +553,93 @@ p{font-size:28px}
 .bp-r i{display:block;height:16px;border-radius:2px;width:var(--w);transform-origin:left;transition:transform 1s var(--out) .5s}
 .slide:not(.active) .bp-r i{transform:scaleX(0);transition:none}
 
+
+/* ===== Registro suizo (referencia: serhiirohachov.com) ===== */
+:root{--hoja:#F2F2F0;--ink:#2E1466;--ink-2:#3A1F7A;--tinta:#170A33;--regla:#D4D3CE;--gris:#6E6E6A;--gris-o:#A6A5A0;--piedra:#BDB9AE}
+.slide{background:var(--hoja);padding-top:184px}
+.rey,.noche{background:var(--ink);color:#F2F2F0}
+.sol{background:var(--hoja);box-shadow:none}
+h2{text-transform:uppercase;font-size:76px;line-height:.98;letter-spacing:-.035em;font-weight:600;max-width:1450px}
+h1{text-transform:uppercase;font-size:112px;line-height:.95;letter-spacing:-.04em;font-weight:600}
+.cover h1{max-width:1300px}
+.lead{font-size:34px;line-height:1.4}
+.cover .brand{display:none}
+/* barra superior: el logo y el índice en todas las diapositivas */
+.top{position:absolute;left:144px;right:144px;top:56px;height:40px;display:flex;align-items:center;gap:40px;font-size:18px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--tinta);z-index:2}
+.rey .top,.noche .top{color:#F2F2F0}
+.tb-logo{display:flex;align-items:center;gap:16px;margin-right:auto}
+.tb-logo .word{font-size:40px;line-height:1;text-transform:none;letter-spacing:0;color:var(--tinta)}
+.rey .tb-logo .word,.noche .tb-logo .word{color:var(--sol)}
+.tb-dots{display:flex;gap:6px}
+.tb-dots i{width:9px;height:9px;border-radius:50%;display:block;opacity:.9}
+.tb-dots i.pulso{animation:dotp .38s cubic-bezier(.16,1,.3,1)}
+@keyframes dotp{from{transform:scale(1.9)}}
+.tb-nav{display:flex;gap:36px}
+.tb-nav span{opacity:.45;transition:opacity .3s}
+.tb-nav span.on{opacity:1;font-weight:650}
+.tb-clock{font-variant-numeric:tabular-nums;opacity:.6;min-width:260px;text-align:right}
+.tb-clock b{font-weight:650;opacity:1}
+/* pie */
+.foot{font-size:18px;letter-spacing:.06em;text-transform:uppercase}
+/* índice numerado */
+.ixs{display:flex;flex-direction:column;border-top:1px solid var(--regla)}
+.ix{display:grid;grid-template-columns:72px 56px 1fr 720px 270px;align-items:center;padding:22px 0;border-bottom:1px solid var(--regla)}
+.ix-n{font-size:18px;color:var(--gris);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.ix-sep{width:14px;height:44px;border-left:1px solid var(--regla);border-radius:50% 0 0 50%/50% 0 0 50%;transform:scaleX(-1)}
+.ix-h{font-size:46px;font-weight:600;letter-spacing:-.025em;line-height:1.05;font-family:var(--serif)}
+.ix-tag{display:flex;flex-direction:column;align-items:flex-end;gap:6px;text-align:right;padding-right:48px}
+.ix-tag b{font-size:18px;font-weight:650;letter-spacing:.06em;text-transform:uppercase}
+.ix-tag span{font-size:17px;letter-spacing:.06em;text-transform:uppercase;color:var(--gris)}
+.ix-ph{justify-self:end;width:150px;height:96px;display:grid;place-items:center;font-size:30px;font-weight:650;color:var(--tinta);background-size:cover;background-position:center}
+.ix-d{justify-self:end;display:flex;align-items:center;gap:12px;font-size:20px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.ix-d i{width:14px;height:14px;display:block}
+.ix-next .ix-h{color:var(--gris)}
+.ix.in{transition-delay:calc(var(--i,0) * 70ms + 120ms)}
+.casa{margin-top:36px;font-size:18px;letter-spacing:.06em;text-transform:uppercase;color:var(--gris)}
+/* cierre dividido */
+.slide.cierre{padding:0}
+.split{position:absolute;inset:0;display:grid;grid-template-columns:700px 1fr}
+.sp-a{background:var(--ink);color:#F2F2F0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:56px;position:relative}
+.sp-meta{position:absolute;top:64px;left:64px;right:64px;display:flex;justify-content:space-between;font-family:ui-monospace,Menlo,monospace;font-size:18px;letter-spacing:.12em;color:var(--gris-o)}
+.sp-a .qr{background:#F2F2F0;border-radius:0;padding:28px;box-shadow:none}
+.sp-a .golpes{gap:20px}
+.sp-a .hit{width:64px;height:64px;font-size:26px}
+.sp-b{background:var(--piedra);position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:120px 112px 96px}
+.sp-b h1{font-size:120px;text-transform:none;letter-spacing:-.04em;line-height:.98;max-width:980px}
+.sp-b .lead{color:#4E4C46;margin-top:28px;max-width:900px}
+.flecha{position:absolute;top:150px;right:112px;width:180px;height:180px}
+.datos{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px;margin-top:64px;padding-top:24px;border-top:1px solid rgba(23,23,23,.25)}
+.datos div{display:flex;flex-direction:column;gap:8px}
+.datos span{font-size:16px;letter-spacing:.08em;text-transform:uppercase;color:#5E5B53}
+.datos b,.datos a{font-size:24px;font-weight:500;color:var(--tinta);text-decoration:none}
+.cierre .top{left:844px}
+.cierre .tb-nav{display:none}
+.cierre .foot{display:none}
+.slide.active.cierre .hit{animation:golpe .6s var(--out) both;animation-delay:calc(var(--k) * 90ms)}
+.cover .clave{margin-top:24px}
+
+
+/* ===== Equipo: cinco golpes, cinco retratos ===== */
+.crew{display:flex;gap:12px;height:600px}
+.cr{position:relative;flex:1 1 0;min-width:0;margin:0;overflow:hidden;background:var(--ink);transition:flex-grow .9s cubic-bezier(.65,0,.2,1)}
+.cr.on{flex-grow:4.2}
+.cr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter:grayscale(1) contrast(1.05) brightness(.82);transform:scale(1.06);transition:filter .9s ease,transform 1.6s cubic-bezier(.16,1,.3,1)}
+.cr.on img{filter:none;transform:scale(1)}
+.cr::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(46,20,102,0) 45%,rgba(46,20,102,.82) 100%);pointer-events:none}
+.cr-n{position:absolute;top:22px;left:24px;z-index:1;font-size:18px;letter-spacing:.08em;color:#F2F2F0;font-variant-numeric:tabular-nums}
+.cr-p{position:absolute;top:16px;right:18px;z-index:1;width:44px!important;height:44px!important;font-size:20px!important;box-shadow:none!important}
+.cr-v{position:absolute;left:24px;bottom:28px;z-index:1;writing-mode:vertical-rl;transform:rotate(180deg);font-size:22px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#F2F2F0;white-space:nowrap;transition:opacity .4s}
+.cr.on .cr-v{opacity:0;transition:opacity .15s}
+.cr-c{position:absolute;left:44px;right:36px;bottom:32px;z-index:1;display:flex;flex-direction:column;gap:8px;color:#F2F2F0;opacity:0;transform:translateY(16px);transition:opacity .5s ease .25s,transform .7s cubic-bezier(.16,1,.3,1) .25s}
+.cr.on .cr-c{opacity:1;transform:none}
+.cr-r{font-size:18px;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.cr-nm{font-family:var(--serif);font-size:52px;font-weight:600;letter-spacing:-.03em;line-height:1}
+.cr-x{font-size:22px;line-height:1.4;max-width:560px;opacity:.9}
+.crew .cr{opacity:1}
+.slide:not(.active) .cr.on{flex-grow:1}
+
 @media (prefers-reduced-motion:reduce){
+  .cr.on{flex-grow:1}.cr img{filter:none}.cr-c{opacity:1;transform:none}.cr-v{opacity:0}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .slide:not(.active) .in{opacity:1;transform:none;filter:none}
 }
@@ -593,28 +679,42 @@ p{font-size:28px}
 </section>
 
 <!-- 2 · Equipo -->
-<section class="slide" aria-label="El equipo" data-golpe="0" data-acto="Tensión · Por qué">
-  <h2 class="in" style="--i:0">Cinco miradas, un mismo compás.</h2>
-  <div class="gente">
-    <div class="per in" style="--i:1"><span class="ini c-C">JB</span><h3>Jose Bolaños</h3><p>Estrategia y experiencia</p></div>
-    <div class="per in" style="--i:2"><span class="ini c-L">KC</span><h3>Katherine Castro</h3><p>Cultura y personas</p></div>
-    <div class="per in" style="--i:3"><span class="ini c-A">ME</span><h3>Maria del Mar Espinel</h3><p>Análisis y negocio</p></div>
-    <div class="per in" style="--i:4"><span class="ini c-V">PG</span><h3>Paola Giraldo</h3><p>Modelo de negocio</p></div>
-    <div class="per in" style="--i:5"><span class="ini c-E">JM</span><h3>Jorge Mario Murillo</h3><p>Metodología y medición</p></div>
+<section class="slide" aria-label="Tu equipo consultor" data-golpe="0" data-acto="Tensión · Por qué">
+  <h2 class="in" style="--i:0">Tu equipo consultor.</h2>
+  <div class="crew in" style="--i:1" aria-label="Equipo consultor: cinco integrantes, uno por pilar">
+    <figure class="cr on" data-k="0" style="--i:1">
+      <img src="equipo/jose.webp" alt="Jose Bolaños" width="900" height="900" loading="eager">
+      <span class="cr-n">01</span><span class="cr-p hit C" style="--p:0">C</span>
+      <span class="cr-v">Jose Bolaños</span>
+      <figcaption class="cr-c"><span class="cr-r">Estrategia y experiencia · Conducción</span><b class="cr-nm">Jose Bolaños</b><span class="cr-x">Del backstage de la industria cultural a la estrategia en consumo masivo.</span></figcaption>
+    </figure>
+    <figure class="cr" data-k="1" style="--i:2">
+      <img src="equipo/pao.webp" alt="Paola Giraldo" width="900" height="900" loading="eager">
+      <span class="cr-n">02</span><span class="cr-p hit L" style="--p:3">L</span>
+      <span class="cr-v">Paola Giraldo</span>
+      <figcaption class="cr-c"><span class="cr-r">Modelo de negocio · Lazos</span><b class="cr-nm">Paola Giraldo</b><span class="cr-x">Industria cultural y servicios financieros.</span></figcaption>
+    </figure>
+    <figure class="cr" data-k="2" style="--i:3">
+      <img src="equipo/jorge.webp" alt="Jorge Mario Murillo" width="900" height="900" loading="eager">
+      <span class="cr-n">03</span><span class="cr-p hit A" style="--p:6">A</span>
+      <span class="cr-v">Jorge Mario Murillo</span>
+      <figcaption class="cr-c"><span class="cr-r">Metodología y medición · Activos</span><b class="cr-nm">Jorge Mario Murillo</b><span class="cr-x">Economía de experiencias y diseño de instrumentos.</span></figcaption>
+    </figure>
+    <figure class="cr" data-k="3" style="--i:4">
+      <img src="equipo/kathe.webp" alt="Katherine Castro" width="900" height="900" loading="eager">
+      <span class="cr-n">04</span><span class="cr-p hit V" style="--p:10">V</span>
+      <span class="cr-v">Katherine Castro</span>
+      <figcaption class="cr-c"><span class="cr-r">Cultura y personas · Vía</span><b class="cr-nm">Katherine Castro</b><span class="cr-x">Innovación y engagement en consumo masivo y emprendimiento.</span></figcaption>
+    </figure>
+    <figure class="cr" data-k="4" style="--i:5">
+      <img src="equipo/mar.webp" alt="Maria del Mar Espinel" width="900" height="900" loading="eager">
+      <span class="cr-n">05</span><span class="cr-p hit E" style="--p:12">E</span>
+      <span class="cr-v">Maria del Mar Espinel</span>
+      <figcaption class="cr-c"><span class="cr-r">Análisis y negocio · Efecto</span><b class="cr-nm">Maria del Mar Espinel</b><span class="cr-x">Banca y finanzas abiertas, con foco en datos y producto.</span></figcaption>
+    </figure>
   </div>
   <p class="casa sm in" style="--i:6">Maestría en Gestión de la Innovación · Universidad Icesi · iNNLab</p>
-  <aside class="notes">0:30 · Quiénes somos: cinco perfiles de la industria cultural, el consumo masivo, la banca y la economía de experiencias. Cada inicial lleva el color de un pilar.</aside>
-</section>
-
-<!-- 3 · Creencias -->
-<section class="slide" aria-label="Lo que creemos" data-golpe="0" data-acto="Tensión · Por qué">
-  <h2 class="in" style="--i:0">Ningún solista salva a una orquesta descuadrada.</h2>
-  <div class="trio">
-    <div class="in" style="--i:2"><h3>Es de toda la organización.</h3><p>No de un líder ni de un área creativa.</p></div>
-    <div class="in" style="--i:3"><h3>Se mide, no se adivina.</h3><p>Conductas observables, no opiniones.</p></div>
-    <div class="in" style="--i:4"><h3>El promedio esconde brechas.</h3><p>Dirección frente a base, área frente a área.</p></div>
-  </div>
-  <aside class="notes">0:25 · Tres creencias. La tercera es la que demuestra el caso: el promedio es bueno, la brecha está debajo.</aside>
+  <aside class="notes">0:30 · Tu equipo consultor: cinco perfiles de la industria cultural, el consumo masivo, la banca y la economía de experiencias. Cada integrante es un golpe de la clave y lleva el color de su pilar; el retrato activo avanza con el compás.</aside>
 </section>
 
 <!-- 4 · Modelo -->
@@ -677,15 +777,15 @@ p{font-size:28px}
 </section>
 
 <!-- 7 · Paquetes -->
-<section class="slide rey" aria-label="Paquetes" data-golpe="6" data-acto="Tensión · Cómo">
+<section class="slide" aria-label="Paquetes" data-golpe="6" data-acto="Tensión · Cómo">
   <h2 class="in" style="--i:0">Cuatro paquetes, un solo punto de partida.</h2>
-  <div class="esc4">
-    <div class="pq in" style="--i:1;--h:0"><span class="hit C">1</span><h3>Enciende</h3><p class="pr">Sepa dónde está y pruebe el primer cambio.</p><p class="suma">Diagnóstico, hoja de ruta de 90 días y primer taller</p><span class="t2">6 semanas</span></div>
-    <div class="pq in" style="--i:2;--h:1"><span class="hit L">2</span><h3>Potencia</h3><p class="pr">Fortalezca a líderes y equipos.</p><p class="suma">+ tres talleres y mentorías para líderes</p><span class="t2">8 semanas</span></div>
-    <div class="pq in" style="--i:3;--h:2"><span class="hit A">3</span><h3>Acelera</h3><p class="pr">Aplique en dos proyectos reales.</p><p class="suma">+ ideación, prototipo y prueba con usuarios</p><span class="t2">10 semanas</span></div>
-    <div class="pq in" style="--i:4;--h:3"><span class="hit V">4</span><h3>Evoluciona</h3><p class="pr">Deje instalado su sistema.</p><p class="suma">+ comité, fondo semilla y tablero propio</p><span class="t2">16 semanas</span></div>
+  <div class="ixs">
+    <div class="ix in" style="--i:1"><span class="ix-n">01</span><span class="ix-sep" aria-hidden="true"></span><h3 class="ix-h">Enciende</h3><span class="ix-tag"><b>Sepa dónde está y pruebe el primer cambio</b><span>Diagnóstico · hoja de ruta de 90 días · primer taller</span></span><span class="ix-d"><i class="c-C"></i>6 semanas</span></div>
+    <div class="ix in" style="--i:2"><span class="ix-n">02</span><span class="ix-sep" aria-hidden="true"></span><h3 class="ix-h">Potencia</h3><span class="ix-tag"><b>Fortalezca a líderes y equipos</b><span>+ tres talleres · mentorías para líderes</span></span><span class="ix-d"><i class="c-L"></i>8 semanas</span></div>
+    <div class="ix in" style="--i:3"><span class="ix-n">03</span><span class="ix-sep" aria-hidden="true"></span><h3 class="ix-h">Acelera</h3><span class="ix-tag"><b>Aplique en dos proyectos reales</b><span>+ ideación · prototipo · prueba con usuarios</span></span><span class="ix-d"><i class="c-A"></i>10 semanas</span></div>
+    <div class="ix in" style="--i:4"><span class="ix-n">04</span><span class="ix-sep" aria-hidden="true"></span><h3 class="ix-h">Evoluciona</h3><span class="ix-tag"><b>Deje instalado su sistema</b><span>+ comité · fondo semilla · tablero propio</span></span><span class="ix-d"><i class="c-V"></i>16 semanas</span></div>
   </div>
-  <p class="nota sm in" style="--i:5">Cada escalón suma acompañamiento sobre el anterior. Quien empieza con Enciende y sube de paquete paga solo la diferencia.</p>
+  <p class="casa sm in" style="--i:5">Cada escalón suma acompañamiento sobre el anterior. Quien empieza con Enciende y sube de paquete paga solo la diferencia.</p>
   <aside class="notes">0:40 · Enciende es la línea base de todo: entrevistas, encuesta de 45 preguntas, informe con la brecha entre dirección y base, hoja de ruta y un primer taller medido antes y después. Cada escalón suma acompañamiento. Potencia tiene una meta de +10 puntos en los factores trabajados.</aside>
 </section>
 
@@ -738,14 +838,15 @@ p{font-size:28px}
 </section>
 
 <!-- 10 · Clientes -->
-<section class="slide" aria-label="Quiénes confían en nosotros" data-golpe="10" data-acto="Resolución · Qué veremos">
+<section class="slide" aria-label="Quiénes han confiado en nosotros" data-golpe="10" data-acto="Resolución · Qué veremos">
   <h2 class="in" style="--i:0">Quiénes han confiado en nosotros.</h2>
-  <div class="logos">
-    <div class="lg in" style="--i:1"><span class="lg-k">Primer cliente</span><h3>Fintech de financiación de celulares</h3><p>Área de operaciones · Colombia</p><span class="lg-t">Diagnóstico en curso</span></div>
-    <div class="lg in" style="--i:2"><span class="lg-k">Respaldo académico</span><h3>Universidad Icesi</h3><p>Maestría en Gestión de la Innovación · iNNLab</p><span class="lg-t">Modelo validado en clase</span></div>
-    <div class="lg vacio in" style="--i:3"><span class="lg-k">Próximo caso</span><h3>Su organización</h3><p>Primera conversación sin costo</p></div>
+  <div class="ixs">
+    <div class="ix in" style="--i:1"><span class="ix-n">01</span><span class="ix-sep" aria-hidden="true"></span><h3 class="ix-h">Fundación Delirio</h3><span class="ix-tag"><b>Cliente piloto</b><span>Industria cultural · Cali</span></span><span class="ix-d"><i class="c-C"></i>Con ellos nació el modelo</span></div>
+    <div class="ix in" style="--i:2"><span class="ix-n">02</span><span class="ix-sep" aria-hidden="true"></span><h3 class="ix-h">Fintech de financiación de celulares</h3><span class="ix-tag"><b>Primer caso aplicado</b><span>Área de operaciones · Colombia</span></span><span class="ix-d"><i class="c-A"></i>Diagnóstico en curso</span></div>
+    <div class="ix in" style="--i:3"><span class="ix-n">03</span><span class="ix-sep" aria-hidden="true"></span><h3 class="ix-h">Universidad Icesi</h3><span class="ix-tag"><b>Respaldo académico</b><span>Maestría en Gestión de la Innovación · iNNLab</span></span><span class="ix-d"><i class="c-E"></i>Modelo validado en clase</span></div>
+    <div class="ix ix-next in" style="--i:4"><span class="ix-n">04</span><span class="ix-sep" aria-hidden="true"></span><h3 class="ix-h">Su organización</h3><span class="ix-tag"><b>Próximo caso</b><span>Primera conversación sin costo</span></span><span class="ix-d"><i class="c-V"></i>Agende una conversación</span></div>
   </div>
-  <aside class="notes">0:20 · Quiénes han confiado en nosotros. Agregar aquí logos de clientes solo con su autorización.</aside>
+  <aside class="notes">0:25 · Fundación Delirio fue el cliente piloto: con ellos nació el modelo y su metáfora de la clave. Después lo aplicamos en el área de operaciones de una fintech, con el respaldo académico de la Universidad Icesi.</aside>
 </section>
 
 <!-- 11 · Caso -->
@@ -824,24 +925,33 @@ p{font-size:28px}
 </section>
 
 <!-- 14 · Cierre -->
-<section class="slide sol cierre" aria-label="Cierre" data-golpe="12" data-acto="Resolución · Qué entregamos">
-  <div>
-    <h1 class="in" style="--i:0">¿Tu organización suena en clave?</h1>
-    <p class="lead in" style="--i:1">Conozca el modelo, el portafolio y el cotizador en nuestro sitio. La primera conversación no tiene costo.</p>
+<section class="slide cierre" aria-label="Cierre" data-golpe="12" data-acto="Resolución · Qué entregamos">
+  <div class="split">
+    <div class="sp-a">
+      <div class="sp-meta"><span>QR · PORTAFOLIO</span><span>ESCANEE</span></div>
+      <a class="qr" href="../" target="_blank" rel="noopener"><svg class="qr-svg" viewBox="0 0 33 33" width="280" height="280" role="img" aria-label="Código QR que abre https://josebdiaz.github.io/innovation-model/Consultora/" shape-rendering="crispEdges"><path fill="#170A33" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM9 0h1v1h-1zM10 0h1v1h-1zM11 0h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM16 0h1v1h-1zM17 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM23 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM29 0h1v1h-1zM30 0h1v1h-1zM31 0h1v1h-1zM32 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM11 1h1v1h-1zM13 1h1v1h-1zM14 1h1v1h-1zM15 1h1v1h-1zM16 1h1v1h-1zM17 1h1v1h-1zM22 1h1v1h-1zM24 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM12 2h1v1h-1zM13 2h1v1h-1zM15 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM23 2h1v1h-1zM24 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM14 3h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM29 3h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM13 4h1v1h-1zM15 4h1v1h-1zM17 4h1v1h-1zM19 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM23 4h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM21 5h1v1h-1zM22 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM15 7h1v1h-1zM18 7h1v1h-1zM20 7h1v1h-1zM21 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM27 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM11 9h1v1h-1zM12 9h1v1h-1zM16 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM23 9h1v1h-1zM26 9h1v1h-1zM27 9h1v1h-1zM29 9h1v1h-1zM30 9h1v1h-1zM32 9h1v1h-1zM0 10h1v1h-1zM1 10h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM25 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM0 11h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM14 11h1v1h-1zM16 11h1v1h-1zM18 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM25 11h1v1h-1zM28 11h1v1h-1zM29 11h1v1h-1zM30 11h1v1h-1zM32 11h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM12 12h1v1h-1zM17 12h1v1h-1zM19 12h1v1h-1zM20 12h1v1h-1zM22 12h1v1h-1zM24 12h1v1h-1zM25 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM29 12h1v1h-1zM31 12h1v1h-1zM0 13h1v1h-1zM1 13h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM23 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM30 13h1v1h-1zM31 13h1v1h-1zM32 13h1v1h-1zM0 14h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM3 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM9 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM21 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM29 14h1v1h-1zM30 14h1v1h-1zM31 14h1v1h-1zM0 15h1v1h-1zM2 15h1v1h-1zM3 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM10 15h1v1h-1zM13 15h1v1h-1zM16 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM28 15h1v1h-1zM29 15h1v1h-1zM30 15h1v1h-1zM0 16h1v1h-1zM3 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM14 16h1v1h-1zM17 16h1v1h-1zM19 16h1v1h-1zM22 16h1v1h-1zM24 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM28 16h1v1h-1zM29 16h1v1h-1zM32 16h1v1h-1zM0 17h1v1h-1zM1 17h1v1h-1zM2 17h1v1h-1zM4 17h1v1h-1zM5 17h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM11 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM23 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM29 17h1v1h-1zM30 17h1v1h-1zM31 17h1v1h-1zM32 17h1v1h-1zM6 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM22 18h1v1h-1zM25 18h1v1h-1zM26 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM30 18h1v1h-1zM31 18h1v1h-1zM0 19h1v1h-1zM4 19h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM14 19h1v1h-1zM16 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM21 19h1v1h-1zM22 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM25 19h1v1h-1zM27 19h1v1h-1zM28 19h1v1h-1zM29 19h1v1h-1zM30 19h1v1h-1zM31 19h1v1h-1zM32 19h1v1h-1zM0 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM12 20h1v1h-1zM14 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM22 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM27 20h1v1h-1zM28 20h1v1h-1zM29 20h1v1h-1zM31 20h1v1h-1zM32 20h1v1h-1zM0 21h1v1h-1zM2 21h1v1h-1zM3 21h1v1h-1zM4 21h1v1h-1zM5 21h1v1h-1zM7 21h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM15 21h1v1h-1zM18 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM21 21h1v1h-1zM23 21h1v1h-1zM26 21h1v1h-1zM29 21h1v1h-1zM30 21h1v1h-1zM32 21h1v1h-1zM0 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM9 22h1v1h-1zM14 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM20 22h1v1h-1zM21 22h1v1h-1zM24 22h1v1h-1zM26 22h1v1h-1zM28 22h1v1h-1zM30 22h1v1h-1zM31 22h1v1h-1zM0 23h1v1h-1zM2 23h1v1h-1zM5 23h1v1h-1zM7 23h1v1h-1zM9 23h1v1h-1zM13 23h1v1h-1zM15 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM26 23h1v1h-1zM28 23h1v1h-1zM29 23h1v1h-1zM30 23h1v1h-1zM0 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM7 24h1v1h-1zM8 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM15 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM22 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM32 24h1v1h-1zM8 25h1v1h-1zM11 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1zM18 25h1v1h-1zM19 25h1v1h-1zM20 25h1v1h-1zM22 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM32 25h1v1h-1zM0 26h1v1h-1zM1 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM10 26h1v1h-1zM11 26h1v1h-1zM12 26h1v1h-1zM13 26h1v1h-1zM15 26h1v1h-1zM16 26h1v1h-1zM17 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h1v1h-1zM31 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM9 27h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM14 27h1v1h-1zM15 27h1v1h-1zM19 27h1v1h-1zM20 27h1v1h-1zM21 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM29 27h1v1h-1zM30 27h1v1h-1zM32 27h1v1h-1zM0 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM9 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM18 28h1v1h-1zM19 28h1v1h-1zM20 28h1v1h-1zM22 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM31 28h1v1h-1zM32 28h1v1h-1zM0 29h1v1h-1zM2 29h1v1h-1zM3 29h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM8 29h1v1h-1zM9 29h1v1h-1zM10 29h1v1h-1zM11 29h1v1h-1zM12 29h1v1h-1zM13 29h1v1h-1zM14 29h1v1h-1zM15 29h1v1h-1zM16 29h1v1h-1zM17 29h1v1h-1zM18 29h1v1h-1zM19 29h1v1h-1zM20 29h1v1h-1zM22 29h1v1h-1zM23 29h1v1h-1zM25 29h1v1h-1zM28 29h1v1h-1zM31 29h1v1h-1zM32 29h1v1h-1zM0 30h1v1h-1zM2 30h1v1h-1zM3 30h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM8 30h1v1h-1zM9 30h1v1h-1zM11 30h1v1h-1zM12 30h1v1h-1zM14 30h1v1h-1zM17 30h1v1h-1zM20 30h1v1h-1zM23 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM29 30h1v1h-1zM30 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM9 31h1v1h-1zM12 31h1v1h-1zM16 31h1v1h-1zM18 31h1v1h-1zM19 31h1v1h-1zM21 31h1v1h-1zM25 31h1v1h-1zM26 31h1v1h-1zM28 31h1v1h-1zM29 31h1v1h-1zM30 31h1v1h-1zM0 32h1v1h-1zM1 32h1v1h-1zM2 32h1v1h-1zM3 32h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM8 32h1v1h-1zM9 32h1v1h-1zM12 32h1v1h-1zM13 32h1v1h-1zM14 32h1v1h-1zM17 32h1v1h-1zM23 32h1v1h-1zM24 32h1v1h-1zM25 32h1v1h-1zM26 32h1v1h-1zM27 32h1v1h-1zM31 32h1v1h-1z"/></svg></a>
+      <div class="golpes" aria-hidden="true"><div class="hit C" style="--k:0;--p:0">C</div><div class="hit L" style="--k:1;--p:3">L</div><div class="hit A" style="--k:2;--p:6">A</div><div class="hit V" style="--k:3;--p:10">V</div><div class="hit E" style="--k:4;--p:12">E</div></div>
+    </div>
+    <div class="sp-b">
+      <svg class="flecha" viewBox="0 0 120 120" aria-hidden="true"><path d="M8 112 L112 8 M40 8 H112 V80" fill="none" stroke="#170A33" stroke-width="3"/></svg>
+      <h1 class="in" style="--i:0">¿Tu organización suena en clave?</h1>
+      <p class="lead in" style="--i:1">Cuéntenos su reto. En 30 minutos le decimos por dónde empezaríamos.</p>
+      <div class="datos in" style="--i:2">
+        <div><span>Sitio</span><a href="../" target="_blank" rel="noopener">josebdiaz.github.io/innovation-model/Consultora</a></div>
+        <div><span>Equipo</span><b>Grupo 4 · MGInn Icesi</b></div>
+        <div><span>Ubicación</span><b>Cali, Colombia</b></div>
+        <div><span>Primera conversación</span><b>Sin costo</b></div>
+      </div>
+    </div>
   </div>
-  <div class="cta in" style="--i:2">
-    <a class="qr" href="../" target="_blank" rel="noopener"><svg class="qr-svg" viewBox="0 0 33 33" width="280" height="280" role="img" aria-label="Código QR que abre https://josebdiaz.github.io/innovation-model/Consultora/" shape-rendering="crispEdges"><path fill="#121029" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM9 0h1v1h-1zM10 0h1v1h-1zM11 0h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM16 0h1v1h-1zM17 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM23 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM29 0h1v1h-1zM30 0h1v1h-1zM31 0h1v1h-1zM32 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM11 1h1v1h-1zM13 1h1v1h-1zM14 1h1v1h-1zM15 1h1v1h-1zM16 1h1v1h-1zM17 1h1v1h-1zM22 1h1v1h-1zM24 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM12 2h1v1h-1zM13 2h1v1h-1zM15 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM23 2h1v1h-1zM24 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM14 3h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM29 3h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM13 4h1v1h-1zM15 4h1v1h-1zM17 4h1v1h-1zM19 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM23 4h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM21 5h1v1h-1zM22 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM15 7h1v1h-1zM18 7h1v1h-1zM20 7h1v1h-1zM21 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM27 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM11 9h1v1h-1zM12 9h1v1h-1zM16 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM23 9h1v1h-1zM26 9h1v1h-1zM27 9h1v1h-1zM29 9h1v1h-1zM30 9h1v1h-1zM32 9h1v1h-1zM0 10h1v1h-1zM1 10h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM25 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM0 11h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM14 11h1v1h-1zM16 11h1v1h-1zM18 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM25 11h1v1h-1zM28 11h1v1h-1zM29 11h1v1h-1zM30 11h1v1h-1zM32 11h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM12 12h1v1h-1zM17 12h1v1h-1zM19 12h1v1h-1zM20 12h1v1h-1zM22 12h1v1h-1zM24 12h1v1h-1zM25 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM29 12h1v1h-1zM31 12h1v1h-1zM0 13h1v1h-1zM1 13h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM23 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM30 13h1v1h-1zM31 13h1v1h-1zM32 13h1v1h-1zM0 14h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM3 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM9 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM21 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM29 14h1v1h-1zM30 14h1v1h-1zM31 14h1v1h-1zM0 15h1v1h-1zM2 15h1v1h-1zM3 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM10 15h1v1h-1zM13 15h1v1h-1zM16 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM28 15h1v1h-1zM29 15h1v1h-1zM30 15h1v1h-1zM0 16h1v1h-1zM3 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM14 16h1v1h-1zM17 16h1v1h-1zM19 16h1v1h-1zM22 16h1v1h-1zM24 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM28 16h1v1h-1zM29 16h1v1h-1zM32 16h1v1h-1zM0 17h1v1h-1zM1 17h1v1h-1zM2 17h1v1h-1zM4 17h1v1h-1zM5 17h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM11 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM23 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM29 17h1v1h-1zM30 17h1v1h-1zM31 17h1v1h-1zM32 17h1v1h-1zM6 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM22 18h1v1h-1zM25 18h1v1h-1zM26 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM30 18h1v1h-1zM31 18h1v1h-1zM0 19h1v1h-1zM4 19h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM14 19h1v1h-1zM16 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM21 19h1v1h-1zM22 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM25 19h1v1h-1zM27 19h1v1h-1zM28 19h1v1h-1zM29 19h1v1h-1zM30 19h1v1h-1zM31 19h1v1h-1zM32 19h1v1h-1zM0 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM12 20h1v1h-1zM14 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM22 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM27 20h1v1h-1zM28 20h1v1h-1zM29 20h1v1h-1zM31 20h1v1h-1zM32 20h1v1h-1zM0 21h1v1h-1zM2 21h1v1h-1zM3 21h1v1h-1zM4 21h1v1h-1zM5 21h1v1h-1zM7 21h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM15 21h1v1h-1zM18 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM21 21h1v1h-1zM23 21h1v1h-1zM26 21h1v1h-1zM29 21h1v1h-1zM30 21h1v1h-1zM32 21h1v1h-1zM0 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM9 22h1v1h-1zM14 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM20 22h1v1h-1zM21 22h1v1h-1zM24 22h1v1h-1zM26 22h1v1h-1zM28 22h1v1h-1zM30 22h1v1h-1zM31 22h1v1h-1zM0 23h1v1h-1zM2 23h1v1h-1zM5 23h1v1h-1zM7 23h1v1h-1zM9 23h1v1h-1zM13 23h1v1h-1zM15 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM26 23h1v1h-1zM28 23h1v1h-1zM29 23h1v1h-1zM30 23h1v1h-1zM0 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM7 24h1v1h-1zM8 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM15 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM22 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM32 24h1v1h-1zM8 25h1v1h-1zM11 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1zM18 25h1v1h-1zM19 25h1v1h-1zM20 25h1v1h-1zM22 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM32 25h1v1h-1zM0 26h1v1h-1zM1 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM10 26h1v1h-1zM11 26h1v1h-1zM12 26h1v1h-1zM13 26h1v1h-1zM15 26h1v1h-1zM16 26h1v1h-1zM17 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h1v1h-1zM31 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM9 27h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM14 27h1v1h-1zM15 27h1v1h-1zM19 27h1v1h-1zM20 27h1v1h-1zM21 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM29 27h1v1h-1zM30 27h1v1h-1zM32 27h1v1h-1zM0 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM9 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM18 28h1v1h-1zM19 28h1v1h-1zM20 28h1v1h-1zM22 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM31 28h1v1h-1zM32 28h1v1h-1zM0 29h1v1h-1zM2 29h1v1h-1zM3 29h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM8 29h1v1h-1zM9 29h1v1h-1zM10 29h1v1h-1zM11 29h1v1h-1zM12 29h1v1h-1zM13 29h1v1h-1zM14 29h1v1h-1zM15 29h1v1h-1zM16 29h1v1h-1zM17 29h1v1h-1zM18 29h1v1h-1zM19 29h1v1h-1zM20 29h1v1h-1zM22 29h1v1h-1zM23 29h1v1h-1zM25 29h1v1h-1zM28 29h1v1h-1zM31 29h1v1h-1zM32 29h1v1h-1zM0 30h1v1h-1zM2 30h1v1h-1zM3 30h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM8 30h1v1h-1zM9 30h1v1h-1zM11 30h1v1h-1zM12 30h1v1h-1zM14 30h1v1h-1zM17 30h1v1h-1zM20 30h1v1h-1zM23 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM29 30h1v1h-1zM30 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM9 31h1v1h-1zM12 31h1v1h-1zM16 31h1v1h-1zM18 31h1v1h-1zM19 31h1v1h-1zM21 31h1v1h-1zM25 31h1v1h-1zM26 31h1v1h-1zM28 31h1v1h-1zM29 31h1v1h-1zM30 31h1v1h-1zM0 32h1v1h-1zM1 32h1v1h-1zM2 32h1v1h-1zM3 32h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM8 32h1v1h-1zM9 32h1v1h-1zM12 32h1v1h-1zM13 32h1v1h-1zM14 32h1v1h-1zM17 32h1v1h-1zM23 32h1v1h-1zM24 32h1v1h-1zM25 32h1v1h-1zM26 32h1v1h-1zM27 32h1v1h-1zM31 32h1v1h-1z"/></svg></a>
-    <div class="qr-txt"><p class="qr-l">Escanee para conocer el portafolio</p><a class="btn" href="../" target="_blank" rel="noopener">josebdiaz.github.io/innovation-model/Consultora</a></div>
-  </div>
-  <div class="golpes" aria-hidden="true"><div class="hit C" style="--k:0;--p:0">C</div><div class="hit L" style="--k:1;--p:3">L</div><div class="hit A" style="--k:2;--p:6">A</div><div class="hit V" style="--k:3;--p:10">V</div><div class="hit E" style="--k:4;--p:12">E</div></div>
-  <aside class="notes">0:15 · Cerrar volviendo a la clave e invitar a escanear el QR. Total del guion: 6:55.</aside>
+  <aside class="notes">0:15 · Cerrar con la pregunta e invitar a escanear el QR. Total del guion: 6:35.</aside>
 </section>
 
 </div>
 
 <div class="ui" aria-label="Controles">
   <button type="button" id="prev" aria-label="Diapositiva anterior">←</button>
-  <button type="button" id="audio" aria-pressed="false">Escuchar la clave</button>
+  <button type="button" id="audio" aria-pressed="true">Silenciar la clave</button>
   <button type="button" id="full">Pantalla completa</button>
   <button type="button" id="next" aria-label="Diapositiva siguiente">→</button>
 </div>
@@ -877,6 +987,19 @@ p{font-size:28px}
     f.innerHTML=`<span class="lab"><span class="strip">${strip}</span><span>${s.dataset.acto}</span></span><span class="pg">${String(k+1).padStart(2,'0')} / ${total}</span>`;
     s.insertBefore(f,s.querySelector('aside'));
   });
+  // Barra superior: logo con los cinco golpes, índice de secciones y reloj de Cali
+  const SEC=[[0,'Quiénes'],[3,'Modelo'],[6,'Servicios'],[10,'Casos'],[12,'Resultados']];
+  const PCOL=['var(--sol)','var(--rosa)','var(--menta)','var(--mango)','var(--lila)'];
+  slides.forEach((s,k)=>{
+    const g=k===0?-1:+(s.dataset.golpe||0);
+    const t=document.createElement('div');t.className='top';t.setAttribute('aria-hidden','true');
+    t.innerHTML=`<span class="tb-logo"><span class="word">Clave</span><span class="tb-dots">${HITS.map((p,j)=>`<i data-p="${p}" style="background:${PCOL[j]}"></i>`).join('')}</span></span>`+
+      `<span class="tb-nav">${SEC.map(([v,l],j)=>`<span class="${v===g?'on':''}">0${j+1} ${l}</span>`).join('')}</span><span class="tb-clock">Cali — Colombia · <b>--:--:--</b></span>`;
+    s.prepend(t);
+  });
+  const clocks=[...document.querySelectorAll('.tb-clock b')];
+  const tc=()=>{const d=new Date().toLocaleTimeString('es-CO',{timeZone:'America/Bogota',hour12:false});clocks.forEach(c=>c.textContent=d)};
+  tc();setInterval(tc,1000);
   // Escala del escenario y ancho del cabezal de la portada
   const fit=()=>{
     const z=Math.min(innerWidth/1920,innerHeight/1080);
@@ -938,7 +1061,7 @@ p{font-size:28px}
     document.getElementById('live').textContent=`Diapositiva ${n+1} de ${total}: ${slides[n].getAttribute('aria-label')}`;
     slides[n].querySelectorAll('[data-count]').forEach(count);
     runQz(slides[n].contains(qz));
-    if(typeof startClave==='function')startClave(1200);
+
     history.replaceState(null,'','#'+(n+1));
   };
   addEventListener('keydown',e=>{
@@ -961,7 +1084,7 @@ p{font-size:28px}
   // Golpes en las corcheas 1, 4, 7 | 11, 13. El mismo reloj mueve el pulso visual y el sonido.
   const au=document.getElementById('clave'),ab=document.getElementById('audio');
   const BEAT=60000/107/2,HITPOS=[0,3,6,10,12];
-  let sound=false,clk=null,k=0,t0=0;
+  let sound=true,clk=null,k=0,t0=0;
   // Sonido con Web Audio: un búfer decodificado y programado en el reloj del audio.
   // Funciona en Safari/iOS (se desbloquea con el clic) y, si el archivo no carga
   // (por ejemplo al abrir el HTML desde el disco), sintetiza un golpe de madera.
@@ -986,8 +1109,9 @@ p{font-size:28px}
     const s=slides[i],pos=k%16;
     if(HITPOS.includes(pos)){
       if(sound)hitSound();
-      if(!reduce)s.querySelectorAll(`.hit[style*="--p:${pos}"]`).forEach(pulse);
+      if(!reduce){s.querySelectorAll(`.hit[style*="--p:${pos}"]`).forEach(pulse);s.querySelectorAll(`.tb-dots i[data-p="${pos}"]`).forEach(pulse)}
     }
+    if(pos===0){const cr=[...s.querySelectorAll('.cr')];if(cr.length&&!reduce){const nx=(Math.floor(k/16))%cr.length;cr.forEach((c,j)=>c.classList.toggle('on',j===nx))}}
     const heads=s.querySelectorAll('.head');
     heads.forEach((h,j)=>{
       const mine=(pos<8)===(j===0);h.classList.toggle('run',mine&&!reduce);
@@ -998,14 +1122,18 @@ p{font-size:28px}
     k++;
     clk=setTimeout(tickClave,Math.max(0,t0+k*BEAT-performance.now()));
   };
-  const startClave=(delay)=>{clearTimeout(clk);k=0;
-    const s=slides[i];if(!(s.classList.contains('cover')||s.classList.contains('cierre'))&&!sound)return;
-    clk=setTimeout(()=>{t0=performance.now();tickClave()},delay)};
-  const toggleAudio=()=>{sound=!sound;ab.setAttribute('aria-pressed',String(sound));ab.textContent=sound?'Pausar la clave':'Escuchar la clave';
-    if(sound){initAudio().then(()=>startClave(0))}else if(!(slides[i].classList.contains('cover')||slides[i].classList.contains('cierre')))clearTimeout(clk)};
+  // El reloj corre siempre, de diapositiva en diapositiva, sin reiniciar el compás.
+  let running=false;
+  const startClave=()=>{if(running)return;running=true;t0=performance.now();k=0;tickClave()};
+  const setBtn=()=>{ab.setAttribute('aria-pressed',String(sound));ab.textContent=sound?'Silenciar la clave':'Activar la clave'};
+  const toggleAudio=()=>{sound=!sound;setBtn();if(sound)initAudio()};
+  // Sonido encendido por defecto: el navegador lo libera con el primer gesto (tecla, clic o toque).
+  const unlock=()=>{if(sound)initAudio();removeEventListener('pointerdown',unlock,true);removeEventListener('keydown',unlock,true)};
+  addEventListener('pointerdown',unlock,true);addEventListener('keydown',unlock,true);
   ab.onclick=toggleAudio;
   const h=parseInt(location.hash.slice(1),10);
   go(Number.isFinite(h)?h-1:0);
+  setBtn();setTimeout(startClave,1200);
 })();
 </script>
 </body>
