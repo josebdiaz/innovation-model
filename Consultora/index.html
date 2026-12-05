@@ -301,6 +301,37 @@ details p{padding:0 56px 28px 0;color:var(--suave);font-size:17px}
 .reg-m{font:600 15px/1.5 var(--body)!important;max-width:none!important;margin:0!important;min-height:1.5em;color:var(--sol)}
 @media (max-width:900px){.reg-g{grid-template-columns:1fr;gap:28px}.reg .f2{grid-template-columns:1fr}}
 .reg-g{position:relative}
+.reg-b{position:relative;min-width:290px}
+.reg-bw{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:7px;opacity:0;transition:opacity .2s}
+.reg-bw i{width:10px;height:10px;border-radius:50%;background:var(--tinta);opacity:.3;animation:regd 1.12s cubic-bezier(.3,0,.2,1) infinite}
+.reg-bw i:nth-child(1){--k:var(--sol-d)}.reg-bw i:nth-child(2){--k:var(--rosa-d)}.reg-bw i:nth-child(3){--k:var(--menta-d)}.reg-bw i:nth-child(4){--k:var(--mango-d)}.reg-bw i:nth-child(5){--k:var(--lila-d)}
+.reg-bw i:nth-child(2){animation-delay:.21s}.reg-bw i:nth-child(3){animation-delay:.42s}.reg-bw i:nth-child(4){animation-delay:.7s}.reg-bw i:nth-child(5){animation-delay:.84s}
+.reg-bw i:nth-child(3){margin-right:6px}.reg-bw i:nth-child(5){margin-right:10px}
+@keyframes regd{0%,100%{opacity:.3;transform:translateY(0) scale(.8);background:var(--tinta)}25%{opacity:1;transform:translateY(-7px) scale(1.2);background:var(--k)}50%{transform:translateY(0) scale(1)}}
+.reg-bl{display:inline-flex;align-items:center;gap:10px;transition:opacity .2s}
+/* barra de compás que recorre el formulario mientras envía */
+.reg{overflow:hidden}
+.reg::before{content:"";position:absolute;left:0;top:0;height:3px;width:28%;border-radius:2px;background:linear-gradient(90deg,transparent,var(--sol),var(--rosa),transparent);opacity:0;transform:translateX(-110%)}
+.reg.enviando::before{opacity:1;animation:regbar 1.12s cubic-bezier(.45,0,.2,1) infinite}
+@keyframes regbar{to{transform:translateX(380%)}}
+.reg.enviando .reg-b{animation:regglow 1.12s ease-in-out infinite}
+@keyframes regglow{0%,100%{box-shadow:0 6px 18px rgba(255,228,42,.25)}50%{box-shadow:0 8px 34px rgba(255,228,42,.55)}}
+.reg label,.reg .chk-l{transition:opacity .35s var(--ease),transform .35s var(--ease)}
+.reg.enviando label{opacity:.55;transform:translateY(2px)}
+/* microinteracciones de los campos */
+.reg input,.reg select,.reg textarea{transition:border-color .2s,box-shadow .25s,transform .2s var(--ease)}
+.reg input:focus,.reg select:focus,.reg textarea:focus{box-shadow:0 0 0 4px rgba(255,228,42,.22);transform:translateY(-1px)}
+.reg [aria-invalid="true"]{animation:regshake .35s var(--ease)}
+@keyframes regshake{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+.reg.listo-sale{animation:regout .45s var(--ease) both}
+@keyframes regout{to{opacity:0;transform:translateY(-10px) scale(.98)}}
+@media (prefers-reduced-motion:reduce){.reg::before,.reg.enviando .reg-b,.reg [aria-invalid="true"],.reg.listo-sale{animation:none}}
+.reg.enviando .reg-bl{opacity:0}
+.reg.enviando .reg-bw{opacity:1}
+.reg.enviando .reg-b{cursor:progress;transform:none}
+.reg.enviando input,.reg.enviando select,.reg.enviando textarea{opacity:.6}
+@media (prefers-reduced-motion:reduce){.reg-bw i{animation:none;opacity:.7}}
+
 .reg.listo{display:none}
 .reg-ok{grid-column:2;display:flex;flex-direction:column;align-items:flex-start;gap:18px;background:rgba(36,16,79,.94);border:1px solid rgba(255,248,230,.14);border-radius:var(--r);padding:48px 40px;box-shadow:0 24px 60px rgba(23,10,51,.35);outline:none;opacity:0;transform:translateY(16px) scale(.98);transition:opacity .5s var(--ease),transform .7s var(--ease)}
 .reg-ok.on{opacity:1;transform:none}
@@ -655,7 +686,7 @@ footer .bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;p
         </div>
         <label>Cuéntanos tu reto <span class="opc">(opcional)</span><textarea name="mensaje" rows="3"></textarea></label>
         <label class="chk-l"><input type="checkbox" name="autorizo" required><span>Autorizo a Clave a tratar mis datos para contactarme, según la Ley 1581 de 2012. No los compartimos con terceros.</span></label>
-        <button class="btn btn-sol" type="submit">Quiero que me contacten <span class="arr" aria-hidden="true">→</span></button>
+        <button class="btn btn-sol reg-b" type="submit"><span class="reg-bl">Quiero que me contacten <span class="arr" aria-hidden="true">→</span></span><span class="reg-bw" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i>Enviando</span></button>
         <p class="reg-m" role="status" aria-live="polite"></p>
       </form>
       <div class="reg-ok" hidden tabindex="-1" role="status" aria-live="polite">
@@ -738,16 +769,21 @@ footer .bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;p
 (function(){
   var GFORM={action:'https://docs.google.com/forms/d/e/1FAIpQLSee1J2HqdY-zh9cJXioDM6OmtQvuiPD7dBp70goLOvnet1zbQ/formResponse',campos:{nombre:'entry.694432108',correo:'entry.96292278',empresa:'entry.1998448406',cargo:'entry.39244376',tamano:'entry.1861566181',interes:'entry.752020679',mensaje:'entry.876979282',autorizo:'entry.1456436951'}};
   var f=document.getElementById('registro');if(!f)return;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var m=f.querySelector('.reg-m'),btn=f.querySelector('button');
   f.addEventListener('submit',function(e){
     e.preventDefault();var ok=true;
-    [].forEach.call(f.querySelectorAll('[required]'),function(el){var v=el.type==='checkbox'?el.checked:(el.value||'').trim()&&el.checkValidity();el.setAttribute('aria-invalid',v?'false':'true');if(!v&&ok){ok=false;el.focus()}});
+    [].forEach.call(f.querySelectorAll('[required]'),function(el){var v=el.type==='checkbox'?el.checked:(el.value||'').trim()&&el.checkValidity();el.removeAttribute('aria-invalid');void el.offsetWidth;el.setAttribute('aria-invalid',v?'false':'true');if(!v&&ok){ok=false;el.focus()}});
     if(!ok){m.textContent='Revisa los campos marcados.';return}
     if(!GFORM.action){m.textContent='El registro se está conectando. Vuelve en un momento, por favor.';return}
     var d=new FormData();
     Object.keys(GFORM.campos).forEach(function(k){var el=f.elements[k];if(!el||!GFORM.campos[k])return;d.append(GFORM.campos[k],el.type==='checkbox'?(el.checked?'Si':''):el.value.trim())});
-    btn.disabled=true;m.textContent='Enviando…';
-    fetch(GFORM.action,{method:'POST',mode:'no-cors',body:d}).then(function(){f.reset();m.textContent='';f.classList.add('listo');var ok=f.parentNode.querySelector('.reg-ok');ok.hidden=false;requestAnimationFrame(function(){ok.classList.add('on');ok.focus()})}).catch(function(){m.textContent='No pudimos enviar el registro. Intenta de nuevo en un momento.'}).then(function(){btn.disabled=false});
+    var campos=[].slice.call(f.querySelectorAll('input,select,textarea'));
+    var carga=function(on){f.classList.toggle('enviando',on);f.setAttribute('aria-busy',on?'true':'false');btn.disabled=on;campos.forEach(function(el){el.disabled=on})};
+    carga(true);m.textContent='Enviando tu registro…';
+    var t0=Date.now(),espera=function(){var r=Math.max(0,900-(Date.now()-t0));return new Promise(function(ok){setTimeout(ok,r)})};
+    fetch(GFORM.action,{method:'POST',mode:'no-cors',body:d}).then(espera).then(function(){f.classList.add('listo-sale');return new Promise(function(ok){setTimeout(ok,reduce?0:450)})}).then(function(){carga(false);f.reset();m.textContent='';f.classList.remove('listo-sale');f.classList.add('listo');var ok=f.parentNode.querySelector('.reg-ok');ok.hidden=false;requestAnimationFrame(function(){ok.classList.add('on');ok.focus()})})
+      .catch(function(){return espera().then(function(){carga(false);m.textContent='No pudimos enviar el registro. Revisa tu conexión e intenta de nuevo.'})});
   });
 })();
 </script>
