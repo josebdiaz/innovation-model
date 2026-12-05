@@ -6,7 +6,7 @@
 <title>Clave · Pitch de la consultora</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=Inter+Tight:wght@500;600&family=Kaushan+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400..900&family=Kaushan+Script&display=swap" rel="stylesheet">
 <style>
 :root{
   --tinta:#170A33;--noche:#2E1466;--rey:#1F4FA8;--papel:#FFF8E6;--arena:#F4EBD6;--linea:#E3D8BE;--suave:#544A6B;--niebla:#D3DDF3;
@@ -129,8 +129,9 @@ p{font-size:32px;line-height:1.45}
 .bandas{margin-top:48px;display:flex;height:76px;border-radius:38px;overflow:hidden}
 .bandas div{display:flex;align-items:center;padding:0 28px;font-size:24px;font-weight:800;color:var(--tinta);transform-origin:left center}
 .bandas .b1{flex:50;background:var(--rosa)}.bandas .b2{flex:20;background:var(--mango)}.bandas .b3{flex:15;background:var(--sol)}.bandas .b4{flex:15;background:var(--menta)}
-.slide.active .bandas div{animation:crece .9s var(--out) both;animation-delay:calc(var(--i) * 120ms + 300ms)}
-@keyframes crece{from{opacity:0;transform:scaleX(.2)}}
+.slide.active .bandas div{animation:crece .65s cubic-bezier(.45,0,.2,1) both;animation-delay:calc(var(--i) * 650ms + 400ms)}
+@keyframes crece{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:scaleX(1)}}
+.bandas div{transform-origin:left center}
 .ejes{position:relative;height:36px;margin-top:12px;color:var(--suave);font-variant-numeric:tabular-nums}.ejes span{position:absolute;transform:translateX(-50%)}.ejes span:first-child{transform:none}.ejes span:last-child{transform:translateX(-100%)}
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:0;padding-top:40px}
 .dos h3{margin-bottom:10px}
@@ -558,6 +559,14 @@ p{font-size:28px}
 :root{--hoja:#F2F2F0;--ink:#2E1466;--ink-2:#3A1F7A;--tinta:#170A33;--regla:#D4D3CE;--gris:#6E6E6A;--gris-o:#A6A5A0;--piedra:#BDB9AE}
 .slide{background:var(--hoja);padding-top:184px}
 .rey,.noche{background:var(--ink);color:#F2F2F0}
+/* Textura heredada del sitio de la consultora: halos suaves sobre azul rey y morado noche */
+.rey{background:radial-gradient(60% 70% at 85% 20%,rgba(165,160,246,.28),transparent 60%),radial-gradient(50% 60% at 0% 100%,rgba(46,20,102,.55),transparent 70%),#1F4FA8}
+.noche{background:radial-gradient(50% 60% at 100% 0%,rgba(31,79,168,.55),transparent 70%),#2E1466}
+.sp-a{background:radial-gradient(70% 60% at 100% 0%,rgba(165,160,246,.3),transparent 65%),radial-gradient(60% 60% at 0% 100%,rgba(46,20,102,.6),transparent 70%),#1F4FA8!important}
+.rey .cita-f,.rey .muted,.rey .pr-r.sp span,.rey .szc{color:#C9D6F2}
+.rey .szc{border-color:rgba(242,242,240,.35)}
+.rey .szc.on{color:var(--tinta);border-color:var(--sol)}
+.rey .pr-r{border-bottom-color:rgba(242,242,240,.22)}
 .sol{background:var(--hoja);box-shadow:none}
 h2{text-transform:uppercase;font-size:76px;line-height:.98;letter-spacing:-.035em;font-weight:600;max-width:1450px}
 h1{text-transform:uppercase;font-size:112px;line-height:.95;letter-spacing:-.04em;font-weight:600}
@@ -637,6 +646,43 @@ h1{text-transform:uppercase;font-size:112px;line-height:.95;letter-spacing:-.04e
 .cr-x{font-size:22px;line-height:1.4;max-width:560px;opacity:.9}
 .crew .cr{opacity:1}
 .slide:not(.active) .cr.on{flex-grow:1}
+
+
+/* ===== Índice: tres lecturas ===== */
+.idx2{display:grid;grid-template-columns:520px minmax(0,1fr);gap:96px;align-items:start}
+.lbl{font-size:18px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gris);margin-bottom:28px}
+.lbl b{color:var(--tinta)}
+.lbl-d{margin:36px 0 0;padding-top:20px;border-top:1px solid var(--regla);text-transform:none;letter-spacing:.02em;font-size:22px;font-weight:500}
+.idx2 .big{display:block;font-size:200px;line-height:.9;margin-bottom:56px}
+.regla-b{position:relative;padding-top:44px}
+.rb{display:flex;height:14px}
+.rb i{display:block;transform-origin:left;transform:scaleX(1)}
+.rb .b1{flex:50;background:var(--rosa)}.rb .b2{flex:20;background:var(--mango)}.rb .b3{flex:15;background:var(--sol)}.rb .b4{flex:15;background:var(--menta)}
+.slide.active .rb i{animation:crece .5s cubic-bezier(.45,0,.2,1) both}
+.slide.active .rb .b2{animation-delay:.5s}.slide.active .rb .b3{animation-delay:1s}.slide.active .rb .b4{animation-delay:1.5s}
+.mk{position:absolute;top:0;left:var(--x);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;transition:left 1.4s cubic-bezier(.16,1,.3,1) 1.9s}
+.mk b{font-size:20px;font-weight:700;background:var(--tinta);color:var(--hoja);padding:4px 10px}
+.mk::after{content:"";width:2px;height:30px;background:var(--tinta)}
+.slide:not(.active) .mk{left:0;transition:none}
+.rb-l{display:grid;grid-template-columns:50fr 20fr 15fr 15fr;margin-top:12px;font-size:16px;white-space:nowrap;letter-spacing:.04em;text-transform:uppercase;color:var(--gris)}
+.rb-l span{visibility:hidden}.rb-l span:first-child{visibility:visible}
+.rb-l span:nth-child(3){visibility:visible;color:var(--tinta);font-weight:700}
+.barras2 .fila{grid-template-columns:170px minmax(0,1fr) 84px 200px;gap:20px}
+.barras2 .ejeb{grid-template-columns:170px minmax(0,1fr) 84px 200px;gap:20px}
+.tg{white-space:nowrap;font-size:16px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--gris);justify-self:start}
+.tg-b{color:var(--mango-d)}
+.fuente{margin-top:40px;font-size:18px;letter-spacing:.06em;text-transform:uppercase;color:var(--gris)}
+
+
+/* ===== Tipografía del sitio: Nunito en titulares y texto ===== */
+:root{--body:"Nunito","Segoe UI",system-ui,sans-serif;--serif:"Nunito","Segoe UI",system-ui,sans-serif;--hoja:#FFF8E6;--piedra:#F4EBD6;--regla:#E3D8BE}
+body{font-family:var(--body)}
+h1,h2{font-family:var(--serif);font-weight:800;text-transform:none;letter-spacing:-.025em}
+h2{font-size:80px;line-height:1.02}
+h1{font-size:116px;line-height:.98}
+.sp-b h1{font-size:120px}
+h3,.ix-h,.cr-nm,.lg h3{font-weight:800;letter-spacing:-.015em}
+.big,.cop,.qz-val,.pr-r b,.esc .n{font-weight:800}
 
 @media (prefers-reduced-motion:reduce){
   .cr.on{flex-grow:1}.cr img{filter:none}.cr-c{opacity:1;transform:none}.cr-v{opacity:0}
@@ -767,7 +813,7 @@ h1{text-transform:uppercase;font-size:112px;line-height:.95;letter-spacing:-.04e
 <section class="slide" aria-label="Leemos brechas, no promedios" data-golpe="3" data-acto="Tensión · Qué">
   <h2 class="in" style="--i:0">Leemos brechas, no promedios.</h2>
   <div class="lentes">
-    <div class="in" style="--i:1"><svg class="ico" viewBox="0 0 120 56" aria-hidden="true"><line x1="14" y1="28" x2="106" y2="28" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><line x1="34" y1="28" x2="88" y2="28" stroke="#1F4FA8" stroke-width="6" stroke-linecap="round"/><circle cx="34" cy="28" r="11" fill="#FFE42A"/><circle cx="88" cy="28" r="11" fill="#121029"/></svg><h3>Vertical</h3><p>La dirección frente a la base: quién ve qué.</p></div>
+    <div class="in" style="--i:1"><svg class="ico" viewBox="0 0 120 56" aria-hidden="true"><line x1="60" y1="2" x2="60" y2="54" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><line x1="60" y1="10" x2="60" y2="44" stroke="#1F4FA8" stroke-width="6" stroke-linecap="round"/><circle cx="60" cy="10" r="9" fill="#FFE42A"/><circle cx="60" cy="44" r="9" fill="#170A33"/></svg><h3>Vertical</h3><p>La dirección frente a la base: quién ve qué.</p></div>
     <div class="in" style="--i:2"><svg class="ico" viewBox="0 0 120 56" aria-hidden="true"><rect x="10" y="22" width="26" height="30" rx="2" fill="#FAAED4"/><rect x="47" y="8" width="26" height="44" rx="2" fill="#47D59B"/><rect x="84" y="30" width="26" height="22" rx="2" fill="#FA9331"/></svg><h3>Horizontal</h3><p>Área frente a área: dónde hay silos.</p></div>
     <div class="in" style="--i:3"><svg class="ico" viewBox="0 0 120 56" aria-hidden="true"><g fill="#121029"><rect x="8" y="8" width="16" height="16" rx="2"/><rect x="28" y="8" width="16" height="16" rx="2"/><rect x="48" y="8" width="16" height="16" rx="2"/><rect x="8" y="30" width="16" height="16" rx="2"/></g><g fill="none" stroke="#B02A6B" stroke-width="3" stroke-dasharray="4 3"><rect x="70" y="9.5" width="13" height="13" rx="2"/><rect x="89" y="9.5" width="13" height="13" rx="2"/><rect x="29.5" y="31.5" width="13" height="13" rx="2"/></g></svg><h3>Hecho o percepción</h3><p>Las prácticas que el equipo afirma se verifican antes de contarlas.</p></div>
     <div class="in" style="--i:4"><svg class="ico" viewBox="0 0 120 56" aria-hidden="true"><line x1="8" y1="44" x2="112" y2="44" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><rect x="16" y="10" width="18" height="34" fill="#FFE42A"/><rect x="51" y="18" width="18" height="26" fill="#A5A0F6"/><rect x="86" y="32" width="18" height="12" fill="#47D59B"/><line x1="10" y1="10" x2="110" y2="10" stroke="#B02A6B" stroke-width="2" stroke-dasharray="5 4"/><line x1="10" y1="32" x2="110" y2="32" stroke="#B02A6B" stroke-width="2" stroke-dasharray="5 4"/></svg><h3>Clave cruzada</h3><p>Más de 20 puntos entre pilares: la orquesta se descuadra.</p></div>
@@ -780,10 +826,10 @@ h1{text-transform:uppercase;font-size:112px;line-height:.95;letter-spacing:-.04e
 <section class="slide" aria-label="Paquetes" data-golpe="6" data-acto="Tensión · Cómo">
   <h2 class="in" style="--i:0">Cuatro paquetes, un solo punto de partida.</h2>
   <div class="ixs">
-    <div class="ix in" style="--i:1"><span class="ix-n">01</span><span class="ix-sep" aria-hidden="true"></span><h3 class="ix-h">Enciende</h3><span class="ix-tag"><b>Sepa dónde está y pruebe el primer cambio</b><span>Diagnóstico · hoja de ruta de 90 días · primer taller</span></span><span class="ix-d"><i class="c-C"></i>6 semanas</span></div>
-    <div class="ix in" style="--i:2"><span class="ix-n">02</span><span class="ix-sep" aria-hidden="true"></span><h3 class="ix-h">Potencia</h3><span class="ix-tag"><b>Fortalezca a líderes y equipos</b><span>+ tres talleres · mentorías para líderes</span></span><span class="ix-d"><i class="c-L"></i>8 semanas</span></div>
-    <div class="ix in" style="--i:3"><span class="ix-n">03</span><span class="ix-sep" aria-hidden="true"></span><h3 class="ix-h">Acelera</h3><span class="ix-tag"><b>Aplique en dos proyectos reales</b><span>+ ideación · prototipo · prueba con usuarios</span></span><span class="ix-d"><i class="c-A"></i>10 semanas</span></div>
-    <div class="ix in" style="--i:4"><span class="ix-n">04</span><span class="ix-sep" aria-hidden="true"></span><h3 class="ix-h">Evoluciona</h3><span class="ix-tag"><b>Deje instalado su sistema</b><span>+ comité · fondo semilla · tablero propio</span></span><span class="ix-d"><i class="c-V"></i>16 semanas</span></div>
+    <div class="ix in" style="--i:1"><span class="ix-n">01</span><span class="ix-sep" aria-hidden="true"></span><h3 class="ix-h">Enciende</h3><span class="ix-tag"><b>Descubre dónde estás y prueba el primer cambio</b><span>Diagnóstico · hoja de ruta de 90 días · primer taller</span></span><span class="ix-d"><i class="c-C"></i>6 semanas</span></div>
+    <div class="ix in" style="--i:2"><span class="ix-n">02</span><span class="ix-sep" aria-hidden="true"></span><h3 class="ix-h">Potencia</h3><span class="ix-tag"><b>Fortalece a líderes y equipos</b><span>+ tres talleres · mentorías para líderes</span></span><span class="ix-d"><i class="c-L"></i>8 semanas</span></div>
+    <div class="ix in" style="--i:3"><span class="ix-n">03</span><span class="ix-sep" aria-hidden="true"></span><h3 class="ix-h">Acelera</h3><span class="ix-tag"><b>Aplica en dos proyectos reales</b><span>+ ideación · prototipo · prueba con usuarios</span></span><span class="ix-d"><i class="c-A"></i>10 semanas</span></div>
+    <div class="ix in" style="--i:4"><span class="ix-n">04</span><span class="ix-sep" aria-hidden="true"></span><h3 class="ix-h">Evoluciona</h3><span class="ix-tag"><b>Deja instalado tu sistema</b><span>+ comité · fondo semilla · tablero propio</span></span><span class="ix-d"><i class="c-V"></i>16 semanas</span></div>
   </div>
   <p class="casa sm in" style="--i:5">Cada escalón suma acompañamiento sobre el anterior. Quien empieza con Enciende y sube de paquete paga solo la diferencia.</p>
   <aside class="notes">0:40 · Enciende es la línea base de todo: entrevistas, encuesta de 45 preguntas, informe con la brecha entre dirección y base, hoja de ruta y un primer taller medido antes y después. Cada escalón suma acompañamiento. Potencia tiene una meta de +10 puntos en los factores trabajados.</aside>
@@ -794,7 +840,7 @@ h1{text-transform:uppercase;font-size:112px;line-height:.95;letter-spacing:-.04e
   <h2 class="in" style="--i:0">Dos productos para dolores puntuales.</h2>
   <div class="espe">
     <div class="pe in" style="--i:1"><span class="hit A">IA</span><h3>Integra IA</h3><p class="pr">De las licencias al uso real y responsable.</p><p class="it">Pulso de IA · casos de uso priorizados · política responsable · dos pilotos con horas ahorradas</p><span class="t2">8 semanas</span></div>
-    <div class="pe in" style="--i:2"><span class="hit V">Op</span><h3>Optimiza</h3><p class="pr">Libere tiempo y dinero para innovar.</p><p class="it">Pulso de eficiencia · dos procesos rediseñados · ahorro medido · regla de reinversión</p><span class="t2">8 semanas</span></div>
+    <div class="pe in" style="--i:2"><span class="hit V">Op</span><h3>Optimiza</h3><p class="pr">Libera tiempo y dinero para innovar.</p><p class="it">Pulso de eficiencia · dos procesos rediseñados · ahorro medido · regla de reinversión</p><span class="t2">8 semanas</span></div>
   </div>
   <p class="desc in" style="--i:3"><span class="badge">−15 %</span> Junto a cualquier paquete, porque comparten el diagnóstico.</p>
   <aside class="notes">0:25 · Integra IA es para empresas que ya tienen licencias o interés en IA y no ven resultados. Optimiza es para empresas con presión de costos: parte del ahorro se reinvierte en el fondo de innovación.</aside>
@@ -842,45 +888,54 @@ h1{text-transform:uppercase;font-size:112px;line-height:.95;letter-spacing:-.04e
   <h2 class="in" style="--i:0">Quiénes han confiado en nosotros.</h2>
   <div class="ixs">
     <div class="ix in" style="--i:1"><span class="ix-n">01</span><span class="ix-sep" aria-hidden="true"></span><h3 class="ix-h">Fundación Delirio</h3><span class="ix-tag"><b>Cliente piloto</b><span>Industria cultural · Cali</span></span><span class="ix-d"><i class="c-C"></i>Con ellos nació el modelo</span></div>
-    <div class="ix in" style="--i:2"><span class="ix-n">02</span><span class="ix-sep" aria-hidden="true"></span><h3 class="ix-h">Fintech de financiación de celulares</h3><span class="ix-tag"><b>Primer caso aplicado</b><span>Área de operaciones · Colombia</span></span><span class="ix-d"><i class="c-A"></i>Diagnóstico en curso</span></div>
+    <div class="ix in" style="--i:2"><span class="ix-n">02</span><span class="ix-sep" aria-hidden="true"></span><h3 class="ix-h">PayJoy Colombia</h3><span class="ix-tag"><b>Primer caso aplicado</b><span>Fintech · Merchant Operations</span></span><span class="ix-d"><i class="c-A"></i>Diagnóstico en curso</span></div>
     <div class="ix in" style="--i:3"><span class="ix-n">03</span><span class="ix-sep" aria-hidden="true"></span><h3 class="ix-h">Universidad Icesi</h3><span class="ix-tag"><b>Respaldo académico</b><span>Maestría en Gestión de la Innovación · iNNLab</span></span><span class="ix-d"><i class="c-E"></i>Modelo validado en clase</span></div>
-    <div class="ix ix-next in" style="--i:4"><span class="ix-n">04</span><span class="ix-sep" aria-hidden="true"></span><h3 class="ix-h">Su organización</h3><span class="ix-tag"><b>Próximo caso</b><span>Primera conversación sin costo</span></span><span class="ix-d"><i class="c-V"></i>Agende una conversación</span></div>
+    <div class="ix ix-next in" style="--i:4"><span class="ix-n">04</span><span class="ix-sep" aria-hidden="true"></span><h3 class="ix-h">Tu organización</h3><span class="ix-tag"><b>Próximo caso</b><span>Primera conversación sin costo</span></span><span class="ix-d"><i class="c-V"></i>Agenda una conversación</span></div>
   </div>
-  <aside class="notes">0:25 · Fundación Delirio fue el cliente piloto: con ellos nació el modelo y su metáfora de la clave. Después lo aplicamos en el área de operaciones de una fintech, con el respaldo académico de la Universidad Icesi.</aside>
+  <aside class="notes">0:25 · Fundación Delirio fue el cliente piloto: con ellos nació el modelo y su metáfora de la clave. Después lo aplicamos en Merchant Operations de PayJoy Colombia, con el respaldo académico de la Universidad Icesi.</aside>
 </section>
 
 <!-- 11 · Caso -->
 <section class="slide sol caso" aria-label="El caso" data-golpe="10" data-acto="Resolución · Qué veremos">
-  <h2 class="in" style="--i:0">Caso de éxito: tres de cuatro etapas en cuatro días.</h2>
-  <p class="lead in" style="--i:1">El área de operaciones de una fintech: un equipo de servicio que hace posible la venta.</p>
+  <h2 class="in" style="--i:0">PayJoy: cuatro días para escuchar a todo un equipo.</h2>
+  <p class="lead in" style="--i:1">Merchant Operations no vende: hace posible cada venta. En cuatro días, 15 de sus 16 personas nos contaron cómo se innova de verdad en su operación.</p>
   <div class="fases">
     <div class="fase in" style="--i:2"><span class="st ok">Hecho</span><h3>Entender</h3><p class="d sm">Entrevista y estructura</p></div>
-    <div class="fase in" style="--i:3"><span class="st ok">Hecho</span><h3>Configurar</h3><p class="d sm">45 ítems a su medida</p></div>
+    <div class="fase in" style="--i:3"><span class="st ok">Hecho</span><h3>Configurar</h3><p class="d sm">45 ítems a tu medida</p></div>
     <div class="fase in" style="--i:4"><span class="st ok">Hecho</span><h3>Aplicar</h3><p class="d sm"><b>93,8 %</b> de cobertura en cuatro días</p></div>
     <div class="fase now in" style="--i:5"><span class="st">En curso</span><h3>Entregar</h3><p class="d sm">Informe, taller y tablero</p></div>
   </div>
-  <aside class="notes">0:25 · El modelo nació para la industria cultural y se adaptó a una fintech sin cambiar su estructura 5 × 3 × 3. Respondieron 15 de 16 personas elegibles.</aside>
+  <aside class="notes">0:25 · PayJoy Colombia, equipo de Merchant Operations. El modelo nació en la industria cultural y se adaptó a una fintech sin cambiar su estructura 5 × 3 × 3. Tres de cuatro etapas listas; falta entregar informe, taller y tablero.</aside>
 </section>
 
 <!-- 12 · Índice -->
-<section class="slide" aria-label="Índice Clave" data-golpe="12" data-acto="Resolución · Qué entregamos">
-  <h2 class="in" style="--i:0">En Adaptando, con dos golpes atrasados.</h2>
-  <div class="idx">
+<section class="slide" aria-label="Así leemos un índice" data-golpe="12" data-acto="Resolución · Qué entregamos">
+  <h2 class="in" style="--i:0">Así leemos un índice.</h2>
+  <div class="idx2">
     <div class="marcador in" style="--i:1">
+      <p class="lbl">01 · Un número</p>
       <span class="big" data-count="81.3">81,3</span>
-      <span class="band">Adaptando</span>
-      <p class="sm muted">Índice Clave · desfase 19,1, bajo el umbral de 20</p>
+      <div class="regla-b" role="img" aria-label="Índice 81,3 sobre 100, en la banda Adaptando">
+        <div class="rb"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+        <span class="mk" style="--x:81.3%"><b>81,3</b></span>
+        <div class="rb-l"><span>Entrando</span><span>Emergiendo</span><span>Adaptando</span><span>Transformando</span></div>
+      </div>
     </div>
-    <div class="barras" role="img" aria-label="Puntaje por pilar: Conducción 84,1; Lazos 86,8; Activos 71,9; Vía 72,6; Efecto 91,0">
-      <div class="fila"><span class="nm">Conducción</span><div class="track"><span class="fill c-C" style="width:84.1%;--i:0"></span><span class="ref" style="left:70%"></span><span class="ref" style="left:85%"></span></div><span class="v">84,1</span></div>
-      <div class="fila"><span class="nm">Lazos</span><div class="track"><span class="fill c-L" style="width:86.8%;--i:1"></span><span class="ref" style="left:70%"></span><span class="ref" style="left:85%"></span></div><span class="v">86,8</span></div>
-      <div class="fila bajo"><span class="nm">Activos</span><div class="track"><span class="fill c-A" style="width:71.9%;--i:2"></span><span class="ref" style="left:70%"></span><span class="ref" style="left:85%"></span></div><span class="v">71,9</span></div>
-      <div class="fila bajo"><span class="nm">Vía</span><div class="track"><span class="fill c-V" style="width:72.6%;--i:3"></span><span class="ref" style="left:70%"></span><span class="ref" style="left:85%"></span></div><span class="v">72,6</span></div>
-      <div class="fila"><span class="nm">Efecto</span><div class="track"><span class="fill c-E" style="width:91%;--i:4"></span><span class="ref" style="left:70%"></span><span class="ref" style="left:85%"></span></div><span class="v">91,0</span></div>
-      <div class="ejeb" aria-hidden="true"><span></span><div><span style="left:70%">70</span><span style="left:85%">85</span></div><span></span></div>
+    <div class="barras2 in" style="--i:2">
+      <p class="lbl">02 · Cinco golpes</p>
+      <div class="barras" role="img" aria-label="Puntaje por pilar: Conducción 84,1; Lazos 86,8; Activos 71,9; Vía 72,6; Efecto 91,0">
+      <div class="fila"><span class="nm">Conducción</span><div class="track"><span class="fill c-C" style="width:84.1%;--i:0"></span><span class="ref" style="left:70%"></span><span class="ref" style="left:85%"></span></div><span class="v">84,1</span><span></span></div>
+      <div class="fila"><span class="nm">Lazos</span><div class="track"><span class="fill c-L" style="width:86.8%;--i:1"></span><span class="ref" style="left:70%"></span><span class="ref" style="left:85%"></span></div><span class="v">86,8</span><span></span></div>
+      <div class="fila bajo"><span class="nm">Activos</span><div class="track"><span class="fill c-A" style="width:71.9%;--i:2"></span><span class="ref" style="left:70%"></span><span class="ref" style="left:85%"></span></div><span class="v">71,9</span><span class="tg tg-b">Atrasado · más bajo</span></div>
+      <div class="fila bajo"><span class="nm">Vía</span><div class="track"><span class="fill c-V" style="width:72.6%;--i:3"></span><span class="ref" style="left:70%"></span><span class="ref" style="left:85%"></span></div><span class="v">72,6</span><span class="tg tg-b">Atrasado</span></div>
+      <div class="fila"><span class="nm">Efecto</span><div class="track"><span class="fill c-E" style="width:91.0%;--i:4"></span><span class="ref" style="left:70%"></span><span class="ref" style="left:85%"></span></div><span class="v">91,0</span><span class="tg">Más alto</span></div>
+        <div class="ejeb" aria-hidden="true"><span></span><div><span style="left:70%">70</span><span style="left:85%">85</span></div><span></span><span></span></div>
+      </div>
+      <p class="lbl lbl-d">03 · Un desfase &nbsp;<b>91,0 − 71,9 = 19,1</b> &nbsp;bajo el umbral de 20: la orquesta no se descuadra</p>
     </div>
   </div>
-  <aside class="notes">0:35 · Activos y Vía van atrasados: capacitación en IA, repositorio y criterios para seleccionar ideas. IC 95 % del índice: 75,0 a 86,8.</aside>
+  <p class="fuente in" style="--i:3">Caso PayJoy Colombia · Merchant Operations · ola 1 · n = 15</p>
+  <aside class="notes">0:35 · Así leemos un índice en tres pasos: un número y su banda de madurez, cinco golpes para ver cuáles van atrasados y el desfase entre el más alto y el más bajo. En PayJoy, Activos y Vía van atrasados: capacitación en IA, repositorio y criterios para seleccionar ideas.</aside>
 </section>
 
 <!-- 13 · Tablero -->
@@ -935,7 +990,7 @@ h1{text-transform:uppercase;font-size:112px;line-height:.95;letter-spacing:-.04e
     <div class="sp-b">
       <svg class="flecha" viewBox="0 0 120 120" aria-hidden="true"><path d="M8 112 L112 8 M40 8 H112 V80" fill="none" stroke="#170A33" stroke-width="3"/></svg>
       <h1 class="in" style="--i:0">¿Tu organización suena en clave?</h1>
-      <p class="lead in" style="--i:1">Cuéntenos su reto. En 30 minutos le decimos por dónde empezaríamos.</p>
+      <p class="lead in" style="--i:1">Cuéntanos tu reto. En 30 minutos te decimos por dónde empezaríamos.</p>
       <div class="datos in" style="--i:2">
         <div><span>Sitio</span><a href="../" target="_blank" rel="noopener">josebdiaz.github.io/innovation-model/Consultora</a></div>
         <div><span>Equipo</span><b>Grupo 4 · MGInn Icesi</b></div>
@@ -1051,7 +1106,8 @@ h1{text-transform:uppercase;font-size:112px;line-height:.95;letter-spacing:-.04e
     if(!on){return}
     if(reduce){paint(steps[steps.length-1],false);return}
     let j=0;paint(steps[0],false);
-    qt=setInterval(()=>{j=(j+1)%(steps.length+1);if(j<steps.length)paint(steps[j],true)},1800);
+    // Cada estado se sostiene ~3,4 s y el final se queda dos tiempos más antes de volver a empezar.
+    qt=setInterval(()=>{j=(j+1)%(steps.length+2);if(j<steps.length)paint(steps[j],true)},3400);
   };
   const go=(n)=>{
     n=Math.max(0,Math.min(total-1,n));
@@ -1085,33 +1141,49 @@ h1{text-transform:uppercase;font-size:112px;line-height:.95;letter-spacing:-.04e
   const au=document.getElementById('clave'),ab=document.getElementById('audio');
   const BEAT=60000/107/2,HITPOS=[0,3,6,10,12];
   let sound=true,clk=null,k=0,t0=0;
-  // Sonido con Web Audio: un búfer decodificado y programado en el reloj del audio.
-  // Funciona en Safari/iOS (se desbloquea con el clic) y, si el archivo no carga
-  // (por ejemplo al abrir el HTML desde el disco), sintetiza un golpe de madera.
-  let actx=null,abuf=null;
+  // Sonido: un coro de palmas sintetizado con Web Audio. Cuatro "manos" con pequeñas
+  // diferencias de tiempo, tono y fuerza, filtradas cálidas y con una sala corta:
+  // suena humano, bajo y amable de principio a fin. Funciona sin archivos (también desde el disco).
+  let actx=null,noise=null,bus=null;
   const initAudio=async()=>{
     try{
       actx=actx||new (window.AudioContext||window.webkitAudioContext)();
       if(actx.state!=='running')await actx.resume();
-      if(!abuf){const r=await fetch(au.getAttribute('src'));if(!r.ok)throw 0;const data=await r.arrayBuffer();
-        abuf=await new Promise((ok,ko)=>actx.decodeAudioData(data,ok,ko)).catch(()=>null)}
+      if(!noise){
+        const sr=actx.sampleRate;
+        noise=actx.createBuffer(1,sr*0.3,sr);const d=noise.getChannelData(0);for(let n=0;n<d.length;n++)d[n]=Math.random()*2-1;
+        const ir=actx.createBuffer(2,sr*1.1,sr);
+        for(let c=0;c<2;c++){const x=ir.getChannelData(c);for(let n=0;n<x.length;n++)x[n]=(Math.random()*2-1)*Math.pow(1-n/x.length,3.2)}
+        const master=actx.createGain();master.gain.value=.32;master.connect(actx.destination);
+        const warm=actx.createBiquadFilter();warm.type='lowpass';warm.frequency.value=3200;warm.Q.value=.5;warm.connect(master);
+        const room=actx.createConvolver();room.buffer=ir;const wet=actx.createGain();wet.gain.value=.22;room.connect(wet);wet.connect(warm);
+        bus=actx.createGain();bus.connect(warm);bus.connect(room);
+      }
     }catch(e){}
   };
-  const hitSound=()=>{
-    if(!actx)return;const t=actx.currentTime+0.005,g=actx.createGain();g.connect(actx.destination);
-    if(abuf){const s=actx.createBufferSource();s.buffer=abuf;g.gain.value=.9;s.connect(g);s.start(t);return}
-    const o=actx.createOscillator();o.type='triangle';o.frequency.setValueAtTime(2400,t);o.frequency.exponentialRampToValueAtTime(1700,t+.05);
-    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.6,t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+.09);
-    o.connect(g);o.start(t);o.stop(t+.1);
+  const hand=(t,vel,pitch)=>{
+    const src=actx.createBufferSource();src.buffer=noise;
+    const bp=actx.createBiquadFilter();bp.type='bandpass';bp.frequency.value=pitch;bp.Q.value=1.1;
+    const hp=actx.createBiquadFilter();hp.type='highpass';hp.frequency.value=380;
+    const g=actx.createGain();g.gain.setValueAtTime(0,t);
+    // tres micro-golpes (la palma no cierra de una vez) y una cola corta
+    [0,.007,.015].forEach((o,j)=>{const a=vel*(j===2?1:.55);g.gain.linearRampToValueAtTime(a,t+o+.001);g.gain.exponentialRampToValueAtTime(.002+a*.1,t+o+.006)});
+    g.gain.linearRampToValueAtTime(vel*.8,t+.017);g.gain.exponentialRampToValueAtTime(.0001,t+.17);
+    src.connect(hp);hp.connect(bp);bp.connect(g);g.connect(bus);src.start(t,Math.random()*.1,.22);
+  };
+  const hitSound=(acc)=>{
+    if(!actx||!bus)return;
+    const t=actx.currentTime+.02+(Math.random()-.5)*.008;
+    for(let h=0;h<4;h++)hand(t+Math.random()*.026,(acc?.9:.7)*(.75+Math.random()*.25),950+Math.random()*650);
   };
   const pulse=el=>{el.classList.remove('pulso');void el.offsetWidth;el.classList.add('pulso')};
   const tickClave=()=>{
     const s=slides[i],pos=k%16;
     if(HITPOS.includes(pos)){
-      if(sound)hitSound();
+      if(sound)hitSound(pos===0);
       if(!reduce){s.querySelectorAll(`.hit[style*="--p:${pos}"]`).forEach(pulse);s.querySelectorAll(`.tb-dots i[data-p="${pos}"]`).forEach(pulse)}
     }
-    if(pos===0){const cr=[...s.querySelectorAll('.cr')];if(cr.length&&!reduce){const nx=(Math.floor(k/16))%cr.length;cr.forEach((c,j)=>c.classList.toggle('on',j===nx))}}
+    if(pos%8===0){const cr=[...s.querySelectorAll('.cr')];if(cr.length&&!reduce){const nx=(Math.floor(k/8))%cr.length;cr.forEach((c,j)=>c.classList.toggle('on',j===nx))}}
     const heads=s.querySelectorAll('.head');
     heads.forEach((h,j)=>{
       const mine=(pos<8)===(j===0);h.classList.toggle('run',mine&&!reduce);
