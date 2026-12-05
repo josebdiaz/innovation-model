@@ -300,6 +300,25 @@ details p{padding:0 56px 28px 0;color:var(--suave);font-size:17px}
 .reg .btn{align-self:flex-start}
 .reg-m{font:600 15px/1.5 var(--body)!important;max-width:none!important;margin:0!important;min-height:1.5em;color:var(--sol)}
 @media (max-width:900px){.reg-g{grid-template-columns:1fr;gap:28px}.reg .f2{grid-template-columns:1fr}}
+.reg-g{position:relative}
+.reg.listo{display:none}
+.reg-ok{grid-column:2;display:flex;flex-direction:column;align-items:flex-start;gap:18px;background:rgba(36,16,79,.94);border:1px solid rgba(255,248,230,.14);border-radius:var(--r);padding:48px 40px;box-shadow:0 24px 60px rgba(23,10,51,.35);outline:none;opacity:0;transform:translateY(16px) scale(.98);transition:opacity .5s var(--ease),transform .7s var(--ease)}
+.reg-ok.on{opacity:1;transform:none}
+.ok-g{display:flex;align-items:center;gap:14px;height:56px}
+.ok-g i{width:40px;height:40px;border-radius:50%;background:var(--c);opacity:0;transform:scale(.3)}
+.ok-g b{width:2px;height:40px;background:rgba(255,248,230,.3);margin:0 8px}
+.reg-ok.on .ok-g i{animation:okg .55s cubic-bezier(.16,1,.3,1) both,okp 2.24s ease-in-out infinite;animation-delay:calc(var(--d) * 140ms + 250ms),calc(var(--d) * 140ms + 2.4s)}
+@keyframes okg{0%{opacity:0;transform:scale(.3)}60%{opacity:1;transform:scale(1.2)}100%{opacity:1;transform:scale(1)}}
+@keyframes okp{0%,100%{transform:scale(1)}8%{transform:scale(1.14)}}
+.ok-t{font:800 clamp(30px,3.4vw,44px)/1.1 var(--body)!important;letter-spacing:-.02em;color:var(--papel)!important;margin:0!important;max-width:none!important}
+.ok-t .script{color:var(--sol)}
+.reg-ok.on .ok-t{animation:okf .6s var(--ease) 2.1s both}
+.ok-s{font-size:17px!important;margin:0!important;color:rgba(255,248,230,.82)!important}
+.reg-ok.on .ok-s{animation:okf .6s var(--ease) 2.35s both}
+@keyframes okf{from{opacity:0;transform:translateY(10px)}}
+@media (max-width:900px){.reg-ok{grid-column:1;padding:32px 24px}}
+@media (prefers-reduced-motion:reduce){.reg-ok,.ok-g i,.ok-t,.ok-s{animation:none!important;opacity:1!important;transform:none!important;transition:none!important}}
+
 
 
 footer{background:var(--tinta);color:rgba(255,248,230,.62);padding:56px 0 40px;font-size:15px}
@@ -631,14 +650,19 @@ footer .bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;p
           <label>Cargo<input name="cargo" autocomplete="organization-title"></label>
         </div>
         <div class="f2">
-          <label>Tamaño de la organización<select name="tamano" required><option value="" disabled selected>Elige una opción</option><option>Hasta 20 personas</option><option>21 a 60 personas</option><option>61 a 150 personas</option><option>151 a 300 personas</option><option>301 a 500 personas</option><option>Más de 500 o varias sedes</option></select></label>
-          <label>¿Qué te interesa?<select name="interes" required><option value="" disabled selected>Elige una opción</option><option>Enciende</option><option>Potencia</option><option>Acelera</option><option>Evoluciona</option><option>Integra IA</option><option>Optimiza</option><option>Aún no lo sé</option></select></label>
+          <label>Tamaño de la organización<select name="tamano" required><option value="" disabled selected>Elige una opción</option><option>Hasta 20 personas</option><option>21 a 60 personas</option><option>61 a 150 personas</option><option>151 a 300 personas</option><option>301 a 500 personas</option><option value="Mas de 500 o varias sedes">Más de 500 o varias sedes</option></select></label>
+          <label>¿Qué te interesa?<select name="interes" required><option value="" disabled selected>Elige una opción</option><option>Enciende</option><option>Potencia</option><option>Acelera</option><option>Evoluciona</option><option>Integra IA</option><option>Optimiza</option><option value="Aun no lo se">Aún no lo sé</option></select></label>
         </div>
         <label>Cuéntanos tu reto <span class="opc">(opcional)</span><textarea name="mensaje" rows="3"></textarea></label>
         <label class="chk-l"><input type="checkbox" name="autorizo" required><span>Autorizo a Clave a tratar mis datos para contactarme, según la Ley 1581 de 2012. No los compartimos con terceros.</span></label>
         <button class="btn btn-sol" type="submit">Quiero que me contacten <span class="arr" aria-hidden="true">→</span></button>
         <p class="reg-m" role="status" aria-live="polite"></p>
       </form>
+      <div class="reg-ok" hidden tabindex="-1" role="status" aria-live="polite">
+        <div class="ok-g" aria-hidden="true"><i style="--c:var(--sol);--d:0"></i><i style="--c:var(--rosa);--d:3"></i><i style="--c:var(--menta);--d:6"></i><b></b><i style="--c:var(--mango);--d:10"></i><i style="--c:var(--lila);--d:12"></i></div>
+        <p class="ok-t">Estás listo para <span class="script">entrar en clave.</span></p>
+        <p class="ok-s">Recibimos tu registro. Pronto te escribimos para agendar la conversación.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -712,7 +736,7 @@ footer .bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;p
    Para activarlo: pega en GFORM.action la URL del formulario terminada en /formResponse
    y en GFORM.campos el id entry.NNN de cada pregunta. */
 (function(){
-  var GFORM={action:'',campos:{nombre:'',correo:'',empresa:'',cargo:'',tamano:'',interes:'',mensaje:'',autorizo:''}};
+  var GFORM={action:'https://docs.google.com/forms/d/e/1FAIpQLSee1J2HqdY-zh9cJXioDM6OmtQvuiPD7dBp70goLOvnet1zbQ/formResponse',campos:{nombre:'entry.694432108',correo:'entry.96292278',empresa:'entry.1998448406',cargo:'entry.39244376',tamano:'entry.1861566181',interes:'entry.752020679',mensaje:'entry.876979282',autorizo:'entry.1456436951'}};
   var f=document.getElementById('registro');if(!f)return;
   var m=f.querySelector('.reg-m'),btn=f.querySelector('button');
   f.addEventListener('submit',function(e){
@@ -721,9 +745,9 @@ footer .bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;p
     if(!ok){m.textContent='Revisa los campos marcados.';return}
     if(!GFORM.action){m.textContent='El registro se está conectando. Vuelve en un momento, por favor.';return}
     var d=new FormData();
-    Object.keys(GFORM.campos).forEach(function(k){var el=f.elements[k];if(!el||!GFORM.campos[k])return;d.append(GFORM.campos[k],el.type==='checkbox'?(el.checked?'Sí':''):el.value.trim())});
+    Object.keys(GFORM.campos).forEach(function(k){var el=f.elements[k];if(!el||!GFORM.campos[k])return;d.append(GFORM.campos[k],el.type==='checkbox'?(el.checked?'Si':''):el.value.trim())});
     btn.disabled=true;m.textContent='Enviando…';
-    fetch(GFORM.action,{method:'POST',mode:'no-cors',body:d}).then(function(){f.reset();m.textContent='¡Gracias! Pronto te escribimos para agendar la conversación.'}).catch(function(){m.textContent='No pudimos enviar el registro. Intenta de nuevo en un momento.'}).then(function(){btn.disabled=false});
+    fetch(GFORM.action,{method:'POST',mode:'no-cors',body:d}).then(function(){f.reset();m.textContent='';f.classList.add('listo');var ok=f.parentNode.querySelector('.reg-ok');ok.hidden=false;requestAnimationFrame(function(){ok.classList.add('on');ok.focus()})}).catch(function(){m.textContent='No pudimos enviar el registro. Intenta de nuevo en un momento.'}).then(function(){btn.disabled=false});
   });
 })();
 </script>
