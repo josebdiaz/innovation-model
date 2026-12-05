@@ -1079,7 +1079,7 @@ h3,.ix-h,.cr-nm,.lg h3{font-weight:800;letter-spacing:-.015em}
   const fmt=v=>'$'+Math.round(v).toLocaleString('es-CO').replace(/,/g,'.');
   const PK=[['Enciende',9.5e6,6],['Potencia',18.5e6,8],['Acelera',26.5e6,10],['Evoluciona',39.5e6,16]];
   const steps=[{k:0,sz:0,ia:0},{k:1,sz:0,ia:0},{k:2,sz:0,ia:0},{k:2,sz:0,ia:1},{k:2,sz:1,ia:1}];
-  let qt=null,shown=0,raf=0;
+  let qt=null,shown=0,raf=0,crewK=0;
   const szc=[...document.querySelectorAll('.szc')],imp=document.getElementById('qzImp'),meter=[...document.querySelectorAll('.imp-m i')];
   const IMP=['Línea base del Índice y un primer cambio medido','Meta de +10 puntos en los factores trabajados','Dos proyectos reales probados y una segunda medición','Sistema instalado y tercera medición'];
   const val=document.getElementById('qzVal'),sub=document.getElementById('qzSub');
@@ -1117,6 +1117,8 @@ h3,.ix-h,.cr-nm,.lg h3{font-weight:800;letter-spacing:-.015em}
     document.getElementById('live').textContent=`Diapositiva ${n+1} de ${total}: ${slides[n].getAttribute('aria-label')}`;
     slides[n].querySelectorAll('[data-count]').forEach(count);
     runQz(slides[n].contains(qz));
+    // El equipo arranca siempre desde el primer retrato al abrir la diapositiva
+    slides[n].querySelectorAll('.cr').forEach((c,j)=>c.classList.toggle('on',j===0));crewK=(typeof k==='number'?k:0)+8-((typeof k==='number'?k:0)%8);
 
     history.replaceState(null,'','#'+(n+1));
   };
@@ -1149,12 +1151,13 @@ h3,.ix-h,.cr-nm,.lg h3{font-weight:800;letter-spacing:-.015em}
     try{
       actx=actx||new (window.AudioContext||window.webkitAudioContext)();
       if(actx.state!=='running')await actx.resume();
+      cargarPalmas();
       if(!noise){
         const sr=actx.sampleRate;
         noise=actx.createBuffer(1,sr*0.3,sr);const d=noise.getChannelData(0);for(let n=0;n<d.length;n++)d[n]=Math.random()*2-1;
         const ir=actx.createBuffer(2,sr*1.1,sr);
         for(let c=0;c<2;c++){const x=ir.getChannelData(c);for(let n=0;n<x.length;n++)x[n]=(Math.random()*2-1)*Math.pow(1-n/x.length,3.2)}
-        const master=actx.createGain();master.gain.value=.32;master.connect(actx.destination);
+        const master=actx.createGain();master.gain.value=1.1;master.connect(actx.destination);
         const warm=actx.createBiquadFilter();warm.type='lowpass';warm.frequency.value=3200;warm.Q.value=.5;warm.connect(master);
         const room=actx.createConvolver();room.buffer=ir;const wet=actx.createGain();wet.gain.value=.22;room.connect(wet);wet.connect(warm);
         bus=actx.createGain();bus.connect(warm);bus.connect(room);
@@ -1163,7 +1166,7 @@ h3,.ix-h,.cr-nm,.lg h3{font-weight:800;letter-spacing:-.015em}
   };
   const hand=(t,vel,pitch)=>{
     const src=actx.createBufferSource();src.buffer=noise;
-    const bp=actx.createBiquadFilter();bp.type='bandpass';bp.frequency.value=pitch;bp.Q.value=1.1;
+    const bp=actx.createBiquadFilter();bp.type='bandpass';bp.frequency.value=pitch;bp.Q.value=.7;
     const hp=actx.createBiquadFilter();hp.type='highpass';hp.frequency.value=380;
     const g=actx.createGain();g.gain.setValueAtTime(0,t);
     // tres micro-golpes (la palma no cierra de una vez) y una cola corta
@@ -1171,8 +1174,17 @@ h3,.ix-h,.cr-nm,.lg h3{font-weight:800;letter-spacing:-.015em}
     g.gain.linearRampToValueAtTime(vel*.8,t+.017);g.gain.exponentialRampToValueAtTime(.0001,t+.17);
     src.connect(hp);hp.connect(bp);bp.connect(g);g.connect(bus);src.start(t,Math.random()*.1,.22);
   };
+  // Si existen grabaciones en audio/ (palma-1.mp3, palma-2.mp3, palma-3.mp3), se usan;
+  // si no (o si el HTML se abre desde el disco), suena el coro sintetizado.
+  let palmas=[],palmasCargadas=false;
+  const cargarPalmas=async()=>{if(palmasCargadas||!actx)return;palmasCargadas=true;
+    for(const n of [1,2,3]){try{const r=await fetch(`audio/palma-${n}.mp3`);if(!r.ok)continue;const d=await r.arrayBuffer();
+      const b=await new Promise((ok,ko)=>actx.decodeAudioData(d,ok,ko));palmas.push(b)}catch(e){}}};
   const hitSound=(acc)=>{
     if(!actx||!bus)return;
+    if(palmas.length){const t=actx.currentTime+.02+(Math.random()-.5)*.01;const src=actx.createBufferSource();
+      src.buffer=palmas[Math.floor(Math.random()*palmas.length)];src.playbackRate.value=.97+Math.random()*.06;
+      const g=actx.createGain();g.gain.value=(acc?.62:.48)*(.85+Math.random()*.15);src.connect(g);g.connect(bus);src.start(t);return}
     const t=actx.currentTime+.02+(Math.random()-.5)*.008;
     for(let h=0;h<4;h++)hand(t+Math.random()*.026,(acc?.9:.7)*(.75+Math.random()*.25),950+Math.random()*650);
   };
@@ -1183,7 +1195,7 @@ h3,.ix-h,.cr-nm,.lg h3{font-weight:800;letter-spacing:-.015em}
       if(sound)hitSound(pos===0);
       if(!reduce){s.querySelectorAll(`.hit[style*="--p:${pos}"]`).forEach(pulse);s.querySelectorAll(`.tb-dots i[data-p="${pos}"]`).forEach(pulse)}
     }
-    if(pos%8===0){const cr=[...s.querySelectorAll('.cr')];if(cr.length&&!reduce){const nx=(Math.floor(k/8))%cr.length;cr.forEach((c,j)=>c.classList.toggle('on',j===nx))}}
+    if(pos%8===0&&k>crewK){const cr=[...s.querySelectorAll('.cr')];if(cr.length&&!reduce){const nx=(Math.floor((k-crewK)/8))%cr.length;cr.forEach((c,j)=>c.classList.toggle('on',j===nx))}}
     const heads=s.querySelectorAll('.head');
     heads.forEach((h,j)=>{
       const mine=(pos<8)===(j===0);h.classList.toggle('run',mine&&!reduce);
